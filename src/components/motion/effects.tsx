@@ -123,11 +123,12 @@ export function StepMarkerEffect({ target }: EffectProps) {
       gsap.matchMedia().add(`(min-width: 64rem) and ${motionOk}`, () => {
         const steps = gsap.utils.toArray<HTMLElement>("ol > li", root);
         const names = gsap.utils.toArray<HTMLElement>("ul > li", root);
-        // The last step that has reached the middle of the screen, so there is no gap between
+        const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        // The last step that has reached the middle below the header, so there is no gap between
         // steps. The first one counts before that, the last one stays.
         const mark = () => {
           const reached = steps.filter(
-            (step) => step.getBoundingClientRect().top <= innerHeight / 2,
+            (step) => step.getBoundingClientRect().top <= (innerHeight + header) / 2,
           );
           const active = Math.max(0, reached.length - 1);
           names.forEach((name, index) => name.toggleAttribute("data-active", index === active));

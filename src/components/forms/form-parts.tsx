@@ -209,7 +209,8 @@ export function SubmitButton({
       disabled={!hydrated}
       aria-disabled={sending || undefined}
       aria-busy={sending || undefined}
-      className="h-auto min-h-13 max-w-full shrink py-3 whitespace-normal sm:self-start"
+      // It keeps catching the pointer: a second click would land behind it and take the focus away.
+      className="h-auto min-h-13 max-w-full shrink py-3 whitespace-normal aria-disabled:pointer-events-auto sm:self-start"
     >
       {sending && <LoaderCircleIcon aria-hidden className="animate-spin" />}
       {sending ? sendingLabel : label}

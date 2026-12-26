@@ -15,7 +15,7 @@ const PROSE = `## Prose
 
 | Lingkungan | Alamat | Perintah |
 | --- | --- | --- |
-| Produksi | https://contoh.example/lingkungan/produksi | jalankan-pemeriksaan-lengkap |
+| Produksi | contoh.example/lingkungan/produksi/utama | jalankan-pemeriksaan-lengkap |
 
 \`\`\`
 kubectl get pods --all-namespaces --output=wide --sort-by=.metadata.creationTimestamp --watch
