@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W7 selesai dikerjakan di `wave/7`, menunggu izin push. Berikutnya W8
-**Task berikutnya:** P3-4 dan P3-5, setelah `wave/7` masuk `main`
+**Wave aktif:** W8
+**Task berikutnya:** P3-4 dan P3-5
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `280b668` (branch `wave/7`)
+**Base review:** diisi saat branch `wave/8` dibuat dari `main` terbaru
 
 ## Progres
 
