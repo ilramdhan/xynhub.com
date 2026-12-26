@@ -129,7 +129,7 @@ File bersama punya satu pemilik per wave:
 - **Selesai jika:** `/` mengarah ke `/id` atau `/en`, dan kedua halaman dirender statis.
 - **Verifikasi:** output `pnpm build` menandai route locale sebagai statis. E2E redirect dan atribut `lang`.
 
-### P1-3. Komponen shadcn · berat
+### P1-3. Komponen shadcn · berat · selesai
 
 - **Bergantung:** P1-1 · **Skill:** `shadcn`, `emil-design-eng`, `vercel-composition-patterns`
 - **File:** `components.json`, `src/components/ui/*`, `src/lib/utils.ts`
@@ -175,14 +175,14 @@ P2-1 lebih dulu. P2-3 menunggu P1-4 karena keduanya mengubah `messages/`.
 - **Selesai jika:** mengisi `API_BASE_URL` memindahkan sumber data tanpa perubahan kode lain.
 - **Verifikasi:** test untuk timeout, retry, breaker terbuka lalu pulih, respons tidak sesuai skema, dan setiap status mock. Jalankan satu test yang sama terhadap mock dan terhadap server HTTP lokal.
 
-### P2-2. Fixture konten · berat
+### P2-2. Fixture konten · berat · selesai
 
 - **Baca:** CONTENT seluruhnya, sumber brand `03`, `04`, `09`, `11/faq`, `12/blog-starter-content`
 - **File:** `src/server/mock/fixtures/{services,case-studies,articles,faqs,products}.{id,en}.json`
 - **Skill:** `design-taste-frontend` (hanya `copy-tells.md`)
 - **Langkah:** pindahkan konten sesuai skema dan tabel field di CONTENT, terapkan batas klaim, lalu tulis terjemahan yang belum ada. `cover` diisi `null` sampai U8 dijawab.
 - **Selesai jika:** 6 layanan, 6 studi kasus, 3 artikel, seluruh FAQ yang lolos batas klaim, dan seluruh sub-brand tersedia dalam dua bahasa.
-- **Verifikasi:** test kontrak pada semua fixture, slug sama di kedua bahasa, dan pencarian kata terlarang (`24/7`, `99.9`, `Mutu Gading`, `many of our clients`). Orchestrator membaca seluruh teks ID, lalu menunjukkan isi layanan dan diagram ke user untuk disetujui. P3-0 menunggu persetujuan itu.
+- **Verifikasi:** test kontrak pada semua fixture, slug sama di kedua bahasa, dan pencarian kata terlarang (`24/7`, `99.9`, nama badan usaha klien, `many of our clients`). Orchestrator membaca seluruh teks ID, lalu menunjukkan isi layanan dan diagram ke user untuk disetujui. P3-0 menunggu persetujuan itu.
 
 ### P2-3. Copy halaman dan dokumen hukum
 

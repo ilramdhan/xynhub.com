@@ -141,9 +141,9 @@ Permukaan bawaan browser ikut ditata dari token: seleksi teks, caret, focus ring
 
 | Komponen | Asal | Aturan |
 | --- | --- | --- |
-| Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Satu `default` per area pandang |
+| Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Batas `outline` memakai `input-border`. Satu `default` per area pandang |
 | Card | shadcn | `surface` tanpa border, atau latar dengan border. Tidak keduanya, tidak bersarang |
-| Accordion, Sheet, DropdownMenu, NavigationMenu | shadcn | FAQ, menu mobile, bahasa, navigasi |
+| Accordion, Sheet, DropdownMenu, NavigationMenu | shadcn | FAQ, menu mobile, bahasa, navigasi. Latar di belakang Sheet: `background` 80% |
 | Input, Textarea, Select, Checkbox, Field | shadcn | Label selalu terlihat. Error di bawah field dan terhubung `aria-describedby` |
 | Skeleton, Sonner | shadcn | Skeleton untuk loading, toast hanya untuk hasil aksi |
 | Section, Container, PageHeader, CaseStudyCard | Milik sendiri | Dipakai semua halaman |

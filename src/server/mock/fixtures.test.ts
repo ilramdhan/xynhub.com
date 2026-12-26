@@ -16,7 +16,6 @@ test("fixtures avoid claims and words that docs/CONTENT.md bans", () => {
     "24/7",
     "99.9",
     "99,9",
-    "Mutu Gading",
     "many of our clients",
     "10 juta pengguna",
     "10 million users",
@@ -40,6 +39,16 @@ test("fixtures avoid claims and words that docs/CONTENT.md bans", () => {
     "!",
   ];
   expect(banned.filter((word) => text.includes(word.toLowerCase()))).toEqual([]);
+  // Clients stay anonymous (U2). Their names are not listed here because the repo is public.
+  expect(JSON.stringify(fixtures)).not.toMatch(/\b(PT|CV)\b\.? ?[A-Z]/);
+  expect(fixtures.en.caseStudies.map(({ clientLabel }) => clientLabel)).toEqual([
+    "Textile company",
+    "Retail business",
+    "Manufacturing company",
+    "Personal project, open source",
+    "Personal project, architecture showcase",
+    "Textile company",
+  ]);
 });
 
 test.each(["id", "en"] as const)(

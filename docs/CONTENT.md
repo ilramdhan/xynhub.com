@@ -53,7 +53,7 @@ Sumber brand berisi hal yang internal, kedaluwarsa, atau belum terbukti. Aturan 
 | Topik | Yang dipakai | Alasan |
 | --- | --- | --- |
 | Studi kasus | Ditulis sebagai pengalaman founder, dengan peran yang jelas | Sumbernya menyatakan proyek itu dari latar belakang founder |
-| PT. Mutu Gading Tekstil | "Perusahaan tekstil" sampai ada izin (U2) | Belum ada izin tertulis |
+| Nama klien tekstil (dua studi kasus di 09) | "Perusahaan tekstil" sampai ada izin (U2). Namanya juga tidak ditulis di repo, karena repo publik | Belum ada izin tertulis |
 | Testimoni | Tidak ada section | Belum ada testimoni |
 | Jumlah klien, "many of our clients", jumlah tim | Tidak dipakai | Tidak ada bukti |
 | "24/7", "99.9% uptime", "10 juta pengguna" | Tidak dipakai | Tidak ada bukti atau SLA publik |
@@ -72,7 +72,7 @@ Angka dampak di `09` boleh dipakai pada halaman studi kasusnya. Jangan digabung 
 
 ## Copy yang tidak terdengar seperti AI
 
-- Copy brand boleh dipersingkat dan dibuat konkret, tanpa menambah fakta. Tagline "Extend Your Limits." tidak diubah.
+- Copy brand boleh dipersingkat dan dibuat konkret, tanpa menambah fakta. Tagline "Extend Your Limits." dan tagline sub-brand di 04 tidak diubah.
 - Hapus dari kedua bahasa: cutting-edge, world-class, seamless, empower, leverage, robust, "berkelas dunia", "terkini", "solusi inovatif", "transformasi digital" tanpa penjelasan.
 - "Ekosistem" hanya untuk Xyn Hub, bukan untuk layanan.
 - Hindari pola "bukan sekadar X, tetapi Y", judul dua potong "X. Y.", tiga kata sifat berderet, tanda pisah panjang, dan kalimat penutup puitis.
