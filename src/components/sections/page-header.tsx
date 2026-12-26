@@ -1,19 +1,22 @@
 import { Container } from "@/components/layout/container";
 
-/** `children` holds actions below the lead. */
+/** `children` holds actions below the lead, `breadcrumb` is for detail pages. */
 export function PageHeader({
   title,
   lead,
+  breadcrumb,
   children,
 }: {
   title: string;
   lead?: string;
+  breadcrumb?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     // A following Section on the same background brings its own space.
     <div className="py-section has-[+[data-tone=default]]:pb-0">
       <Container>
+        {breadcrumb && <div className="mb-6">{breadcrumb}</div>}
         <h1 className="max-w-4xl text-display">{title}</h1>
         {lead && <p className="mt-6 max-w-[65ch] text-lead text-muted-foreground">{lead}</p>}
         {children && (

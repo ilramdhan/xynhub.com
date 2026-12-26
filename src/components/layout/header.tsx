@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { mainNav, prefetchPages } from "@/config/site";
+import { mainNav } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { Container } from "./container";
 import { LanguageLink } from "./language-link";
@@ -38,9 +38,7 @@ export function Header() {
             <ThemeToggle className="max-lg:hidden" />
             {/* Hidden only when enlarged text leaves no room. The menu has the same link. */}
             <Button asChild variant="outline" className="max-sm:px-3 @max-3xs:hidden">
-              <Link href="/contact" prefetch={prefetchPages}>
-                {common("startProject")}
-              </Link>
+              <Link href="/contact">{common("startProject")}</Link>
             </Button>
             <MobileMenu className="-mr-3 lg:hidden" />
           </div>

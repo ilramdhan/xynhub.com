@@ -6,7 +6,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 **Task berikutnya:** P3-2, P3-3, dan P3-6
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** diisi saat branch `wave/7` dibuat dari `main` terbaru
+**Base review:** `280b668` (branch `wave/7`)
 
 ## Progres
 

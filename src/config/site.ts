@@ -12,7 +12,7 @@ export const legalNav = ["privacy", "terms"] as const;
 
 /**
  * For links to pages that do not exist yet, because prefetching them logs a 404 on every page.
- * Temporary: delete it and its uses once /services, /work, /about, /insights, /ecosystem, /faq,
- * /contact and /legal/* are built.
+ * Temporary: delete it and its uses once /about, /insights, /ecosystem, /faq and /legal/*
+ * are built.
  */
 export const prefetchPages = false;

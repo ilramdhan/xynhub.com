@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { mainNav, prefetchPages } from "@/config/site";
+import { mainNav } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { LanguageLink } from "./language-link";
 import { NavLink } from "./nav-link";
@@ -55,9 +55,7 @@ export function MobileMenu({ className }: { className?: string }) {
         </nav>
         <SheetClose asChild>
           <Button asChild>
-            <Link href="/contact" prefetch={prefetchPages}>
-              {common("startProject")}
-            </Link>
+            <Link href="/contact">{common("startProject")}</Link>
           </Button>
         </SheetClose>
         <div className="mt-auto flex items-center justify-between">
