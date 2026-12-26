@@ -1,5 +1,6 @@
 /* Scan src only. By default class names mentioned in docs/ and .claude/ end up in the bundle. */
 @import "tailwindcss" source("..");
+@import "tw-animate-css";
 
 /* Values and names come from DESIGN.md. Change them there first. */
 
