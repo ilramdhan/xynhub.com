@@ -24,15 +24,18 @@ type FieldError = NonNullable<Problem["errors"]>[number];
 export class ApiError extends Error {
   override name = "ApiError";
   readonly errors: FieldError[];
+  /** Seconds. Set on every 429. */
+  readonly retryAfter?: number;
 
   constructor(
     readonly status: number,
     readonly code: Code,
     readonly requestId: string,
-    options: { reason?: string; errors?: FieldError[] } = {},
+    options: { reason?: string; errors?: FieldError[]; retryAfter?: number } = {},
   ) {
     super(`API request failed: ${status} ${code}${options.reason ? `, ${options.reason}` : ""}`);
     this.errors = options.errors ?? [];
+    this.retryAfter = options.retryAfter;
   }
 }
 
@@ -52,7 +55,13 @@ const CODE_BY_STATUS: Record<number, Code> = {
 
 const MAX_BODY_BYTES = 5 * 1024 * 1024;
 
-type Reply = { status: number; body: string };
+type Reply = { status: number; body: string; retryAfter: string | null };
+
+/** Whole seconds up to a day. Anything else, such as an HTTP date, becomes one minute. */
+function parseRetryAfter(value: string | null) {
+  const seconds = /^\d{1,5}$/.test(value ?? "") ? Number(value) : 0;
+  return seconds >= 1 && seconds <= 86_400 ? seconds : 60;
+}
 
 // fetch reports network failures as TypeError. An abort can win the race against cockatiel's error.
 const isNetworkError = (error: unknown) =>
@@ -90,14 +99,15 @@ const writePolicy = policy(1, 5000);
 type Options = {
   query?: Record<string, string | number | undefined>;
   post?: { body: LeadInput | WaitlistInput; idempotencyKey: string };
+  /** Pass the ID of the visitor's request, so that one ID can be traced through every log. */
+  requestId?: string;
 };
 
 export async function apiFetch<T>(
   path: string,
   schema: z.ZodType<T>,
-  { query = {}, post }: Options = {},
+  { query = {}, post, requestId = crypto.randomUUID() }: Options = {},
 ): Promise<T> {
-  const requestId = crypto.randomUUID();
   // fetch throws a TypeError on an invalid header, which would count as a network failure.
   if (post && !zIdempotencyKey.safeParse(post.idempotencyKey).success) {
     throw new ApiError(422, "validation_failed", requestId, {
@@ -128,7 +138,11 @@ export async function apiFetch<T>(
         // Not fetch(request): Next drops the signal of a Request when it deduplicates GETs during
         // a render, so a retry would get the first failure back.
         const response = await fetch(url, { ...init, signal });
-        return { status: response.status, body: await readBody(response, requestId) };
+        return {
+          status: response.status,
+          body: await readBody(response, requestId),
+          retryAfter: response.headers.get("Retry-After"),
+        };
       });
     } catch (cause) {
       if (cause instanceof BrokenCircuitError || isNetworkError(cause)) {
@@ -138,7 +152,11 @@ export async function apiFetch<T>(
     }
   } else {
     const response = await handleMock(new Request(url, init));
-    reply = { status: response.status, body: await response.text() };
+    reply = {
+      status: response.status,
+      body: await response.text(),
+      retryAfter: response.headers.get("Retry-After"),
+    };
   }
 
   const { status } = reply;
@@ -157,6 +175,7 @@ export async function apiFetch<T>(
       status === 404 && !trusted ? "internal_error" : code,
       requestId,
       {
+        retryAfter: status === 429 ? parseRetryAfter(reply.retryAfter) : undefined,
         errors: trusted?.errors?.filter(
           ({ field, code }) => sent.has(field) && /^[a-z_]{1,40}$/.test(code),
         ),
