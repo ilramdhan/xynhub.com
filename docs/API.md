@@ -59,7 +59,7 @@ Sukses: `{ "data": ... }`, ditambah `meta.nextCursor` pada daftar berhalaman. Ga
 | 409 | `idempotency_conflict` | Key dipakai ulang dengan body lain |
 | 413 | `payload_too_large` | Body melewati batas |
 | 422 | `validation_failed` | Body atau query tidak valid |
-| 429 | `rate_limited` | Sertakan `Retry-After` |
+| 429 | `rate_limited` | Sertakan `Retry-After` dalam detik. Next meneruskan 1 sampai 86400, nilai lain menjadi 60 |
 | 500 | `internal_error` | Kesalahan tak terduga, tanpa detail internal |
 | 503 | `unavailable` | Dependensi mati atau circuit terbuka |
 
@@ -77,7 +77,9 @@ Body sama dengan `LeadInput`, dengan perbedaan:
 | `turnstileToken` | Wajib, maks 2048 karakter |
 | `website` | Honeypot. Bila terisi, balas `201` palsu dan jangan diteruskan |
 
-Header `Idempotency-Key` dibuat browser sekali per isian form dan dipertahankan saat user mencoba lagi. Response `201` berisi `Receipt`. Tambahan error: `403` dengan code `bot_check_failed` atau `origin_not_allowed`, dan `415` dengan code `unsupported_media_type`. Tiga code ini hanya ada di lapis Next.
+Header `Idempotency-Key` dibuat browser sekali per isian form dan dipertahankan saat user mencoba lagi. Response `201` berisi `Receipt`. Tambahan error: `403` dengan code `bot_check_failed` atau `origin_not_allowed`, dan `415` dengan code `unsupported_media_type`. Tiga code ini hanya ada di lapis Next. Semua respons membawa `X-Request-Id`, ID yang sama dengan di log dan backend.
+
+Pada `422`, `errors[].field` bisa berisi nama yang bukan field terlihat: `turnstileToken`, `Idempotency-Key`, atau `""` untuk field tak dikenal, karena nama kiriman pengunjung tidak digemakan.
 
 ### `POST /api/waitlist`
 

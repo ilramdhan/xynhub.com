@@ -68,15 +68,17 @@ export function submitHandler<Input>(
         throw new GuardError("validation_failed", { errors });
       }
 
+      // One spelling, in case the backend compares the UUID as text.
+      const idempotencyKey = key.data.toLowerCase();
       let receipt: Receipt;
       if (body.data.website) {
         reason = "honeypot";
-        receipt = fakeReceipt(`${endpoint}:${key.data.toLowerCase()}`);
+        receipt = fakeReceipt(`${endpoint}:${idempotencyKey}`);
       } else {
         await verifyTurnstile(body.data.turnstileToken, endpoint, ip);
         // The generated schema drops the fields that only exist in this layer.
         const input = schema.parse({ ...body.data, consentedAt: new Date().toISOString() });
-        receipt = await send(input, key.data, requestId);
+        receipt = await send(input, idempotencyKey, requestId);
       }
       response = Response.json(
         { data: receipt },

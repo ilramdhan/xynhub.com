@@ -120,11 +120,18 @@ describe.each(["leads", "waitlist"] as const)("POST /api/%s", (form) => {
     backend = () => Response.json({ data: receipt }, { status: 201 });
     const key = randomUUID();
     const send = await load(form, BACKEND);
-    const response = await send({ ...valid(form), website: "" }, { "Idempotency-Key": key });
+    const response = await send(
+      { ...valid(form), website: "" },
+      { "Idempotency-Key": key.toUpperCase() },
+    );
 
     expect(response.status).toBe(201);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(await response.json()).toEqual({ data: receipt });
+    expect(JSON.parse(calls[0]!.init.body as string)).toMatchObject({
+      response: TOKEN,
+      remoteip: IP,
+    });
     const [{ url, init }] = backendCalls() as [(typeof calls)[number]];
     expect(url).toBe(BACKEND.API_BASE_URL + FORMS[form].path);
     const { consentedAt, ...sent } = JSON.parse(init.body as string);
@@ -324,6 +331,32 @@ describe.each(["leads", "waitlist"] as const)("POST /api/%s", (form) => {
     }
     for (const { args } of logs) expect(args).toEqual([expect.stringMatching(/^\{.*\}$/)]);
   });
+});
+
+test("the forms share neither the rate limit nor honeypot receipts", async () => {
+  const leads = await load("leads");
+  const { POST } = await import("@/app/api/waitlist/route");
+  const key = randomUUID();
+  const bot = { ...valid("leads"), website: "x" };
+  const fake = await (await leads(bot, { "Idempotency-Key": key })).json();
+  for (let i = 0; i < 4; i++) await leads();
+  expect((await leads()).status).toBe(429);
+
+  const response = await POST(
+    new Request(`${SITE}/api/waitlist`, {
+      method: "POST",
+      headers: {
+        Host: "localhost:3000",
+        Origin: SITE,
+        "Content-Type": "application/json",
+        "Idempotency-Key": key,
+        "CF-Connecting-IP": IP,
+      },
+      body: JSON.stringify({ ...valid("waitlist"), website: "x" }),
+    }),
+  );
+  expect(response.status).toBe(201);
+  expect(await response.json()).not.toEqual(fake);
 });
 
 test("GET /api/health is dynamic and does not call the backend", async () => {
