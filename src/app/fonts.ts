@@ -1,15 +1,9 @@
-import { DM_Sans, Space_Mono, Syne } from "next/font/google";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  display: "swap",
-  variable: "--font-syne",
-});
+import { DM_Sans, Space_Mono } from "next/font/google";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  // Variable, so headings get the display cut through optical sizing.
+  axes: ["opsz"],
   display: "swap",
   variable: "--font-dm-sans",
 });
@@ -24,4 +18,4 @@ const spaceMono = Space_Mono({
 });
 
 /** Goes on <html>: globals.css reads these variables from the root element. */
-export const fontVariables = `${syne.variable} ${dmSans.variable} ${spaceMono.variable}`;
+export const fontVariables = `${dmSans.variable} ${spaceMono.variable}`;

@@ -4,7 +4,7 @@ Sumber tunggal untuk tampilan dan gerak. Skill desain hanya membantu eksekusi, b
 
 ## Arah
 
-Tenang, presisi, dan banyak ruang kosong. Dari Apple diambil hierarki tipografi, satu ide per layar, dan respons langsung saat disentuh. Dari shadcn diambil komponen netral dengan border tipis. Identitas XYN datang dari Syne, biru `#005FFF`, dan satu motif.
+Tenang, presisi, dan banyak ruang kosong. Dari Apple diambil hierarki tipografi, satu ide per layar, dan respons langsung saat disentuh. Dari shadcn diambil komponen netral dengan border tipis. Identitas XYN datang dari biru `#005FFF` dan satu motif. Tipografinya sengaja tenang, supaya bentuk di hero yang berbicara.
 
 ### Motif: celah sinaps
 
@@ -104,14 +104,16 @@ Dimuat lewat `next/font/google`, jadi file font dilayani dari domain sendiri.
 
 | Gaya | Font | Ukuran | Line height | Tracking |
 | --- | --- | --- | --- | --- |
-| `display` (H1) | Syne 800 | `clamp(2.5rem, 1.6rem + 3.6vw, 4rem)` | 1.05 | -0.02em |
-| `heading` (H2) | Syne 700 | `clamp(1.875rem, 1.4rem + 1.9vw, 2.5rem)` | 1.15 | -0.015em |
-| `title` (H3) | Syne 700 | `clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)` | 1.25 | -0.01em |
+| `display` (H1) | DM Sans 600 | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 1.05 | -0.02em |
+| `heading` (H2) | DM Sans 600 | `clamp(1.875rem, 1.4rem + 1.9vw, 2.5rem)` | 1.15 | -0.015em |
+| `title` (H3) | DM Sans 600 | `clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)` | 1.25 | -0.01em |
 | `lead` | DM Sans 400 | `clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)` | 1.55 | 0 |
 | `body` | DM Sans 400 | 1rem | 1.65 | 0 |
 | `small` | DM Sans 400/500 | 0.875rem | 1.5 | 0 |
 | `code` | Space Mono 400 | 0.875rem | 1.6 | 0 |
 
+- Satu keluarga font untuk judul dan isi. Hierarki datang dari ukuran, tracking, dan ruang, bukan dari font kedua atau bobot berat. Bobot 600 hanya untuk judul, dan tidak ada yang lebih tebal.
+- DM Sans dimuat sebagai font variabel dengan sumbu `opsz`, jadi judul otomatis memakai potongan untuk ukuran besar yang sudah lebih rapat. Jangan menambah tracking negatif di luar tabel.
 - Lebar paragraf maksimal `65ch`. Judul memakai `text-balance`, paragraf `text-pretty`.
 - Satu H1 per halaman, level heading tidak melompat.
 - Space Mono hanya untuk kode. Nama teknologi memakai DM Sans.

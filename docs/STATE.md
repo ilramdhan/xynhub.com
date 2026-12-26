@@ -47,7 +47,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | # | Kebutuhan | Dibutuhkan pada | Default sementara |
 | --- | --- | --- | --- |
-| U1 | File logo SVG. Tidak ada satu pun di folder brand | P7 | Wordmark "XYN" dengan Syne 800 |
+| U1 | File logo SVG. Tidak ada satu pun di folder brand | P7 | Wordmark "XYN" dengan DM Sans 600 |
 | U2 | Izin menampilkan nama klien tekstil (2 studi kasus) | P7 | Ditulis "Perusahaan tekstil" |
 | U3 | Akun media sosial mana yang sudah aktif. Dokumen brand masih menandai "Claim now" | P7 | Hanya email dan WhatsApp |
 | U4 | Tanggal efektif Privacy Policy dan ToS, serta review hukum | P7 | Halaman ditandai noindex |

@@ -115,7 +115,7 @@ File bersama punya satu pemilik per wave:
   1. Tulis semua token warna light dan dark, petakan ke variabel shadcn sesuai tabel di DESIGN, lalu ke `@theme inline`.
   2. Token radius, durasi, easing, container, dan jarak section.
   3. Utility tipografi `text-display`, `text-heading`, `text-title`, `text-lead`.
-  4. Syne, DM Sans, Space Mono lewat `next/font/google` dengan `display: swap` dan hanya bobot yang dipakai.
+  4. DM Sans dan Space Mono lewat `next/font/google` dengan `display: swap`. Syne dilepas di W5 (D-30).
   5. Tata seleksi teks, caret, focus ring, garis bawah, dan `color-scheme`.
   6. Blok `prefers-reduced-motion` global untuk transisi CSS.
 - **Selesai jika:** setiap token di DESIGN ada tepat sekali di CSS.

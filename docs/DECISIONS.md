@@ -4,6 +4,7 @@ Tambahkan di atas. Jangan menghapus, tandai "diganti oleh D-xx". Format: keputus
 
 | ID | Keputusan | Alasan | Tinjau bila |
 | --- | --- | --- | --- |
+| D-30 | Semua judul memakai DM Sans 600 variabel, Syne dilepas walau tercantum di brand guideline | User menilai Syne 700/800 yang lebar dan berat bertabrakan dengan desain bersih ala Apple. DM Sans sudah menjadi font isi, jadi ada satu file font lebih sedikit dan kata ID yang panjang lebih muat di ponsel. Inter, Geist, dan Instrument Sans dibandingkan, tetapi menambah font tanpa beda yang berarti | Logo asli memakai huruf khusus (U1) |
 | D-29 | Halaman 404 butuh JavaScript untuk tampil, dan path asing bertitik seperti `/foo.bar` memakai 404 bawaan Next | Next 16.5 mengirim dokumen kosong untuk `notFound()`. Status 404 dan judulnya tetap benar. `global-not-found` masih eksperimental | `global-not-found` stabil |
 | D-28 | Header memakai `<nav>` biasa dan CTA `outline`. Focus ring di `CtaBand` putih | Tidak ada submenu, jadi NavigationMenu hanya menambah JS. CTA header selalu terlihat dan akan bersaing dengan tombol utama halaman. `link` tidak terlihat di atas `primary` | Navigasi butuh submenu |
 | D-27 | Upstash wajib hanya di produksi Vercel, dan `env.ts` memaksanya. Produksi menolak `CLIENT_IP_SOURCE=none`, dan produksi Vercel hanya menerima `vercel`. Preview, lokal, dan server sendiri boleh memakai limiter memori | Memori tidak dibagi antar instance serverless, jadi batasnya tidak berlaku di sana. Preview tidak menerima trafik nyata | Server sendiri memakai lebih dari dua replika |
