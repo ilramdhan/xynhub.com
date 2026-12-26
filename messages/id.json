@@ -41,7 +41,424 @@
       "title": "Konten gagal dimuat",
       "body": "Ada kesalahan di situs kami, bukan di perangkat Anda. Coba muat lagi. Bila masih gagal, hubungi kami lewat WhatsApp.",
       "retry": "Coba Lagi"
+    },
+    "codes": {
+      "validation_failed": "Ada isian yang belum sesuai. Periksa kolom yang ditandai, lalu kirim lagi.",
+      "unauthorized": "Situs kami gagal terhubung ke layanan penerima. Hubungi kami lewat WhatsApp atau email.",
+      "not_found": "Data yang diminta tidak ditemukan. Muat ulang halaman, lalu coba lagi.",
+      "idempotency_conflict": "Isian berubah setelah percobaan sebelumnya. Muat ulang halaman, lalu kirim sekali lagi.",
+      "payload_too_large": "Kiriman Anda terlalu besar. Persingkat pesan, lalu kirim lagi.",
+      "rate_limited": "Terlalu banyak percobaan dalam waktu singkat. Tunggu sebentar, lalu coba lagi.",
+      "internal_error": "Ada kesalahan di situs kami. Coba lagi, atau hubungi kami lewat WhatsApp.",
+      "unavailable": "Form sedang tidak bisa menerima pesan. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang.",
+      "bot_check_failed": "Pemeriksaan keamanan gagal. Ulangi pemeriksaan, lalu kirim lagi.",
+      "origin_not_allowed": "Kiriman ditolak karena berasal dari alamat lain. Buka form ini di xynhub.com, lalu coba lagi.",
+      "unsupported_media_type": "Format kiriman tidak dikenali. Muat ulang halaman, lalu coba lagi."
+    },
+    "offline": "Perangkat Anda sedang offline. Sambungkan internet, lalu kirim lagi. Isian Anda tidak hilang."
+  },
+  "home": {
+    "title": "Perluas Batas Digital Anda.",
+    "subtitle": "Software house dan konsultan IT di Surakarta. Kami membangun software custom, menyiapkan infrastruktur, dan mencarikan developer untuk tim Anda.",
+    "services": {
+      "title": "Yang bisa kami kerjakan",
+      "all": "Lihat semua layanan"
+    },
+    "work": {
+      "title": "Sistem yang pernah kami bangun",
+      "body": "Tiga proyek dari pengalaman founder XYN, lengkap dengan diagram sistemnya.",
+      "all": "Lihat semua studi kasus",
+      "previous": "Lihat proyek sebelumnya",
+      "next": "Lihat proyek berikutnya"
+    },
+    "process": {
+      "title": "Cara kami bekerja",
+      "steps": {
+        "discovery": {
+          "title": "Discovery",
+          "body": "Panggilan gratis selama 30 menit untuk memahami masalah, pengguna, dan sistem yang sudah Anda pakai."
+        },
+        "proposal": {
+          "title": "Proposal",
+          "body": "Anda menerima ruang lingkup, jadwal, dan biaya per item secara tertulis."
+        },
+        "kickoff": {
+          "title": "Kickoff",
+          "body": "Pekerjaan dimulai setelah Perjanjian Proyek ditandatangani dan uang muka dibayar."
+        },
+        "development": {
+          "title": "Pengembangan",
+          "body": "Kami membangun dalam sprint dan mengirim update kemajuan setiap minggu lewat WhatsApp, Slack, atau email."
+        },
+        "handover": {
+          "title": "Serah terima",
+          "body": "Anda menguji di staging, lalu kami merilis ke produksi. Setelah lunas, hak atas karya yang dibuat khusus untuk Anda menjadi milik Anda."
+        },
+        "support": {
+          "title": "Dukungan",
+          "body": "Bug pada fitur yang diserahkan diperbaiki selama garansi 30 sampai 90 hari sesuai kontrak. Setelah itu tersedia retainer bulanan."
+        }
+      }
+    },
+    "why": {
+      "title": "Mengapa XYN",
+      "points": {
+        "fullStack": {
+          "title": "Desain sampai deployment",
+          "body": "Desain UI/UX, software, dan Kubernetes dikerjakan satu pihak. Anda berhubungan langsung dengan lead engineer.",
+          "proof": "Founder kami membangun semi-ERP HR dan keuangan di perusahaan tekstil sebagai satu-satunya developer."
+        },
+        "scalable": {
+          "title": "Siap ditambah beban",
+          "body": "Sejak perancangan, kami memikirkan cara sistem Anda menambah modul, data, dan pengguna.",
+          "proof": "Di platform Golang gRPC, proyek pribadi founder kami, setiap layanan punya database PostgreSQL sendiri."
+        },
+        "transparent": {
+          "title": "Status proyek terlihat",
+          "body": "Anda menerima update setiap minggu dan pemberitahuan setiap milestone selesai."
+        },
+        "local": {
+          "title": "Berbasis di Surakarta",
+          "body": "Kami bekerja remote dalam bahasa Indonesia dan Inggris, dengan invoice dalam IDR atau USD."
+        },
+        "stack": {
+          "title": "Teknologi yang teruji",
+          "body": "Kami memakai Laravel, Golang, Next.js, Kubernetes, dan gRPC.",
+          "proof": "Founder kami memasang deployment otomatis dengan GitHub Actions dan ArgoCD untuk aplikasi internal perusahaan tekstil."
+        },
+        "longTerm": {
+          "title": "Tetap ada setelah rilis",
+          "body": "Retainer bulanan mencakup perbaikan bug, pembaruan keamanan, optimasi performa, dan fitur minor."
+        }
+      }
+    },
+    "technology": {
+      "title": "Teknologi yang kami pakai",
+      "frontend": {
+        "title": "Frontend",
+        "items": "Next.js, React, TypeScript, Tailwind CSS, React Native, PWA"
+      },
+      "backend": {
+        "title": "Backend",
+        "items": "Laravel, Livewire, Golang, gRPC, Protocol Buffers"
+      },
+      "data": {
+        "title": "Data",
+        "items": "PostgreSQL, Oracle, Redis"
+      },
+      "infrastructure": {
+        "title": "Infrastruktur",
+        "items": "Kubernetes, Docker, ArgoCD, GitHub Actions"
+      },
+      "monitoring": {
+        "title": "Monitoring",
+        "items": "Grafana, Prometheus, Loki, Promtail, Alertmanager"
+      }
+    },
+    "faq": {
+      "title": "Pertanyaan sebelum memulai",
+      "all": "Lihat semua pertanyaan"
     }
   },
-  "home": { "title": "Perluas Batas Digital Anda." }
+  "services": {
+    "title": "Layanan",
+    "intro": "Enam layanan, dari konsultasi dan desain sampai Kubernetes dan pemeliharaan. Ambil satu, atau gabungkan sesuai kebutuhan proyek Anda.",
+    "view": "Lihat layanan {name}",
+    "models": {
+      "title": "Model kerja sama",
+      "bestFor": "Cocok untuk",
+      "project": {
+        "title": "Per proyek",
+        "fit": "Proyek sekali jadi dan MVP",
+        "body": "Ruang lingkup, jadwal, dan harga ditetapkan di awal. Pembayaran 30%, 30%, 30%, lalu 10% saat penyerahan."
+      },
+      "retainer": {
+        "title": "Retainer bulanan",
+        "fit": "Pengembangan yang terus berjalan",
+        "body": "Jam kerja khusus setiap bulan dengan dukungan prioritas, dikerjakan bertahap."
+      },
+      "augmentation": {
+        "title": "Augmentasi tim",
+        "fit": "Menambah kapasitas tim Anda",
+        "body": "Developer dari XYN bergabung ke tim Anda dan bekerja dengan tools serta proses Anda."
+      },
+      "consultation": {
+        "title": "Konsultasi saja",
+        "fit": "Strategi dan audit",
+        "body": "Sesi pendampingan, tinjauan arsitektur, dan audit teknologi."
+      }
+    }
+  },
+  "serviceDetail": {
+    "activities": "Yang kami kerjakan",
+    "technologies": "Teknologi",
+    "caseStudies": "Studi kasus terkait",
+    "faqs": "Pertanyaan tentang layanan ini",
+    "discuss": "Bahas layanan ini"
+  },
+  "work": {
+    "title": "Studi Kasus",
+    "intro": "Enam proyek dari latar belakang founder XYN, masing-masing dengan perannya, masalahnya, dan sistem yang dibangun.",
+    "filter": {
+      "title": "Saring menurut industri",
+      "all": "Semua industri",
+      "industries": {
+        "manufacturing": "Manufaktur",
+        "retail": "Ritel",
+        "finance": "Keuangan",
+        "technology": "Teknologi"
+      }
+    },
+    "count": "{count, plural, =0 {Tidak ada proyek} other {# proyek}}",
+    "view": "Baca studi kasus {title}"
+  },
+  "workDetail": {
+    "client": "Klien",
+    "industry": "Industri",
+    "role": "Peran founder",
+    "period": "Periode",
+    "problem": "Masalah",
+    "solution": "Solusi",
+    "features": "Fitur",
+    "diagram": "Diagram sistem {title}",
+    "technologies": "Teknologi",
+    "outcomes": "Dampak",
+    "next": "Proyek berikutnya"
+  },
+  "about": {
+    "title": "Tentang XYN",
+    "intro": "XYN, singkatan dari Extended Synaptic, adalah software house dan konsultan IT yang didirikan di Surakarta pada 2025.",
+    "story": {
+      "title": "Alasan XYN berdiri",
+      "body": "Banyak ide berhenti di atas kertas karena membangun teknologi yang andal terasa terlalu mahal, terlalu rumit, dan terlalu bergantung pada orang yang tepat. XYN menyatukan konsultasi, pengembangan, pencarian developer, dan infrastruktur supaya Anda bisa mengurus bisnis Anda."
+    },
+    "name": {
+      "title": "Arti nama XYN",
+      "extended": "Extended berarti melampaui batas dan bisa diperluas sesuai kebutuhan.",
+      "synaptic": "Synaptic berasal dari sinaps, titik sambung antar neuron. XYN menyambungkan bisnis, teknologi, dan manusia dengan cara serupa.",
+      "combined": "Gabungannya, jaringan koneksi yang diperluas untuk mengubah ide menjadi kenyataan."
+    },
+    "vision": {
+      "title": "Visi",
+      "body": "Menjadikan Xyn Hub ekosistem teknologi paling tepercaya di Indonesia, yang menghubungkan bisnis dengan solusi digital untuk tumbuh sampai ke luar negeri."
+    },
+    "mission": {
+      "title": "Misi",
+      "body": "Membantu startup, UKM, dan enterprise lewat konsultasi, pengembangan, talenta, dan infrastruktur, dengan transparansi, keahlian, dan pemahaman atas tujuan mereka."
+    },
+    "values": {
+      "title": "Nilai kami",
+      "connected": {
+        "title": "Terhubung",
+        "body": "Kami menyambungkan teknologi dengan proses bisnis dan orang yang menjalankannya."
+      },
+      "extensible": {
+        "title": "Dapat berkembang",
+        "body": "Kami membangun untuk kebutuhan hari ini dan merancang ruang untuk kebutuhan berikutnya."
+      },
+      "innovative": {
+        "title": "Inovatif",
+        "body": "Kami terus mempelajari teknologi baru dan memakainya bila membantu pekerjaan Anda."
+      },
+      "trustworthy": {
+        "title": "Dapat dipercaya",
+        "body": "Kami menepati janji, menyampaikan kendala, dan bertanggung jawab atas yang kami bangun."
+      },
+      "humanFirst": {
+        "title": "Mengutamakan manusia",
+        "body": "Teknologi adalah alat. Setiap sistem dibuat untuk memudahkan orang yang memakainya."
+      }
+    },
+    "founder": {
+      "title": "Founder",
+      "name": "Ilham Ramadhan",
+      "role": "Founder & Lead Engineer",
+      "body": "Latar belakang Ilham adalah fullstack developer di perusahaan tekstil, tempat ia membangun semi-ERP untuk HR dan keuangan serta infrastruktur DevOps. Bidangnya pengembangan full-stack, arsitektur sistem, DevOps, dan konsultasi IT."
+    }
+  },
+  "ecosystem": {
+    "title": "Xyn Hub",
+    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami siapkan. Setiap nama di bawah ditandai aktif, direncanakan, atau masa depan.",
+    "status": {
+      "active": "Aktif",
+      "planned": "Direncanakan",
+      "future": "Masa depan"
+    },
+    "waitlist": {
+      "title": "Waitlist Xyn ERP dan Xyn POS",
+      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Tinggalkan email bila Anda ingin dikabari."
+    }
+  },
+  "insights": {
+    "title": "Insight",
+    "intro": "Tulisan XYN tentang infrastruktur startup, pilihan backend antara Laravel dan Golang, serta cara memilih vendor IT.",
+    "read": "Baca artikel {title}",
+    "author": "Ditulis oleh {name}",
+    "published": "Terbit {date}",
+    "updated": "Diperbarui {date}",
+    "contents": "Daftar isi",
+    "more": "Artikel lain"
+  },
+  "faq": {
+    "title": "Tanya Jawab",
+    "intro": "Jawaban tentang layanan, proses, biaya, garansi, dan kepemilikan kode di XYN.",
+    "categories": {
+      "about": "Tentang XYN",
+      "services": "Layanan",
+      "technology": "Teknologi",
+      "process": "Proses",
+      "pricing": "Biaya",
+      "support": "Dukungan",
+      "legal": "Kontrak dan hak",
+      "ecosystem": "Xyn Hub"
+    },
+    "anchor": "Tautan ke pertanyaan: {question}"
+  },
+  "contact": {
+    "title": "Hubungi Kami",
+    "intro": "Ceritakan proyek Anda lewat form ini. Kami membalas dalam 24 jam pada hari kerja.",
+    "direct": {
+      "title": "Hubungi langsung",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "location": "Lokasi"
+    }
+  },
+  "legal": {
+    "privacy": "Privasi",
+    "terms": "Syarat Layanan",
+    "contents": "Daftar isi"
+  },
+  "forms": {
+    "optional": "Opsional",
+    "name": {
+      "title": "Nama",
+      "required": "Isi nama Anda.",
+      "tooShort": "Nama minimal 2 karakter.",
+      "tooLong": "Nama maksimal 100 karakter."
+    },
+    "email": {
+      "title": "Email",
+      "help": "Balasan kami dikirim ke alamat ini.",
+      "required": "Isi alamat email Anda.",
+      "invalid": "Tulis email lengkap, misalnya nama@contoh.com.",
+      "tooLong": "Email maksimal 254 karakter."
+    },
+    "company": {
+      "title": "Perusahaan",
+      "tooLong": "Nama perusahaan maksimal 120 karakter."
+    },
+    "phone": {
+      "title": "Nomor WhatsApp atau telepon",
+      "help": "Awali dengan kode negara, misalnya +6281234567890.",
+      "invalid": "Tulis nomor dengan kode negara, tanpa spasi atau tanda hubung."
+    },
+    "service": {
+      "title": "Layanan yang dibutuhkan",
+      "placeholder": "Pilih layanan",
+      "required": "Pilih satu layanan.",
+      "options": {
+        "custom-software": "Pengembangan software custom",
+        "it-consulting": "Konsultasi IT dan strategi teknologi",
+        "developer-talent": "Pencarian talenta developer",
+        "cloud-infrastructure": "Kubernetes dan infrastruktur cloud",
+        "product-design": "Desain UI/UX dan produk",
+        "maintenance-support": "Pemeliharaan dan dukungan",
+        "unsure": "Belum tahu, bantu saya memilih"
+      }
+    },
+    "budget": {
+      "title": "Perkiraan anggaran",
+      "placeholder": "Pilih kisaran",
+      "options": {
+        "under-15m": "Di bawah Rp 15 juta",
+        "15m-50m": "Rp 15 juta sampai 50 juta",
+        "50m-150m": "Rp 50 juta sampai 150 juta",
+        "150m-500m": "Rp 150 juta sampai 500 juta",
+        "over-500m": "Di atas Rp 500 juta",
+        "unsure": "Belum tahu, bantu rekomendasikan"
+      }
+    },
+    "message": {
+      "title": "Cerita proyek Anda",
+      "help": "Apa yang ingin dibangun, masalah apa yang diselesaikan, dan siapa penggunanya. Minimal 20 karakter.",
+      "required": "Ceritakan proyek Anda.",
+      "tooShort": "Tambahkan sedikit detail, minimal 20 karakter.",
+      "tooLong": "Pesan maksimal 4000 karakter."
+    },
+    "consent": {
+      "text": "Saya setuju XYN memakai data ini untuk menanggapi permintaan saya, sesuai <privacy>Kebijakan Privasi</privacy>.",
+      "required": "Centang persetujuan untuk melanjutkan."
+    },
+    "invalidSummary": "{count, plural, other {# isian perlu diperbaiki.}}",
+    "botCheck": "Selesaikan pemeriksaan keamanan sebelum mengirim.",
+    "lead": {
+      "submit": "Kirim Kebutuhan Proyek",
+      "sending": "Mengirim pesan",
+      "successTitle": "Pesan Anda terkirim",
+      "successBody": "Kami sudah menerima kebutuhan proyek Anda dan akan membalas ke email yang Anda tulis.",
+      "failureTitle": "Pesan belum terkirim",
+      "whatsappText": "Halo XYN, saya {name}. Saya ingin membahas proyek: {message}"
+    },
+    "waitlist": {
+      "product": {
+        "title": "Produk",
+        "required": "Pilih satu produk.",
+        "options": {
+          "xyn-erp": "Xyn ERP",
+          "xyn-pos": "Xyn POS"
+        }
+      },
+      "consent": "Saya setuju XYN memakai email ini untuk mengabari saya tentang {product}, sesuai <privacy>Kebijakan Privasi</privacy>.",
+      "submit": "Gabung Waitlist",
+      "sending": "Mendaftarkan email",
+      "successTitle": "Anda masuk waitlist {product}",
+      "successBody": "Kami akan mengabari lewat email bila ada perkembangan.",
+      "failureTitle": "Email belum terdaftar"
+    }
+  },
+  "meta": {
+    "siteName": "XYN",
+    "titleTemplate": "{title} | XYN",
+    "home": {
+      "title": "XYN, software house dan konsultan IT di Surakarta",
+      "description": "XYN membangun software custom, menyiapkan Kubernetes dan infrastruktur cloud, serta mencarikan developer. Berbasis di Surakarta, Jawa Tengah."
+    },
+    "services": {
+      "title": "Layanan",
+      "description": "Enam layanan XYN: software custom, konsultasi IT, talenta developer, Kubernetes dan cloud, desain UI/UX, serta pemeliharaan."
+    },
+    "work": {
+      "title": "Studi Kasus",
+      "description": "Enam proyek dari pengalaman founder XYN, termasuk semi-ERP, CMMS, sistem POS, dan infrastruktur Kubernetes beserta monitoringnya."
+    },
+    "about": {
+      "title": "Tentang XYN",
+      "description": "Cerita XYN (Extended Synaptic), arti namanya, visi, misi, nilai, dan founder Ilham Ramadhan. Didirikan di Surakarta pada 2025."
+    },
+    "ecosystem": {
+      "title": "Ekosistem Xyn Hub",
+      "description": "Xyn Hub menaungi XYN dan produk yang direncanakan, termasuk Xyn ERP dan Xyn POS. Gabung waitlist untuk dikabari perkembangannya."
+    },
+    "insights": {
+      "title": "Insight",
+      "description": "Artikel XYN tentang strategi infrastruktur untuk startup, perbandingan Laravel dan Golang, serta risiko memilih vendor IT yang keliru."
+    },
+    "faq": {
+      "title": "Tanya Jawab",
+      "description": "Jawaban tentang layanan XYN, teknologi yang dipakai, proses kerja, biaya, pembayaran, garansi, kontrak, dan kepemilikan kode."
+    },
+    "contact": {
+      "title": "Hubungi Kami",
+      "description": "Kirim kebutuhan proyek Anda ke XYN lewat form, WhatsApp, atau email. Discovery call pertama berlangsung 30 menit dan gratis."
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "description": "Data pribadi yang dikumpulkan XYN, cara penggunaan dan pembagiannya, hak Anda menurut UU PDP, serta cara menghubungi kami."
+    },
+    "terms": {
+      "title": "Syarat Layanan",
+      "description": "Syarat memakai website dan layanan XYN: perjanjian proyek, pembayaran, kekayaan intelektual, kerahasiaan, dan penyelesaian sengketa."
+    }
+  }
 }
