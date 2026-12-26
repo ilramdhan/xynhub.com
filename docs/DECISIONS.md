@@ -4,6 +4,7 @@ Tambahkan di atas. Jangan menghapus, tandai "diganti oleh D-xx". Format: keputus
 
 | ID | Keputusan | Alasan | Tinjau bila |
 | --- | --- | --- | --- |
+| D-35 | `react-markdown` 10.1.0 dan `remark-gfm` 4.0.1 dipasang untuk artikel dan dokumen hukum. Dirender di server, tanpa HTML mentah | Isinya Markdown dengan tabel. Tanpa JS tambahan di browser, dan HTML mentah dari backend tidak pernah aktif | Artikel butuh komponen interaktif |
 | D-34 | Bentuk dua chevron di hero dihapus. Hero hanya teks dan CTA. Hero 3D (P5-3) dibatalkan dan three tidak dipasang | User menilai bentuknya sangat tidak relevan dengan isi. Scene 3D dibuat dari bentuk yang sama. Menggantikan D-19 dan bagian hero di D-31 | User meminta gambar atau 3D lain di hero |
 | D-33 | FAQ memakai `<details>` bawaan browser, bukan Accordion Radix. Animasi buka dan tutup lewat `::details-content` bila didukung | Jawaban ada di HTML server, bisa dibuka tanpa JavaScript, ditemukan pencarian di halaman, dan tanpa JS tambahan | Butuh perilaku yang tidak ada di `<details>` |
 | D-32 | `gsap` dan `@gsap/react` dipasang. Kodenya hanya dimuat lewat import dinamis setelah hidrasi, dan tidak diunduh saat reduced motion. Pembungkus di `components/motion` me-render children apa adanya, efeknya komponen terpisah yang me-render `null` | JS awal sudah sekitar 185 KB dari anggaran 200 KB, dan konten tidak boleh bergantung pada animasi | Gerak hero terlihat terlambat di perangkat nyata |
