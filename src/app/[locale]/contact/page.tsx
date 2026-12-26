@@ -26,7 +26,7 @@ export default async function ContactPage() {
     <>
       <PageHeader title={t("title")} lead={t("intro")} />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <h2 className="text-title">{t("direct.title")}</h2>
             <dl className="mt-2 grid gap-2">
@@ -55,6 +55,9 @@ export default async function ContactPage() {
           </div>
           <div className="lg:col-span-8">
             <h2 className="mb-6 text-title">{t("form")}</h2>
+            <noscript>
+              <p className="mb-6 font-medium">{t("noScript")}</p>
+            </noscript>
             <NextIntlClientProvider messages={{ forms, errors, common }}>
               <ContactForm />
             </NextIntlClientProvider>

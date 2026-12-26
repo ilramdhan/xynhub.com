@@ -117,6 +117,49 @@ test("?service= also works after a client navigation", async ({ page }) => {
   await expect(service(page)).toHaveText("Konsultasi IT dan strategi teknologi");
 });
 
+test("the preselected service stays when the query goes away", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, "/id/contact?service=it-consulting");
+  const chosen = "Konsultasi IT dan strategi teknologi";
+  await expect(service(page)).toHaveText(chosen);
+  await page.getByRole("banner").getByRole("link", { name: "Mulai Proyek Anda" }).click();
+  await expect(page).toHaveURL(/\/id\/contact$/);
+  await submit(page).click();
+  await expect(failure(page)).toBeVisible();
+  await expect(service(page)).toHaveText(chosen);
+});
+
+test("after going back the form sends exactly what it shows", async ({ page }) => {
+  await open(page);
+  await page.getByRole("checkbox").click();
+  await service(page).click();
+  await page.getByRole("option").first().click();
+  await submit(page).click();
+  await expect(failure(page).getByRole("link", { name: "Chat WhatsApp" })).toHaveAttribute(
+    "target",
+    "_blank",
+  );
+  await page.goto("/id/services");
+  await page.goBack();
+  await expect(submit(page)).toBeEnabled();
+  const shown = {
+    consent: (await page.getByRole("checkbox").getAttribute("aria-checked")) === "true",
+    service: (await service(page).textContent()) !== "Pilih layanan",
+  };
+  const sent = await form(page).evaluate((element) => {
+    const data = new FormData(element as HTMLFormElement);
+    return { consent: data.has("consent"), service: !!data.get("service") };
+  });
+  expect(sent).toEqual(shown);
+});
+
+test("a long message scrolls inside its field", async ({ page }) => {
+  await open(page);
+  const message = page.locator("main [name=message]");
+  await message.fill("x".repeat(4000));
+  expect((await message.boundingBox())!.height).toBeLessThanOrEqual(384);
+});
+
 test("fields say what they expect", async ({ page }) => {
   await open(page);
   for (const [name, attributes] of Object.entries({
@@ -149,6 +192,15 @@ test("the direct contacts are there without JavaScript", async ({ browser }) => 
   for (const name of ["name", "email", "message"]) {
     await expect(page.locator(`main [name=${name}]`)).toBeVisible();
   }
+  // Playwright's text selectors skip <noscript>.
+  const notice = main.locator("noscript p");
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("Form ini butuh JavaScript.");
+  // Sending would only reload the page and lose what was typed.
+  await expect(submit(page)).toBeDisabled();
+  await page.locator("main [name=name]").fill("Budi");
+  await page.locator("main [name=name]").press("Enter");
+  await expect(page.locator("main [name=name]")).toHaveValue("Budi");
   await context.close();
 });
 
@@ -211,7 +263,12 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const locale of ["id", "en"]) {
-      await open(page, `/${locale}/contact`);
+      // The longest options, which have to be cut off instead of widening the page.
+      for (const option of ["cloud-infrastructure", "it-consulting"]) {
+        await open(page, `/${locale}/contact?service=${option}`);
+        await expect(page.getByRole("combobox").first()).toHaveText(/Kubernetes|IT/);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      }
       await page.evaluate(() => document.fonts.ready.then(() => {}));
       await form(page)
         .getByRole("button", { name: /Kirim|Send/ })
@@ -238,7 +295,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         .evaluateAll((all) =>
           all.flatMap((item) => {
             // The checkbox grows its 24px box with a pseudo-element.
-            const grown = item.getAttribute("role") === "checkbox" ? 22 : 0;
+            const grown = -2 * (parseFloat(getComputedStyle(item, "::after").top) || 0);
             const height = item.getBoundingClientRect().height + grown;
             return height < 44 ? [`${item.textContent}: ${height}`] : [];
           }),

@@ -2,7 +2,7 @@
 
 import { LoaderCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -45,6 +45,8 @@ export type LeadFormState =
   | { status: "invalid"; errors: Partial<Record<LeadField, string>> }
   | { status: "failed"; message: string };
 
+const never = () => () => {};
+
 const contactLink = "inline-flex min-h-11 items-center font-medium wrap-anywhere underline";
 
 /** `service` preselects an option until the visitor picks one. Unknown values are ignored. */
@@ -61,6 +63,13 @@ export function LeadForm({
   const common = useTranslations("common");
   const id = useId();
   const [picked, setPicked] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  // Until then a submit would reload the page and lose everything without a word.
+  const hydrated = useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
   const panel = useRef<HTMLDivElement>(null);
   const previous = useRef(state.status);
 
@@ -182,6 +191,8 @@ export function LeadForm({
             {label("service")}
             <Select
               name="service"
+              // The browser would restore the hidden select after "back", but not what is shown.
+              autoComplete="off"
               required
               value={picked || (SERVICES.find((option) => option === service) ?? "")}
               // Radix reports "" from its hidden native select when the value is set from outside.
@@ -202,7 +213,7 @@ export function LeadForm({
           </Field>
           <Field>
             {label("budget", true)}
-            <Select name="budget">
+            <Select name="budget" autoComplete="off">
               <SelectTrigger {...control("budget")}>
                 <SelectValue placeholder={t("budget.placeholder")} />
               </SelectTrigger>
@@ -219,12 +230,26 @@ export function LeadForm({
         </FieldGroup>
         <Field>
           {label("message")}
-          <Textarea {...control("message", true)} required minLength={20} maxLength={4000} />
+          <Textarea
+            {...control("message", true)}
+            required
+            minLength={20}
+            maxLength={4000}
+            className="max-h-96"
+          />
           {help("message")}
           {error("message")}
         </Field>
         <Field orientation="horizontal">
-          <Checkbox {...control("consent")} required />
+          {/* Radix's own hidden input can be restored as checked while the box looks empty. */}
+          <Checkbox
+            {...control("consent")}
+            name={undefined}
+            required
+            checked={agreed}
+            onCheckedChange={(checked) => setAgreed(checked === true)}
+          />
+          {agreed && <input type="hidden" name="consent" value="on" />}
           <FieldContent>
             <FieldLabel htmlFor={`${id}-consent`} className="font-normal">
               {t.rich("consent.text", {
@@ -249,7 +274,8 @@ export function LeadForm({
             <p className="font-medium text-destructive">{t("lead.failureTitle")}</p>
             <p className="mt-1">{state.message}</p>
             <div className="mt-2 flex flex-wrap gap-x-6">
-              <a href={site.whatsapp.href} className={contactLink}>
+              {/* A new tab here too, or coming back would find an empty form. */}
+              <a href={site.whatsapp.href} target="_blank" className={contactLink}>
                 {common("whatsapp")}
               </a>
               <a href={`mailto:${site.email}`} className={contactLink}>
@@ -261,6 +287,7 @@ export function LeadForm({
         <Button
           type="submit"
           size="lg"
+          disabled={!hydrated}
           aria-disabled={sending || undefined}
           aria-busy={sending || undefined}
           className="h-auto min-h-13 max-w-full shrink py-3 whitespace-normal sm:self-start"
