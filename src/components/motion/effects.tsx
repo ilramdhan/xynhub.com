@@ -110,8 +110,8 @@ export function DrawLinesEffect({ target, late }: EffectProps) {
 
 /** Opening an answer or a late image moves the positions below it. Returns the cleanup. */
 function refreshOnResize() {
-  const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
-  const observer = new ResizeObserver(() => void refresh.restart(true));
+  // `true` waits for 0.2s of quiet and for the end of a scroll, which a refresh would interrupt.
+  const observer = new ResizeObserver(() => ScrollTrigger.refresh(true));
   observer.observe(document.body);
   return () => observer.disconnect();
 }

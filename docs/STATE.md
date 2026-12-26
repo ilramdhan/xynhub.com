@@ -61,6 +61,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
+| P7-1 | Daftar langkah "Cara kerja" bisa terpotong di 1024x600 bila hanya teks yang diperbesar 200% lewat CSS. Daftar itu dekoratif, isi langkah tetap terbaca di kanan |
 | P6-2, uji ditunda | Belum dijalankan: container sehat, matikan satu replika saat ada request (`kill` dan `stop`), `POST` yang sedang berjalan saat dihentikan, revalidasi di filesystem read-only (lebih dari 1 jam), env tidak valid menjadi `unhealthy`, dan e2e terhadap container. Langkah menyalakannya ada di README, uji failover ada di job `docker` pada `ci.yml`. `playwright.config.ts` selalu menjalankan server sendiri, jadi e2e container butuh config sementara |
 | P6-5 | Jeda antar replika saat deploy bergilir harus lebih dari 10 detik (`fail_duration` di Caddyfile). Tunnel diarahkan ke `http://caddy:8080` |
 | W9 berjalan | Pekerjaan yang belum digabungkan ada di worktree `.claude/worktrees/`: P4-3 di `agent-a48e10db659d8777c`. Jangan hapus worktree itu. Isinya belum diperiksa orchestrator |

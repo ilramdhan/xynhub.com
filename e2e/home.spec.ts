@@ -218,6 +218,12 @@ test.describe("the steps of how we work", () => {
     await page
       .locator("main details")
       .evaluateAll((all) => all.forEach((item) => item.toggleAttribute("open", true)));
+    // Far enough to leave the old range, or the marker would be right without a refresh.
+    await page
+      .locator("main > section")
+      .first()
+      .evaluate((section) => (section.style.paddingBottom = "3000px"));
+    await page.waitForTimeout(500);
     for (const index of [5, 2, 0]) {
       await readStep(page, index);
       await expect(activeName(page)).toHaveText(steps.id[index]!);
@@ -343,6 +349,25 @@ test.describe("the steps of how we work", () => {
       await expect(activeName(page)).toHaveCount(0);
     });
   });
+});
+
+test("the title moves when the page is reached through a link", async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector("h1 > *")) document.documentElement.dataset.split = "";
+    }).observe(document, { childList: true, subtree: true });
+  });
+  // A page with effects, so that GSAP is there before the title.
+  await page.goto("/id/dev/motion");
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    delete document.documentElement.dataset.split;
+    (window as unknown as { next: { router: { push(url: string): void } } }).next.router.push(
+      "/id",
+    );
+  });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Perluas Batas Digital Anda.");
+  await expect(page.locator("html")).toHaveAttribute("data-split");
 });
 
 test("the title is visible from the first frame and ends as plain text", async ({ page }) => {
