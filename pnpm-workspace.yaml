@@ -1,0 +1,4 @@
+# Minutes. Holds back releases younger than one day.
+minimumReleaseAge: 1440
+# No dependency needs an install script. pnpm fails the install when a new one appears.
+allowBuilds: {}

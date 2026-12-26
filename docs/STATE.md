@@ -3,17 +3,17 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 **Wave aktif:** W1
-**Task berikutnya:** P0-1
+**Task berikutnya:** P0-3
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** commit awal, `git rev-list --max-parents=0 HEAD`
+**Base review:** `e93d42b`, branch `wave/1`
 
 ## Progres
 
 | Fase | Status | Catatan |
 | --- | --- | --- |
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
-| P0 Fondasi repo | Belum | |
+| P0 Fondasi repo | Berjalan | P0-1 dan P0-2 selesai |
 | P1 Design system dan shell | Belum | |
 | P2 Kontrak, mock, konten | Belum | |
 | P3 Halaman | Belum | |
@@ -27,7 +27,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 | Wave | Status |
 | --- | --- |
-| W1 | Belum |
+| W1 | Berjalan |
 | W2 | Belum |
 | W3 | Belum |
 | W4 | Belum |
@@ -62,6 +62,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P0-2 · ESLint, Prettier, Vitest, Playwright. `pnpm start` menjalankan server standalone karena `next start` tidak mendukung `output: standalone` · check, build, dan 3 e2e lulus, 3 import terlarang ditolak lint
+- 2026-12-26 · P0-1 · aplikasi Next.js kosong · install frozen, typecheck, dan build lulus dari kondisi bersih, `tmp-dir` dan `.env.local` di-ignore
 - 2026-12-26 · persiapan · 34 task disusun menjadi 13 wave. User memilih repo tetap publik dan mengizinkan push `main` pertama
 - 2026-12-26 · persiapan · commit awal di `main`, belum di-push
 - 2026-12-26 · persiapan · 15 temuan audit dokumen dan 3 catatan ringan diperbaiki · lint OpenAPI dan pemeriksaan silang dokumen

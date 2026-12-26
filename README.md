@@ -2,7 +2,7 @@
 
 Website XYN (Extended Synaptic), software house dan konsultan IT di Surakarta, Indonesia. Dwibahasa ID dan EN.
 
-**Status:** persiapan selesai, aplikasi belum dibangun. Posisi terbaru ada di [docs/STATE.md](docs/STATE.md).
+**Status:** persiapan selesai, fondasi aplikasi sedang dibangun. Posisi terbaru ada di [docs/STATE.md](docs/STATE.md).
 
 ## Dokumen
 
@@ -29,4 +29,18 @@ Folder `tmp-dir/` berisi dokumen brand internal dan tidak masuk git. Simpan sali
 
 ## Menjalankan lokal
 
-Diisi pada task P0-1.
+Butuh Node.js 24 (minimal 22.13) dan pnpm 12.28.0, yang dikunci lewat `packageManager`.
+
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+Buka <http://localhost:3000>. `API_BASE_URL` kosong berarti data mock, jadi backend tidak diperlukan.
+
+| Perintah | Fungsi |
+| --- | --- |
+| `pnpm check` | Lint, format, typecheck, unit test |
+| `pnpm build` | Build produksi |
+| `pnpm e2e` | Playwright terhadap hasil build. Jalankan `APP_ENV=test pnpm build` dan `pnpm exec playwright install chromium webkit` lebih dulu |

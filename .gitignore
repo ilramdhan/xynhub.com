@@ -8,5 +8,17 @@ yarn-error.log*
 /.pnp
 .pnp.js
 
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+playwright-report/
+test-results/
+coverage/
+.design/
+
+.DS_Store
+.idea/
 .vscode/*
 /tmp-dir
