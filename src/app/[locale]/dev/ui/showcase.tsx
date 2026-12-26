@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowUpRightIcon, LoaderCircleIcon, MenuIcon } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
+import { LeadForm, type LeadFormState } from "@/components/forms/lead-form";
 import { Section } from "@/components/layout/section";
 import {
   Accordion,
@@ -81,6 +83,50 @@ function ServiceSelect(props: React.ComponentProps<typeof SelectTrigger> & { val
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+/** Every state of the form, with the messages of the current language. */
+function LeadForms() {
+  const locale = useLocale();
+  const t = useTranslations("forms");
+  const codes = useTranslations("errors.codes");
+  const [tried, setTried] = useState(false);
+  const states: [string, LeadFormState][] = [
+    // Submitting shows the success panel taking the focus. Nothing is sent.
+    ["Kosong", { status: tried ? "sent" : "idle" }],
+    [
+      "Error per field",
+      {
+        status: "invalid",
+        errors: {
+          name: t("name.required"),
+          email: t("email.invalid"),
+          company: t("company.tooLong"),
+          phone: t("phone.invalid"),
+          service: t("service.required"),
+          message: t("message.tooShort"),
+          consent: t("consent.required"),
+        },
+      },
+    ],
+    ["Mengirim", { status: "sending" }],
+    ["Gagal", { status: "failed", message: codes("unavailable") }],
+    ["Sukses", { status: "sent" }],
+  ];
+
+  return (
+    <div className="grid gap-12 lg:grid-cols-2">
+      {states.map(([name, state]) => (
+        <div key={name} data-lead={state.status}>
+          <h3 className="mb-6 font-medium">{name}</h3>
+          {/* The page is Indonesian, the form follows the locale of the URL. */}
+          <div lang={locale}>
+            <LeadForm state={state} onSubmit={() => setTried(true)} />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -334,6 +380,10 @@ export function Showcase() {
             </Field>
           </FieldGroup>
         </div>
+      </Group>
+
+      <Group title="LeadForm">
+        <LeadForms />
       </Group>
 
       <Group title="Skeleton">

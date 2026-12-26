@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -18,6 +20,8 @@ export default async function DevUiPage() {
   await connection();
   if (!["local", "test", "preview"].includes(env.APP_ENV)) notFound();
 
+  const { forms, errors, common } = await getMessages();
+
   return (
     <>
       <div lang="id">
@@ -25,7 +29,9 @@ export default async function DevUiPage() {
           title="Komponen UI"
           lead="Semua komponen dan state-nya. Halaman internal, tidak tampil di produksi."
         />
-        <Showcase />
+        <NextIntlClientProvider messages={{ forms, errors, common }}>
+          <Showcase />
+        </NextIntlClientProvider>
       </div>
       <CtaBand />
     </>
