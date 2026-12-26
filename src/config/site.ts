@@ -9,10 +9,3 @@ export const site = {
 export const mainNav = ["services", "work", "about", "insights"] as const;
 export const footerNav = ["services", "work", "about", "ecosystem", "insights", "faq"] as const;
 export const legalNav = ["privacy", "terms"] as const;
-
-/**
- * For links to pages that do not exist yet, because prefetching them logs a 404 on every page.
- * Temporary: delete it and its uses once /about, /insights, /ecosystem, /faq and /legal/*
- * are built.
- */
-export const prefetchPages = false;

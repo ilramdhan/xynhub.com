@@ -245,7 +245,15 @@
       "extended": "Extended means going beyond limits, and being extensible by design.",
       "synaptic": "Synaptic comes from synapse, the connection point between neurons. XYN connects businesses, technology, and people in the same way.",
       "combined": "Together they mean an extended network of connections that turns ideas into reality.",
-      "diagram": "Diagram of the XYN name: business and technology connected across a synapse gap"
+      "diagram": "Diagram of the XYN name: business, technology, and people connected to XYN",
+      "diagramText": "View the diagram as text",
+      "diagramParts": "Connected by {system}:",
+      "nodes": {
+        "business": "Business",
+        "technology": "Technology",
+        "people": "People",
+        "xyn": "XYN"
+      }
     },
     "vision": {
       "title": "Vision",
@@ -287,7 +295,7 @@
   },
   "ecosystem": {
     "title": "Xyn Hub",
-    "intro": "Xyn Hub is the parent brand for XYN and the products we plan. Each name below is marked active, planned, or future.",
+    "intro": "Xyn Hub is the parent brand for XYN and the products we plan.",
     "status": {
       "active": "Active",
       "planned": "Planned",
@@ -295,10 +303,18 @@
     },
     "waitlist": {
       "title": "Xyn ERP and Xyn POS waitlist",
-      "body": "Both are still planned, with no release date or price yet. Leave your email if you want to hear from us."
-    }
+      "body": "Both are still planned, with no release date or price yet. Join the waitlist if you want to hear from us.",
+      "noScript": "This form needs JavaScript. To join the waitlist, email the address below."
+    },
+    "unavailable": {
+      "planned": "The products in this group are not available yet. We are still planning them.",
+      "future": "The products in this group are not available yet. We have set them for the future."
+    },
+    "viewServices": "View XYN services"
   },
   "insights": {
+    "table": "Table",
+    "code": "Code",
     "title": "Insights",
     "intro": "Writing from XYN on startup infrastructure, choosing between Laravel and Golang, and picking an IT vendor.",
     "read": "Read the article {title}",
@@ -310,6 +326,7 @@
     "readingTime": "{minutes} min read"
   },
   "faq": {
+    "nav": "Question categories",
     "title": "FAQ",
     "intro": "Answers about XYN services, process, pricing, warranty, and code ownership.",
     "categories": {
@@ -363,7 +380,7 @@
     "phone": {
       "title": "WhatsApp or phone number",
       "help": "Start with the country code, for example +6281234567890.",
-      "invalid": "Write the number with its country code, without spaces or hyphens."
+      "invalid": "Write the full number with its country code, for example +6281234567890."
     },
     "service": {
       "title": "Service you need",
@@ -410,11 +427,13 @@
       "successTitle": "Your message was sent",
       "successBody": "We have your project brief and will reply to the email address you entered.",
       "failureTitle": "Your message was not sent",
-      "whatsappText": "Hello XYN, I am {name}. I would like to discuss a project: {message}"
+      "whatsappText": "Hello XYN, I am {name}. I would like to discuss a project: {message}",
+      "unsureTitle": "Your message may not have been sent"
     },
     "waitlist": {
       "product": {
         "title": "Product",
+        "placeholder": "Choose a product",
         "required": "Choose a product.",
         "options": {
           "xyn-erp": "Xyn ERP",
@@ -426,7 +445,8 @@
       "sending": "Adding your email",
       "successTitle": "You are on the {product} waitlist",
       "successBody": "We will email you when there is news.",
-      "failureTitle": "Your email was not added"
+      "failureTitle": "Your email was not added",
+      "unsureTitle": "Your email may not have been added"
     },
     "botCheckFailed": "The security check did not load. Use WhatsApp or email. What you typed is still here."
   },
@@ -451,7 +471,7 @@
     },
     "ecosystem": {
       "title": "The Xyn Hub ecosystem",
-      "description": "Xyn Hub is the parent of XYN and its planned products, including Xyn ERP and Xyn POS. Join the waitlist to hear how they progress."
+      "description": "Xyn Hub is the parent of XYN and its planned products, including Xyn ERP and Xyn POS. Join the waitlist if you want to hear how they progress."
     },
     "insights": {
       "title": "Insights",

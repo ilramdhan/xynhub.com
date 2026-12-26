@@ -1,0 +1,15 @@
+# Allow list: tmp-dir, .claude, .design, .git, docs, e2e, reports, node_modules, .next and
+# server env files never reach the build context. Add new build inputs here.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!src
+!messages
+!content
+!public
+**/.env*
+**/.DS_Store

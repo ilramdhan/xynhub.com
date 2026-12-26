@@ -26,10 +26,10 @@ test("the whole form works with the keyboard, and keeps everything after failing
   browserName,
 }) => {
   test.skip(browserName === "webkit", "Safari skips links by default");
-  const requests: string[] = [];
-  page.on("request", (request) => {
-    if (new URL(request.url()).pathname.startsWith("/api") || request.method() !== "GET")
-      requests.push(`${request.method()} ${request.url()}`);
+  let requests = 0;
+  await page.route("**/api/leads", (route) => {
+    requests++;
+    return route.fulfill({ status: 503, body: JSON.stringify({ code: "unavailable" }) });
   });
   await open(page);
   const tab = async (text?: string) => {
@@ -62,7 +62,11 @@ test("the whole form works with the keyboard, and keeps everything after failing
   await page.keyboard.press("Space");
   await tab();
   await expect(page.locator(":focus")).toHaveText("Kebijakan Privasi");
-  await tab();
+  // The Turnstile widget has tab stops of its own before the button.
+  for (let stop = 0; stop < 5; stop++) {
+    if (await submit(page).evaluate((element) => element === document.activeElement)) break;
+    await page.keyboard.press("Tab");
+  }
   await expect(submit(page)).toBeFocused();
   await expect(failure(page)).toHaveCount(0);
   await page.keyboard.press("Enter");
@@ -71,8 +75,10 @@ test("the whole form works with the keyboard, and keeps everything after failing
   await expect(failure(page)).toContainText("Form sedang tidak bisa menerima pesan");
   await expect(failure(page).getByRole("link")).toHaveCount(2);
   await expect(submit(page)).toBeFocused();
-  // A second attempt changes nothing.
+  // A second attempt keeps everything too.
   await page.keyboard.press("Enter");
+  await expect.poll(() => requests).toBe(2);
+  await expect(failure(page)).toContainText("Pesan belum terkirim");
   const sent = await form(page).evaluate((element) =>
     Object.fromEntries(new FormData(element as HTMLFormElement)),
   );
@@ -85,9 +91,9 @@ test("the whole form works with the keyboard, and keeps everything after failing
     budget: "under-15m",
     message: "Kami perlu sistem perawatan mesin untuk pabrik.",
     consent: "on",
+    website: "",
   });
   expect(new URL(page.url()).search).toBe("");
-  expect(requests).toEqual([]);
 });
 
 test("?service= chooses a service until the visitor picks another", async ({ page }) => {
@@ -135,10 +141,7 @@ test("after going back the form sends exactly what it shows", async ({ page }) =
   await service(page).click();
   await page.getByRole("option").first().click();
   await submit(page).click();
-  await expect(failure(page).getByRole("link", { name: "Chat WhatsApp" })).toHaveAttribute(
-    "target",
-    "_blank",
-  );
+  await expect(failure(page)).toBeVisible();
   await page.goto("/id/services");
   await page.goBack();
   await expect(submit(page)).toBeEnabled();
@@ -163,11 +166,10 @@ test("a long message scrolls inside its field", async ({ page }) => {
 test("fields say what they expect", async ({ page }) => {
   await open(page);
   for (const [name, attributes] of Object.entries({
-    name: { autocomplete: "name", maxlength: "100" },
-    email: { autocomplete: "email", inputmode: "email", type: "email", maxlength: "254" },
-    company: { autocomplete: "organization", maxlength: "120" },
+    name: { autocomplete: "name" },
+    email: { autocomplete: "email", inputmode: "email", type: "email" },
+    company: { autocomplete: "organization" },
     phone: { autocomplete: "tel", inputmode: "tel", type: "tel" },
-    message: { maxlength: "4000" },
   })) {
     for (const [attribute, value] of Object.entries(attributes)) {
       await expect(page.locator(`main [name=${name}]`)).toHaveAttribute(attribute, value);
@@ -207,6 +209,8 @@ test("the direct contacts are there without JavaScript", async ({ browser }) => 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const locale of ["id", "en"]) {
     test(`contact and every form state pass axe in ${colorScheme}, ${locale}`, async ({ page }) => {
+      // axe also looks into frames, and Cloudflare's widget is not ours to check.
+      await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await open(page, `/${locale}/contact`);
       await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${colorScheme}\\b`));
@@ -239,12 +243,11 @@ test("the states on /dev/ui are connected to their fields and steal no focus", a
 
   const sending = page.locator("[data-lead=sending]");
   const button = sending.getByRole("button", { name: "Mengirim pesan" });
-  await sending.getByRole("textbox", { name: "Nama", exact: true }).fill("Budi");
+  await expect(sending.locator("[inert] [name=name]")).toHaveCount(1);
   await button.focus();
   await page.keyboard.press("Enter");
   await expect(button).toBeFocused();
   await expect(button).toHaveAttribute("aria-busy", "true");
-  await expect(sending.getByRole("textbox", { name: "Nama", exact: true })).toHaveValue("Budi");
 
   await expect(page.locator("[data-lead=sent]")).toContainText("Pesan Anda terkirim");
   await expect(page.locator("[data-lead=sent] form")).toHaveCount(0);

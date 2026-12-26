@@ -94,11 +94,6 @@ test("controls work with the keyboard and return focus", async ({ page }) => {
 
   await page.locator("#consent").press("Space");
   await expect(page.locator("#consent")).toBeChecked();
-
-  const question = page.getByRole("button", { name: /Dengan siapa/ });
-  await question.press("Enter");
-  await expect(question).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText(/Langsung dengan lead engineer/)).toBeVisible();
 });
 
 test("enabled controls have a 44px touch target and the page never scrolls sideways", async ({

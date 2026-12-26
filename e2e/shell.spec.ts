@@ -267,6 +267,8 @@ for (const [width, locale] of [
 ] as const) {
   test(`no sideways scroll or broken words at ${width}px in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
+    // The title of the home page is split into lines while it moves.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const path of [`/${locale}`, `/${locale}/missing`]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

@@ -245,7 +245,15 @@
       "extended": "Extended berarti melampaui batas dan bisa diperluas sesuai kebutuhan.",
       "synaptic": "Synaptic berasal dari sinaps, titik sambung antar neuron. XYN menyambungkan bisnis, teknologi, dan manusia dengan cara serupa.",
       "combined": "Gabungan keduanya berarti jaringan koneksi yang diperluas untuk mengubah ide menjadi kenyataan.",
-      "diagram": "Diagram arti nama XYN: bisnis dan teknologi tersambung melewati celah sinaps"
+      "diagram": "Diagram arti nama XYN: bisnis, teknologi, dan manusia tersambung ke XYN",
+      "diagramText": "Lihat diagram sebagai teks",
+      "diagramParts": "Yang disambungkan {system}:",
+      "nodes": {
+        "business": "Bisnis",
+        "technology": "Teknologi",
+        "people": "Manusia",
+        "xyn": "XYN"
+      }
     },
     "vision": {
       "title": "Visi",
@@ -287,7 +295,7 @@
   },
   "ecosystem": {
     "title": "Xyn Hub",
-    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami rencanakan. Setiap nama di bawah ditandai aktif, direncanakan, atau masa depan.",
+    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami rencanakan.",
     "status": {
       "active": "Aktif",
       "planned": "Direncanakan",
@@ -295,10 +303,18 @@
     },
     "waitlist": {
       "title": "Waitlist Xyn ERP dan Xyn POS",
-      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Tinggalkan email bila Anda ingin dikabari."
-    }
+      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Gabung waitlist bila Anda ingin dikabari.",
+      "noScript": "Form ini butuh JavaScript. Untuk masuk waitlist, kirim email ke alamat berikut."
+    },
+    "unavailable": {
+      "planned": "Produk di kelompok ini belum tersedia. Kami masih merencanakannya.",
+      "future": "Produk di kelompok ini belum tersedia. Kami menempatkannya untuk masa depan."
+    },
+    "viewServices": "Lihat layanan XYN"
   },
   "insights": {
+    "table": "Tabel",
+    "code": "Kode",
     "title": "Insight",
     "intro": "Tulisan XYN tentang infrastruktur startup, pilihan backend antara Laravel dan Golang, serta cara memilih vendor IT.",
     "read": "Baca artikel {title}",
@@ -310,6 +326,7 @@
     "readingTime": "{minutes} menit baca"
   },
   "faq": {
+    "nav": "Kategori pertanyaan",
     "title": "Tanya Jawab",
     "intro": "Jawaban tentang layanan, proses, biaya, garansi, dan kepemilikan kode di XYN.",
     "categories": {
@@ -363,7 +380,7 @@
     "phone": {
       "title": "Nomor WhatsApp atau telepon",
       "help": "Awali dengan kode negara, misalnya +6281234567890.",
-      "invalid": "Tulis nomor dengan kode negara, tanpa spasi atau tanda hubung."
+      "invalid": "Tulis nomor lengkap dengan kode negara, misalnya +6281234567890."
     },
     "service": {
       "title": "Layanan yang dibutuhkan",
@@ -410,11 +427,13 @@
       "successTitle": "Pesan Anda terkirim",
       "successBody": "Kami sudah menerima kebutuhan proyek Anda dan akan membalas ke email yang Anda tulis.",
       "failureTitle": "Pesan belum terkirim",
-      "whatsappText": "Halo XYN, saya {name}. Saya ingin membahas proyek: {message}"
+      "whatsappText": "Halo XYN, saya {name}. Saya ingin membahas proyek: {message}",
+      "unsureTitle": "Pesan mungkin belum terkirim"
     },
     "waitlist": {
       "product": {
         "title": "Produk",
+        "placeholder": "Pilih produk",
         "required": "Pilih satu produk.",
         "options": {
           "xyn-erp": "Xyn ERP",
@@ -426,7 +445,8 @@
       "sending": "Mendaftarkan email",
       "successTitle": "Anda masuk waitlist {product}",
       "successBody": "Kami akan mengabari lewat email bila ada perkembangan.",
-      "failureTitle": "Email belum terdaftar"
+      "failureTitle": "Email belum terdaftar",
+      "unsureTitle": "Email mungkin belum terdaftar"
     },
     "botCheckFailed": "Pemeriksaan keamanan gagal dimuat. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang."
   },
@@ -451,7 +471,7 @@
     },
     "ecosystem": {
       "title": "Ekosistem Xyn Hub",
-      "description": "Xyn Hub menaungi XYN dan produk yang direncanakan, termasuk Xyn ERP dan Xyn POS. Gabung waitlist untuk dikabari perkembangannya."
+      "description": "Xyn Hub menaungi XYN dan produk yang direncanakan, termasuk Xyn ERP dan Xyn POS. Gabung waitlist bila Anda ingin dikabari perkembangannya."
     },
     "insights": {
       "title": "Insight",

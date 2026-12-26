@@ -250,7 +250,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 
 - **Skill:** `frontend-design`, `emil-design-eng`, `shadcn`
 - **File:** `src/app/[locale]/{insights,faq,legal}/**`, `src/components/sections/prose.tsx`
-- **Langkah:** render Markdown dengan `react-markdown` dan `remark-gfm`, tanpa HTML mentah dan heading mulai dari H2. Artikel punya daftar isi. FAQ memakai Accordion per kategori dengan link anchor. Halaman legal `noindex` sampai U4 selesai.
+- **Langkah:** render Markdown dengan `react-markdown` dan `remark-gfm`, tanpa HTML mentah dan heading mulai dari H2. Artikel punya daftar isi. FAQ memakai `FaqList` (`<details>`, D-33) per kategori dengan link anchor. Halaman legal `noindex` sampai U4 selesai.
 - **Selesai jika:** tabel dan kode dalam artikel tidak melebar di 390px.
 - **Verifikasi:** test bahwa `<script>` dan `javascript:` dalam Markdown tidak aktif
 

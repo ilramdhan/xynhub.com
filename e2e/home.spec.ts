@@ -168,3 +168,225 @@ test("metadata names the page, its canonical URL and both languages", async ({ p
   expect(await path("link[hreflang=x-default]")).toBe("/");
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "en_US");
 });
+
+const processSection = (page: Page) => page.locator("main > section").nth(3);
+const names = (page: Page) => processSection(page).locator("ul > li");
+const activeName = (page: Page) => processSection(page).locator("ul > li[data-active]");
+const readStep = (page: Page, index: number) =>
+  processSection(page)
+    .locator("ol > li")
+    .nth(index)
+    .evaluate((step) => step.scrollIntoView({ block: "center", behavior: "instant" }));
+
+const steps = {
+  id: ["Discovery", "Proposal", "Kickoff", "Pengembangan", "Serah terima", "Dukungan"],
+  en: ["Discovery", "Proposal", "Kickoff", "Development", "Handover", "Support"],
+};
+const desktop = { width: 1440, height: 900 };
+
+test.describe("the steps of how we work", () => {
+  test.use({ viewport: desktop });
+
+  test("the list follows reading down and up, without a gap", async ({ page }) => {
+    await page.goto("/id");
+    // Before the section the first step counts, after it the last one.
+    await expect(activeName(page)).toHaveText("Discovery");
+    for (const index of [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0]) {
+      await readStep(page, index);
+      await expect(activeName(page)).toHaveText(steps.id[index]!);
+      await expect(activeName(page).locator("span")).toHaveCSS("opacity", "1");
+      await expect(names(page).first()).toBeInViewport({ ratio: 1 });
+      await expect(names(page).last()).toBeInViewport({ ratio: 1 });
+    }
+
+    // Between two steps, small distances at a time.
+    const top = await page.evaluate(() => scrollY);
+    for (let offset = 0; offset < 900; offset += 60) {
+      await page.evaluate((y) => scrollTo(0, y), top + offset);
+      await expect(activeName(page)).toHaveCount(1);
+    }
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect(activeName(page)).toHaveText("Dukungan");
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(activeName(page)).toHaveText("Discovery");
+  });
+
+  test("the list is still right after an answer above or below has opened", async ({ page }) => {
+    await page.goto("/id");
+    await readStep(page, 3);
+    await expect(activeName(page)).toHaveText("Pengembangan");
+    await page
+      .locator("main details")
+      .evaluateAll((all) => all.forEach((item) => item.toggleAttribute("open", true)));
+    // Far enough to leave the old range, or the marker would be right without a refresh.
+    await page
+      .locator("main > section")
+      .first()
+      .evaluate((section) => (section.style.paddingBottom = "3000px"));
+    await page.waitForTimeout(500);
+    for (const index of [5, 2, 0]) {
+      await readStep(page, index);
+      await expect(activeName(page)).toHaveText(steps.id[index]!);
+    }
+  });
+
+  test("resizing to a phone and back keeps the positions", async ({ page }) => {
+    await page.goto("/id");
+    await readStep(page, 3);
+    await expect(activeName(page)).toHaveText("Pengembangan");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(names(page).first()).toBeHidden();
+    await expect(activeName(page)).toHaveCount(0);
+    await readStep(page, 1);
+    await expect(processSection(page).locator("ol > li").nth(1)).toBeInViewport({ ratio: 1 });
+
+    await page.setViewportSize(desktop);
+    for (const index of [4, 1]) {
+      await readStep(page, index);
+      await expect(activeName(page)).toHaveText(steps.id[index]!);
+      const { y } = (await processSection(page).getByRole("heading", { level: 2 }).boundingBox())!;
+      expect(y).toBeGreaterThanOrEqual(64);
+    }
+  });
+
+  test("the column is sticky only where it fits", async ({ page }) => {
+    await page.goto("/id");
+    const column = processSection(page).locator("div:has(> h2)");
+    await page.setViewportSize({ width: 1024, height: 600 });
+    await expect(column).toHaveCSS("position", "sticky");
+    await readStep(page, 3);
+    await expect(names(page).last()).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize({ width: 1024, height: 400 });
+    await expect(column).toHaveCSS("position", "static");
+  });
+
+  test("changing the language halfway starts the new list correctly", async ({ page }) => {
+    await page.goto("/id");
+    await readStep(page, 3);
+    await expect(activeName(page)).toHaveText("Pengembangan");
+    await page.getByRole("link", { name: "English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(names(page)).toHaveText(steps.en);
+    for (const index of [3, 4]) {
+      await readStep(page, index);
+      await expect(activeName(page)).toHaveText(steps.en[index]!);
+    }
+  });
+
+  test("keyboard focus stays visible while passing the sticky column", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName === "webkit", "Safari skips links by default");
+    await page.goto("/id");
+    await expect(activeName(page)).toHaveCount(1);
+    const before = page.locator("main > section").nth(2).getByRole("link").last();
+    const after = page.locator("main > section").nth(6).locator("summary").first();
+    const uncovered = () =>
+      page.evaluate(() => {
+        const focused = document.activeElement!;
+        const { x, y, width, height } = focused.getBoundingClientRect();
+        return focused.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      });
+    await before.focus();
+    for (const [key, target] of [
+      ["Tab", after],
+      ["Shift+Tab", before],
+    ] as const) {
+      await page.keyboard.press(key);
+      await expect(target).toBeFocused();
+      await expect(target).toBeInViewport({ ratio: 1 });
+      await expect.poll(uncovered).toBe(true);
+    }
+  });
+
+  test("leaving the page stops the list, returning starts it again", async ({ page }) => {
+    await page.goto("/id");
+    for (let round = 0; round < 2; round++) {
+      await readStep(page, 2);
+      await expect(activeName(page)).toHaveText("Kickoff");
+      await names(page).evaluateAll((left) => Object.assign(window, { left }));
+      await page
+        .getByRole("navigation", { name: "Navigasi utama" })
+        .getByRole("link", { name: "Layanan" })
+        .click();
+      await expect(page).toHaveURL(/\/id\/services$/);
+      // A trigger that stayed behind would mark a name while this page scrolls.
+      await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(300);
+      const marked = await page.evaluate(() =>
+        (window as unknown as { left: Element[] }).left.map((name) =>
+          name.hasAttribute("data-active"),
+        ),
+      );
+      expect(marked).toEqual(Array(6).fill(false));
+      await page.goBack();
+      await expect(page).toHaveURL(/\/id$/);
+      await expect(names(page)).toHaveText(steps.id);
+    }
+  });
+
+  test("reduced motion shows every step and marks none", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/id", { waitUntil: "networkidle" });
+    for (const index of [0, 5]) {
+      await readStep(page, index);
+      await expect(processSection(page).locator("ol > li").nth(index)).toBeInViewport({ ratio: 1 });
+      await expect(names(page)).toHaveText(steps.id);
+      await expect(activeName(page)).toHaveCount(0);
+    }
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+    test("every step is there and none is marked", async ({ page }) => {
+      await page.goto("/id");
+      await expect(processSection(page).getByRole("heading", { level: 3 })).toHaveText(steps.id);
+      for (const text of await processSection(page).locator("ol :is(h3, p)").all()) {
+        await expect(text).toBeVisible();
+      }
+      await expect(activeName(page)).toHaveCount(0);
+    });
+  });
+});
+
+test("the title moves when the page is reached through a link", async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector("h1 > *")) document.documentElement.dataset.split = "";
+    }).observe(document, { childList: true, subtree: true });
+  });
+  // A page with effects, so that GSAP is there before the title.
+  await page.goto("/id/dev/motion");
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    delete document.documentElement.dataset.split;
+    (window as unknown as { next: { router: { push(url: string): void } } }).next.router.push(
+      "/id",
+    );
+  });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Perluas Batas Digital Anda.");
+  await expect(page.locator("html")).toHaveAttribute("data-split");
+});
+
+test("the title is visible from the first frame and ends as plain text", async ({ page }) => {
+  await page.addInitScript(() => {
+    const hidden: string[] = [];
+    Object.assign(window, { hidden });
+    const look = () => {
+      for (const node of document.querySelectorAll("h1, h1 *")) {
+        const { opacity, visibility } = getComputedStyle(node);
+        if (opacity !== "1" || visibility !== "visible") hidden.push(node.outerHTML);
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.goto("/id");
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveText("Perluas Batas Digital Anda.");
+  await page.waitForTimeout(1500);
+  await expect(title.locator("> *")).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { hidden: string[] }).hidden)).toEqual([]);
+});

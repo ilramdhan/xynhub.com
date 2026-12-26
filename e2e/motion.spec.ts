@@ -167,11 +167,18 @@ test("lines on screen at scroll position 0 are drawn without scrolling", async (
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(".h-dvh { display: none }");
     document.adoptedStyleSheets = [sheet];
+    // Recorded, because the drawing can be over before a busy machine looks at it.
+    new MutationObserver((changes) => {
+      for (const { target } of changes) {
+        const path = target as SVGElement;
+        if (path.style.strokeDasharray && path.closest("[data-testid=wide]"))
+          document.documentElement.dataset.drawn = "";
+      }
+    }).observe(document, { attributeFilter: ["style"], subtree: true });
   });
   await page.goto(url);
-  const path = page.locator("[data-testid=wide] path").last();
-  await expect(path).toBeInViewport();
-  await expect(path).not.toHaveCSS("stroke-dasharray", "none");
+  await expect(page.locator("[data-testid=wide] path").last()).toBeInViewport();
+  await expect(page.locator("html")).toHaveAttribute("data-drawn");
   await expectLinesComplete(page);
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
@@ -213,8 +220,12 @@ test("the heading also moves when the page is reached through a link", async ({ 
       if (document.querySelector("h1 > *")) document.documentElement.dataset.split = "";
     }).observe(document, { childList: true, subtree: true });
   });
+  // Puts GSAP in the cache. A slow download is a reason to stay still, which is another test.
+  await page.goto(url);
+  await effectsReady(page);
   await page.goto("/id/dev/ui");
   await page.waitForTimeout(500);
+  await expect(page.locator("html")).not.toHaveAttribute("data-split");
   // No link leads here from a page without effects, so this uses the router of Next.
   await page.evaluate((href) => {
     const next = (window as unknown as { next: { router: { push(url: string): void } } }).next;

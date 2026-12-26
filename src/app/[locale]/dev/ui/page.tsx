@@ -3,10 +3,23 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { Section } from "@/components/layout/section";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
+import { renderProse } from "@/components/sections/prose";
 import { env } from "@/config/env";
 import { Showcase } from "./showcase";
+
+// No article has a table or a code block yet, so their overflow is checked here.
+const PROSE = `## Prose
+
+| Lingkungan | Alamat | Perintah |
+| --- | --- | --- |
+| Produksi | contoh.example/lingkungan/produksi/utama | jalankan-pemeriksaan-lengkap |
+
+\`\`\`
+kubectl get pods --all-namespaces --output=wide --sort-by=.metadata.creationTimestamp --watch
+\`\`\``;
 
 export const dynamicParams = false;
 
@@ -32,6 +45,7 @@ export default async function DevUiPage() {
         <NextIntlClientProvider messages={{ forms, errors, common }}>
           <Showcase />
         </NextIntlClientProvider>
+        <Section>{renderProse(PROSE, { table: "Tabel", code: "Kode" }).content}</Section>
       </div>
       <CtaBand />
     </>

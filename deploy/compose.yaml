@@ -1,0 +1,59 @@
+name: xynhub
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 30s
+
+x-web: &web
+  <<: *hardening
+  image: ${WEB_IMAGE:?Set WEB_IMAGE to the web image, by digest in production}
+  env_file: [web.env]
+  environment:
+    CLIENT_IP_SOURCE: cloudflare
+  tmpfs:
+    - /app/.next/cache:size=64m,uid=1000,gid=1000,mode=0700
+    - /tmp:size=16m,mode=1777
+  mem_limit: 512m
+  cpus: 1
+  pids_limit: 200
+  networks: [app]
+
+services:
+  web-a: *web
+  web-b: *web
+
+  caddy:
+    <<: *hardening
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    user: "1000:1000"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    tmpfs:
+      - /data:size=16m,uid=1000,gid=1000
+      - /config:size=1m,uid=1000,gid=1000
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    networks: [app, edge]
+
+  cloudflared:
+    <<: *hardening
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    command: tunnel --no-autoupdate run
+    # TUNNEL_TOKEN. Not required here, so the local override works without it.
+    env_file:
+      - path: tunnel.env
+        required: false
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    depends_on: [caddy]
+    # Not on `app`: the tunnel reaches Caddy only.
+    networks: [edge]
+
+networks:
+  app:
+  edge:

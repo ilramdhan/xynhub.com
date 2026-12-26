@@ -2,7 +2,7 @@
 
 Website XYN (Extended Synaptic), software house dan konsultan IT di Surakarta, Indonesia. Dwibahasa ID dan EN.
 
-**Status:** persiapan selesai, fondasi repo selesai, halaman belum dibangun. Posisi terbaru ada di [docs/STATE.md](docs/STATE.md).
+**Status:** semua halaman dan kedua form sudah ditulis, belum dirilis. Posisi terbaru ada di [docs/STATE.md](docs/STATE.md).
 
 ## Dokumen
 
@@ -44,3 +44,22 @@ Buka <http://localhost:3000>. `API_BASE_URL` kosong berarti data mock, jadi back
 | `pnpm check` | Lint, format, typecheck, unit test |
 | `pnpm build` | Build produksi |
 | `pnpm e2e` | Playwright terhadap hasil build. Jalankan `APP_ENV=test pnpm build` dan `pnpm exec playwright install chromium webkit` lebih dulu |
+
+## Image Docker
+
+Satu image untuk satu environment: halaman statis dan `NEXT_PUBLIC_*` ditentukan saat build. Contoh mode mock di lokal:
+
+```bash
+docker build -t xynhub-web:local \
+  --build-arg APP_ENV=test \
+  --build-arg SITE_URL=http://localhost:8080 \
+  --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA .
+echo TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA > deploy/web.env
+WEB_IMAGE=xynhub-web:local docker compose -f deploy/compose.yaml -f deploy/compose.local.yaml up -d --wait
+```
+
+Buka <http://localhost:8080>.
+
+Dengan backend asli, tambahkan `--build-arg API_BASE_URL=...` dan `--secret id=api_token,env=API_TOKEN`. Jangan memberi token lewat `--build-arg`. Perubahan token atau isi backend tidak membatalkan cache build, jadi tambahkan `--no-cache-filter build`.
+
+Di server, isi `deploy/web.env` dan `deploy/tunnel.env` (contoh nama variabel ada di file `.example`), arahkan tunnel ke `http://caddy:8080`, lalu jalankan hanya `deploy/compose.yaml` dengan `WEB_IMAGE` berupa digest.
