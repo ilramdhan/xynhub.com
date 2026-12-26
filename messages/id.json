@@ -213,6 +213,7 @@
       }
     },
     "count": "{count, plural, =0 {Tidak ada proyek} other {# proyek}}",
+    "countIn": "{count, plural, other {# proyek}} di industri {industry}",
     "view": "Baca studi kasus {title}"
   },
   "workDetail": {
@@ -326,6 +327,8 @@
   "contact": {
     "title": "Hubungi Kami",
     "intro": "Ceritakan proyek Anda lewat form ini. Kami membalas dalam 24 jam pada hari kerja.",
+    "form": "Gambaran proyek",
+    "noScript": "Form ini butuh JavaScript. Tanpa itu, hubungi kami lewat WhatsApp atau email di halaman ini.",
     "direct": {
       "title": "Hubungi langsung",
       "email": "Email",

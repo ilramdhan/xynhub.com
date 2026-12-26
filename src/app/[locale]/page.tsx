@@ -3,15 +3,15 @@ import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { CaseStudyDiagram } from "@/components/sections/case-study-diagram";
 import { CarouselControls } from "@/components/sections/carousel-controls";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqList } from "@/components/sections/faq-list";
-import { SystemDiagram } from "@/components/sections/system-diagram";
+import { TitleLink } from "@/components/sections/title-link";
 import { Button } from "@/components/ui/button";
-import { env } from "@/config/env";
 import { prefetchPages } from "@/config/site";
-import { getPathname, Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/metadata";
 import {
   getCaseStudies,
   getCaseStudy,
@@ -38,34 +38,9 @@ const PROVEN_POINTS = ["fullStack", "scalable", "stack"] as const;
 const OTHER_POINTS = ["transparent", "local", "longTerm"] as const;
 const TECHNOLOGY = ["frontend", "backend", "data", "infrastructure", "monitoring"] as const;
 
-const ogLocale = { id: "id_ID", en: "en_US" };
-
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const t = await getTranslations("meta");
-  const title = t("home.title");
-  const description = t("home.description");
-  const path = (target: typeof locale) => getPathname({ href: "/", locale: target });
-
-  return {
-    metadataBase: new URL(env.SITE_URL),
-    title,
-    description,
-    alternates: {
-      canonical: path(locale),
-      // "/" sends visitors to the language of their browser.
-      languages: { id: path("id"), en: path("en"), "x-default": "/" },
-    },
-    openGraph: {
-      type: "website",
-      siteName: t("siteName"),
-      title,
-      description,
-      url: path(locale),
-      locale: ogLocale[locale],
-      alternateLocale: routing.locales.filter((other) => other !== locale).map((l) => ogLocale[l]),
-    },
-  };
+  const t = await getTranslations("meta.home");
+  return pageMetadata({ path: "/", title: t("title"), description: t("description") });
 }
 
 const present = <T,>(value: T | null | undefined): value is T => value != null;
@@ -131,14 +106,10 @@ function Hero() {
         <p className="mt-4 max-w-[58ch] text-lead text-muted-foreground md:mt-6">{t("subtitle")}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
           <Button asChild size="lg" className={button}>
-            <Link href="/contact" prefetch={prefetchPages}>
-              {common("startProject")}
-            </Link>
+            <Link href="/contact">{common("startProject")}</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className={button}>
-            <Link href="/work" prefetch={prefetchPages}>
-              {common("viewWork")}
-            </Link>
+            <Link href="/work">{common("viewWork")}</Link>
           </Button>
         </div>
       </Container>
@@ -146,21 +117,13 @@ function Hero() {
   );
 }
 
-// Padding, so that one and two line titles start at the same height.
-const titleLink = "inline-flex min-h-11 items-center py-2 hover:underline";
-
 function ServiceTitle({ slug, title }: ServiceSummary) {
   const t = useTranslations("services");
   return (
     <h3 className="text-title">
-      <Link
-        href={`/services/${slug}`}
-        prefetch={prefetchPages}
-        aria-label={t("view", { name: title })}
-        className={titleLink}
-      >
+      <TitleLink href={`/services/${slug}`} label={t("view", { name: title })}>
         {title}
-      </Link>
+      </TitleLink>
     </h3>
   );
 }
@@ -201,7 +164,6 @@ function Services({
               <div className="mt-auto pt-6">
                 <Link
                   href={`/work/${proof.slug}`}
-                  prefetch={prefetchPages}
                   aria-label={work("view", { title: proof.title })}
                   className="inline-flex min-h-11 items-center py-2 font-medium underline"
                 >
@@ -280,14 +242,12 @@ function Project({ project }: { project: CaseStudy }) {
       <div className="grid gap-x-6 gap-y-4 md:grid-cols-12">
         <div className="md:col-span-5">
           <h3 className="text-title">
-            <Link
+            <TitleLink
               href={`/work/${project.slug}`}
-              prefetch={prefetchPages}
-              aria-label={work("view", { title: project.title })}
-              className={titleLink}
+              label={work("view", { title: project.title })}
             >
               {project.title}
-            </Link>
+            </TitleLink>
           </h3>
           <p className="text-sm text-muted-foreground">{project.clientLabel}</p>
           <p className="text-sm text-muted-foreground">
@@ -297,16 +257,7 @@ function Project({ project }: { project: CaseStudy }) {
         <p className="max-w-[65ch] md:col-span-7 md:pt-2">{project.summary}</p>
       </div>
       <div className="mt-8 md:mt-12">
-        <SystemDiagram
-          diagram={project.diagram}
-          labels={{
-            title: t("diagram", { title: project.title }),
-            text: t("diagramText"),
-            parts: (system) => t("diagramParts", { system }),
-            relations: t("diagramRelations"),
-            relation: (from, to) => t("diagramRelation", { from, to }),
-          }}
-        />
+        <CaseStudyDiagram project={project} />
       </div>
       <p className="mt-4 max-w-[65ch]">
         {project.outcomes

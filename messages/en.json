@@ -213,6 +213,7 @@
       }
     },
     "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+    "countIn": "{count, plural, one {# project} other {# projects}} in {industry}",
     "view": "Read the {title} case study"
   },
   "workDetail": {
@@ -326,6 +327,8 @@
   "contact": {
     "title": "Contact Us",
     "intro": "Tell us about your project using this form. We reply within 24 hours on business days.",
+    "form": "Project brief",
+    "noScript": "This form needs JavaScript. Without it, contact us by WhatsApp or email on this page.",
     "direct": {
       "title": "Reach us directly",
       "email": "Email",

@@ -1,14 +1,15 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
-import { prefetchPages, site } from "@/config/site";
+import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 // Lets a label wrap when it does not fit, for example at 320px with enlarged text.
 const wrap = "h-auto min-h-13 max-w-full shrink py-3 text-center whitespace-normal";
 
-export function CtaBand() {
+/** `service` is preselected in the contact form. */
+export function CtaBand({ service }: { service?: string }) {
   const t = useTranslations("layout.ctaBand");
   const common = useTranslations("common");
 
@@ -29,7 +30,7 @@ export function CtaBand() {
                 "bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-primary-hover",
               )}
             >
-              <Link href="/contact" prefetch={prefetchPages}>
+              <Link href={service ? { pathname: "/contact", query: { service } } : "/contact"}>
                 {common("startProject")}
               </Link>
             </Button>

@@ -222,7 +222,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** halaman lengkap dan layak rilis tanpa animasi apa pun.
 - **Verifikasi:** pemeriksaan UI dan gerbang anti-slop, Lighthouse mobile ≥ 90. **Berhenti dan minta user menilai sebelum P3-2.**
 
-### P3-2. Layanan
+### P3-2. Layanan · selesai
 
 - **Skill:** `frontend-design`, `emil-design-eng`, `shadcn`
 - **File:** `src/app/[locale]/services/**`
@@ -230,7 +230,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** 12 halaman detail ter-generate dan slug salah menghasilkan 404.
 - **Verifikasi:** e2e navigasi indeks ke detail ke kontak
 
-### P3-3. Studi kasus
+### P3-3. Studi kasus · selesai
 
 - **Skill:** `frontend-design`, `emil-design-eng`, `vercel-composition-patterns`
 - **File:** `src/app/[locale]/work/**`
@@ -254,7 +254,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** tabel dan kode dalam artikel tidak melebar di 390px.
 - **Verifikasi:** test bahwa `<script>` dan `javascript:` dalam Markdown tidak aktif
 
-### P3-6. Kontak
+### P3-6. Kontak · selesai
 
 - **Baca:** API (`LeadInput`), CONTENT · **Skill:** `frontend-design`, `emil-design-eng`, `shadcn`
 - **File:** `src/app/[locale]/contact/**`, `src/components/forms/lead-form.tsx`

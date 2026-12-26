@@ -21,7 +21,7 @@ Berasal dari arah A di P3-0 (D-31), tanpa bentuk di hero (D-34):
 | Bagian | Komposisi |
 | --- | --- |
 | Hero | Hanya teks rata kiri dan dua CTA, tanpa gambar. Section Layanan langsung menyusul. H1 dan kedua CTA terlihat tanpa scroll di 1440x900 dan 390x844 |
-| Layanan | Dua layanan utama sebagai panel `surface` dengan lebar 7 banding 5, masing-masing dengan satu studi kasus dan peran founder. Daftar aktivitas hanya ada di halaman detail. Empat layanan lain berupa baris teks |
+| Layanan | Dua layanan utama sebagai panel `surface` dengan lebar 7 banding 5, masing-masing dengan satu studi kasus dan peran founder. Daftar aktivitas tidak ada di beranda, hanya di halaman layanan. Empat layanan lain berupa baris teks |
 | Mengapa XYN | Poin dengan bukti memakai `title` dan `lead`. Poin tanpa bukti sengaja lebih kecil: judul `body` 500 |
 | Studi kasus | Latar `surface`. Urutan slide: judul, konteks dan peran founder, ringkasan, diagram, lalu paling banyak dua kalimat dampak. Slide berikutnya mengintip |
 | Diagram | Modul di kiri, sistem di kanan, garis `link` mengipas melewati celah. Relasi antarmodul memakai garis `foreground` berpanah. Di layar sempit modul ditumpuk di atas sistem |
