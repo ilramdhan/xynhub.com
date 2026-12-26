@@ -49,3 +49,15 @@ test.each([
 ])("%s", (_, text, background, ratio) => {
   expect(contrast(text, background).toFixed(2)).toBe(ratio.toFixed(2));
 });
+
+// Minimums in DESIGN.md that have no measured row.
+test.each([
+  ["light", light],
+  ["dark", dark],
+])("%s field borders, errors and hovered buttons are readable", (_, theme) => {
+  for (const background of [theme.background, theme.surface]) {
+    expect(contrast(theme.input, background)).toBeGreaterThanOrEqual(3);
+    expect(contrast(theme.destructive, background)).toBeGreaterThanOrEqual(4.5);
+  }
+  expect(contrast(theme["primary-foreground"], theme["primary-hover"])).toBeGreaterThanOrEqual(4.5);
+});

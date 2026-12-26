@@ -62,7 +62,12 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
-| P2-1 | `pnpm start` menjalankan server standalone yang tidak membaca `.env.local`. Saat `env.ts` mewajibkan env, tambahkan nilainya di `playwright.config.ts` dan pada step build di `ci.yml` |
+| P1-3 | Skala bawaan Tailwind seperti `rounded-md` dan `shadow-lg` masih ada. Sesuaikan kelas shadcn agar hanya memakai nilai di DESIGN |
+| P1-4 | Focus ring `link` tidak terlihat di atas `CtaBand` yang juga `primary`. Putuskan warnanya di DESIGN dulu. next-themes butuh `suppressHydrationWarning` di `<html>` |
+| P2-2 | Cukup isi file JSON. Fixture divalidasi saat dimuat, dan test memeriksa slug serta urutan sama di kedua bahasa |
+| P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
+| P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
+| P6-2 | Env tidak valid tidak menghentikan server standalone, hanya menjawab 500. Healthcheck harus menangkapnya |
 | P6-2 | Tambahkan ekosistem `docker` ke `.github/dependabot.yml` bersama `Dockerfile` |
 | PR Dependabot pertama | Setelah squash merge, periksa CI `main`. Upload CodeQL bisa gagal bila run itu mendapat token read-only |
 | Pengaturan GitHub | Jangan aktifkan CodeQL default setup, karena berbenturan dengan CodeQL di `ci.yml`. Dependabot security updates masih nonaktif, menunggu keputusan user |

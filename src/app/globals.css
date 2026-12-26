@@ -162,8 +162,8 @@
   h3,
   h4 {
     text-wrap: balance;
-    /* Long Indonesian words in Syne are wider than a phone. */
-    overflow-wrap: break-word;
+    /* Long Indonesian words in Syne are wider than a phone. `anywhere` also shrinks grid items. */
+    overflow-wrap: anywhere;
   }
 
   p {

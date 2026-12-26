@@ -25,4 +25,9 @@ test("unprefixed paths get a locale, API paths and files do not", async ({ reque
   expect((await get("/api/missing")).status()).toBe(404);
   expect((await get("/missing.txt")).status()).toBe(404);
   expect((await get("/id/missing")).status()).toBe(404);
+
+  const unknownLocale = await get("/foo.bar");
+  expect(unknownLocale.status()).toBe(404);
+  // A year-long s-maxage would keep the 404 alive after the file is added.
+  expect(unknownLocale.headers()["cache-control"]).not.toContain("s-maxage");
 });
