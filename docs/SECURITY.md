@@ -21,12 +21,12 @@ Situs ini tidak punya login, pembayaran, atau unggahan. Yang perlu dilindungi: d
 Yang murah lebih dulu. Berhenti pada kegagalan pertama.
 
 1. `Content-Type` harus `application/json`, jika tidak `415`.
-2. Host pada `Origin` harus sama dengan host request, jika tidak `403`. `Origin` kosong ditolak.
-3. Body maksimal 32 KB, dihitung saat stream dibaca. Jangan percaya `Content-Length`. Lewat batas `413`.
-4. Rate limit: 5 request per 10 menit per IP, per endpoint. Lewat batas `429` dengan `Retry-After`.
+2. Host pada `Origin` harus sama dengan host request, jika tidak `403`. `Origin` kosong ditolak. Host dibaca dari header `Host`, bukan `X-Forwarded-Host`, jadi proxy di depan Next wajib meneruskan `Host` asli.
+3. Body maksimal 32 KB, dihitung saat stream dibaca. Jangan percaya `Content-Length`. Lewat batas `413`. Body yang belum lengkap dalam 10 detik dijawab `503`.
+4. Rate limit: 5 request per 10 menit per IP, per endpoint. Lewat batas `429` dengan `Retry-After`. Sliding window Upstash adalah perkiraan, jadi lonjakan di pergantian window bisa meloloskan sampai 10. Diterima karena Turnstile tetap memeriksa tiap request.
 5. Validasi Zod dan `Idempotency-Key`, gagal `422`.
 6. Honeypot terisi: balas `201` palsu, jangan teruskan.
-7. Turnstile diverifikasi di server. Cocokkan `success`, `hostname` dengan `SITE_URL`, dan `action`. Gagal `403`. Secret uji Cloudflare selalu menjawab `hostname: example.com` tanpa `action`, ditandai `metadata.result_with_testing_key: true`. Untuk jawaban itu kedua pencocokan dilewati di luar produksi, dan request ditolak di produksi.
+7. Turnstile diverifikasi di server. Cocokkan `success`, `hostname` dengan `SITE_URL`, dan `action` (`leads` atau `waitlist`, sama dengan widget). Gagal `403`. Secret uji Cloudflare selalu menjawab `hostname: example.com` tanpa `action`, ditandai `metadata.result_with_testing_key: true`. Untuk jawaban itu kedua pencocokan dilewati di luar produksi, dan request ditolak di produksi.
 8. Teruskan ke backend lewat `apiFetch`.
 
 ### Saat layanan pendukung mati
@@ -47,7 +47,9 @@ Token Turnstile berlaku 5 menit dan sekali pakai. Setelah gagal kirim, widget ha
 
 - `vercel`: `x-vercel-forwarded-for`.
 - `cloudflare`: `CF-Connecting-IP`. Aman hanya jika container tidak bisa dijangkau selain lewat Tunnel.
-- `none`: satu bucket bersama. Hanya untuk lokal.
+- `none`: satu bucket bersama. Hanya untuk lokal dan test, dan ditolak `env.ts` di produksi.
+
+IPv6 dihitung per /64. Header yang hilang atau tidak valid masuk ke satu bucket bersama.
 
 IP di-hash dengan HMAC sebelum menjadi key Redis, memakai `TURNSTILE_SECRET_KEY` sebagai kunci.
 

@@ -1,1 +1,614 @@
-[]
+[
+  {
+    "slug": "semi-erp-manufacturing",
+    "title": "Semi-ERP for HR and Finance",
+    "summary": "One system for attendance, payroll, budgets, and financial reports, replacing separate spreadsheets at a textile company.",
+    "industry": "manufacturing",
+    "clientLabel": "Textile company",
+    "period": "2024–2025",
+    "cover": null,
+    "featured": true,
+    "role": "Fullstack Developer (sole developer)",
+    "problem": "The company ran HR and finance on spreadsheets and manual processes. With nothing integrated, data was inconsistent and reporting was slow. Attendance, payroll, and financial records were hard to track.",
+    "solution": "XYN's founder built a custom semi-ERP with Laravel Livewire as the sole developer. The HR and finance modules share one system, with separate access for management, HR staff, and finance staff. The system is in production use.",
+    "features": [
+      "HR module: employee records, attendance, leave, and payroll calculation",
+      "Finance module: budgets, expenses, and financial reporting",
+      "Role-based access control",
+      "Real-time dashboard with key metrics",
+      "PDF reports for payroll and financial summaries"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "semi-erp",
+          "label": "Semi-ERP"
+        },
+        {
+          "id": "hr-module",
+          "label": "HR module"
+        },
+        {
+          "id": "finance-module",
+          "label": "Finance module"
+        },
+        {
+          "id": "access-control",
+          "label": "Access control"
+        },
+        {
+          "id": "dashboard",
+          "label": "Dashboard"
+        },
+        {
+          "id": "pdf-reports",
+          "label": "PDF reports"
+        }
+      ],
+      "edges": [
+        {
+          "from": "hr-module",
+          "to": "semi-erp"
+        },
+        {
+          "from": "finance-module",
+          "to": "semi-erp"
+        },
+        {
+          "from": "access-control",
+          "to": "semi-erp"
+        },
+        {
+          "from": "dashboard",
+          "to": "semi-erp"
+        },
+        {
+          "from": "pdf-reports",
+          "to": "semi-erp"
+        },
+        {
+          "from": "hr-module",
+          "to": "pdf-reports"
+        },
+        {
+          "from": "finance-module",
+          "to": "pdf-reports"
+        }
+      ]
+    },
+    "technologies": ["Laravel Livewire", "PostgreSQL", "Tailwind CSS", "Alpine.js", "PHP 8.2"],
+    "outcomes": [
+      "Payroll processing went from 2 days to 2 hours",
+      "Spreadsheet errors in attendance and salary calculation were eliminated",
+      "Management sees HR and financial data in real time",
+      "One system replaced 5+ separate spreadsheet workflows"
+    ]
+  },
+  {
+    "slug": "retail-pos",
+    "title": "POS System for a Retail Business",
+    "summary": "A replacement for manual cash registers, with a product catalog, real-time stock, sales reports, and cashier shifts.",
+    "industry": "retail",
+    "clientLabel": "Retail business",
+    "period": "2024",
+    "cover": null,
+    "featured": false,
+    "role": "Fullstack Developer",
+    "problem": "The business was still using a manual cash register system. It needed a product catalog, sales tracking, stock alerts, daily sales reports, and support for several cashiers.",
+    "solution": "XYN's founder built a POS system that handles transactions, stock, and sales reports. Each cashier has their own shift record, and products and users are managed from an admin dashboard. The project is complete and delivered.",
+    "features": [
+      "Product catalog with categories, SKUs, variants, and pricing",
+      "Sales transactions with receipt printing",
+      "Real-time inventory with low-stock alerts",
+      "Daily, weekly, and monthly sales reports",
+      "Multiple cashiers with individual shift tracking",
+      "Admin dashboard for products and users"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "pos",
+          "label": "POS"
+        },
+        {
+          "id": "product-catalog",
+          "label": "Product catalog"
+        },
+        {
+          "id": "sales-transactions",
+          "label": "Transactions"
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory"
+        },
+        {
+          "id": "sales-reports",
+          "label": "Sales reports"
+        },
+        {
+          "id": "cashier-shifts",
+          "label": "Cashier shifts"
+        },
+        {
+          "id": "admin-dashboard",
+          "label": "Admin dashboard"
+        }
+      ],
+      "edges": [
+        {
+          "from": "product-catalog",
+          "to": "pos"
+        },
+        {
+          "from": "sales-transactions",
+          "to": "pos"
+        },
+        {
+          "from": "inventory",
+          "to": "pos"
+        },
+        {
+          "from": "sales-reports",
+          "to": "pos"
+        },
+        {
+          "from": "cashier-shifts",
+          "to": "pos"
+        },
+        {
+          "from": "admin-dashboard",
+          "to": "pos"
+        },
+        {
+          "from": "admin-dashboard",
+          "to": "product-catalog"
+        }
+      ]
+    },
+    "technologies": ["Laravel", "PostgreSQL", "Tailwind CSS", "Livewire", "JavaScript"],
+    "outcomes": [
+      "Transaction processing went from 3 minutes to under 30 seconds",
+      "Inventory accuracy improved, and stock no longer runs out without warning",
+      "The owner monitors sales remotely from the dashboard",
+      "Manual end-of-day reconciliation errors were eliminated"
+    ]
+  },
+  {
+    "slug": "industrial-cmms",
+    "title": "CMMS for Machine Maintenance",
+    "summary": "One system for machine maintenance schedules, work orders, and spare parts at a manufacturing company.",
+    "industry": "manufacturing",
+    "clientLabel": "Manufacturing company",
+    "period": "2024",
+    "cover": null,
+    "featured": true,
+    "role": "Fullstack Developer",
+    "problem": "The company struggled to track machine maintenance schedules, work orders, and spare parts. Unplanned downtime was costly, and preventive maintenance was inconsistent because there was no central system.",
+    "solution": "XYN's founder built a Computerized Maintenance Management System (CMMS). It keeps a profile and history for each machine, sends automatic maintenance reminders, and tracks work orders from creation to closing. The project is complete and delivered.",
+    "features": [
+      "Asset registry with machine profiles, specifications, and maintenance history",
+      "Preventive maintenance schedules with automatic reminders",
+      "Work orders: create, assign, track, and close",
+      "Spare parts inventory with reorder level alerts",
+      "Technician performance tracking",
+      "Maintenance cost reporting and analytics"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "cmms",
+          "label": "CMMS"
+        },
+        {
+          "id": "asset-registry",
+          "label": "Asset registry"
+        },
+        {
+          "id": "preventive-maintenance",
+          "label": "Preventive maintenance"
+        },
+        {
+          "id": "work-orders",
+          "label": "Work orders"
+        },
+        {
+          "id": "spare-parts",
+          "label": "Spare parts"
+        },
+        {
+          "id": "technician-performance",
+          "label": "Technician performance"
+        },
+        {
+          "id": "cost-reports",
+          "label": "Cost reports"
+        }
+      ],
+      "edges": [
+        {
+          "from": "asset-registry",
+          "to": "cmms"
+        },
+        {
+          "from": "preventive-maintenance",
+          "to": "cmms"
+        },
+        {
+          "from": "work-orders",
+          "to": "cmms"
+        },
+        {
+          "from": "spare-parts",
+          "to": "cmms"
+        },
+        {
+          "from": "technician-performance",
+          "to": "cmms"
+        },
+        {
+          "from": "cost-reports",
+          "to": "cmms"
+        }
+      ]
+    },
+    "technologies": ["Laravel", "PostgreSQL", "Livewire", "Tailwind CSS", "Chart.js"],
+    "outcomes": [
+      "Preventive maintenance compliance rose from about 40% to about 90%",
+      "Mean Time Between Failures (MTBF) improved as fewer maintenance tasks were missed",
+      "Spare parts stockouts fell by 70% with automated reorder alerts",
+      "Maintenance history is fully digital, with no paper work orders"
+    ]
+  },
+  {
+    "slug": "personal-finance-app",
+    "title": "Personal Finance App",
+    "summary": "A personal project by XYN's founder: a web app for tracking income, expenses, budgets, and savings goals across several accounts.",
+    "industry": "finance",
+    "clientLabel": "Personal project, open source",
+    "period": "2024",
+    "cover": null,
+    "featured": false,
+    "role": "Solo Developer (personal project)",
+    "problem": "XYN's founder needed a tool to track income, expenses, and savings goals across several accounts. Existing apps were too complex, required a subscription, or did not support Indonesian Rupiah properly.",
+    "solution": "He built a personal finance web app that supports cash, bank, and e-wallet accounts. Transactions are grouped into custom categories, with a budget per category and monthly and yearly summaries.",
+    "features": [
+      "Multiple accounts: cash, bank, and e-wallet",
+      "Custom categories for income and expenses",
+      "Budgets per category",
+      "Savings goals with progress tracking",
+      "Monthly and yearly financial summaries",
+      "CSV export of records"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "finance-app",
+          "label": "Finance app"
+        },
+        {
+          "id": "accounts",
+          "label": "Accounts"
+        },
+        {
+          "id": "categories",
+          "label": "Categories"
+        },
+        {
+          "id": "budgets",
+          "label": "Budgets"
+        },
+        {
+          "id": "savings-goals",
+          "label": "Savings goals"
+        },
+        {
+          "id": "summary-reports",
+          "label": "Summary reports"
+        },
+        {
+          "id": "csv-export",
+          "label": "CSV export"
+        }
+      ],
+      "edges": [
+        {
+          "from": "accounts",
+          "to": "finance-app"
+        },
+        {
+          "from": "categories",
+          "to": "finance-app"
+        },
+        {
+          "from": "budgets",
+          "to": "finance-app"
+        },
+        {
+          "from": "savings-goals",
+          "to": "finance-app"
+        },
+        {
+          "from": "summary-reports",
+          "to": "finance-app"
+        },
+        {
+          "from": "csv-export",
+          "to": "finance-app"
+        },
+        {
+          "from": "budgets",
+          "to": "categories"
+        }
+      ]
+    },
+    "technologies": ["Laravel", "PostgreSQL", "Tailwind CSS", "Alpine.js", "Chart.js"],
+    "outcomes": [
+      "The full personal financial picture is visible in one app",
+      "The code serves as an internal reference for work on financial modules"
+    ]
+  },
+  {
+    "slug": "golang-grpc-platform",
+    "title": "Golang gRPC Microservices Platform",
+    "summary": "A personal project by XYN's founder to test a microservices architecture with Golang, gRPC, and Domain-Driven Design on Kubernetes.",
+    "industry": "technology",
+    "clientLabel": "Personal project, architecture showcase",
+    "period": "2024–2025",
+    "cover": null,
+    "featured": false,
+    "role": "Backend Architect & Developer (personal project)",
+    "problem": "XYN's founder wanted to test and demonstrate the ability to build microservices with Golang, gRPC, and Domain-Driven Design. The platform is both a place to learn and a portfolio piece for prospective enterprise clients.",
+    "solution": "He built user, product, and order services as separate bounded contexts. The services communicate over gRPC with Protocol Buffers, and each has its own PostgreSQL database. Everything is deployed to Kubernetes through ArgoCD. The platform is still in active development.",
+    "features": [
+      "Domain-Driven Design (DDD) architecture in each service",
+      "Service-to-service communication over gRPC and Protocol Buffers",
+      "Separate user, product, and order services",
+      "One PostgreSQL database per service",
+      "Kubernetes deployment with separate pods per service",
+      "GitOps deployment with ArgoCD",
+      "Monitoring with Grafana, Prometheus, and Loki"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "microservices-platform",
+          "label": "Microservices platform"
+        },
+        {
+          "id": "user-service",
+          "label": "User service"
+        },
+        {
+          "id": "product-service",
+          "label": "Product service"
+        },
+        {
+          "id": "order-service",
+          "label": "Order service"
+        },
+        {
+          "id": "postgresql",
+          "label": "PostgreSQL per service"
+        },
+        {
+          "id": "argocd",
+          "label": "ArgoCD"
+        },
+        {
+          "id": "kubernetes",
+          "label": "Kubernetes"
+        },
+        {
+          "id": "monitoring",
+          "label": "Monitoring"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user-service",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "product-service",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "order-service",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "postgresql",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "argocd",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "kubernetes",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "monitoring",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "user-service",
+          "to": "postgresql"
+        },
+        {
+          "from": "product-service",
+          "to": "postgresql"
+        },
+        {
+          "from": "order-service",
+          "to": "postgresql"
+        },
+        {
+          "from": "argocd",
+          "to": "kubernetes"
+        },
+        {
+          "from": "kubernetes",
+          "to": "monitoring"
+        }
+      ]
+    },
+    "technologies": [
+      "Golang",
+      "gRPC",
+      "Protocol Buffers",
+      "PostgreSQL",
+      "Kubernetes",
+      "Docker",
+      "ArgoCD",
+      "Grafana",
+      "Prometheus",
+      "Loki",
+      "Promtail"
+    ],
+    "outcomes": [
+      "Used as the reference architecture in XYN's enterprise proposals",
+      "Covers the complete DevOps cycle: code, CI, ArgoCD, Kubernetes, then monitoring"
+    ]
+  },
+  {
+    "slug": "kubernetes-monitoring",
+    "title": "Kubernetes Infrastructure and Monitoring",
+    "summary": "A textile company's internal applications moved from bare servers to Kubernetes, with automated deployments and central monitoring.",
+    "industry": "manufacturing",
+    "clientLabel": "Textile company",
+    "period": "2024–2025",
+    "cover": null,
+    "featured": true,
+    "role": "DevOps / Infrastructure Engineer",
+    "problem": "The company's internal applications ran on bare servers without container orchestration, CI/CD, or monitoring. Deployments were manual and risky. Nobody could see application health or performance.",
+    "solution": "XYN's founder designed and implemented the infrastructure. GitHub Actions triggers a Docker build, then ArgoCD deploys the result to Kubernetes. Prometheus collects metrics, Loki and Promtail collect logs, and both appear in Grafana. The infrastructure is in production and actively maintained.",
+    "features": [
+      "Kubernetes cluster with namespace separation",
+      "CI/CD pipeline from GitHub Actions through Docker build and ArgoCD to Kubernetes",
+      "Grafana dashboards for application and infrastructure metrics",
+      "Prometheus for metrics from all services",
+      "Loki and Promtail for centralized logs",
+      "Alertmanager for critical alerts",
+      "Resource limits and autoscaling policies"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "infrastructure",
+          "label": "Infrastructure"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions"
+        },
+        {
+          "id": "docker-build",
+          "label": "Docker build"
+        },
+        {
+          "id": "argocd",
+          "label": "ArgoCD"
+        },
+        {
+          "id": "kubernetes",
+          "label": "Kubernetes"
+        },
+        {
+          "id": "prometheus",
+          "label": "Prometheus"
+        },
+        {
+          "id": "loki-promtail",
+          "label": "Loki + Promtail"
+        },
+        {
+          "id": "alertmanager",
+          "label": "Alertmanager"
+        },
+        {
+          "id": "grafana",
+          "label": "Grafana"
+        }
+      ],
+      "edges": [
+        {
+          "from": "github-actions",
+          "to": "infrastructure"
+        },
+        {
+          "from": "docker-build",
+          "to": "infrastructure"
+        },
+        {
+          "from": "argocd",
+          "to": "infrastructure"
+        },
+        {
+          "from": "kubernetes",
+          "to": "infrastructure"
+        },
+        {
+          "from": "prometheus",
+          "to": "infrastructure"
+        },
+        {
+          "from": "loki-promtail",
+          "to": "infrastructure"
+        },
+        {
+          "from": "alertmanager",
+          "to": "infrastructure"
+        },
+        {
+          "from": "grafana",
+          "to": "infrastructure"
+        },
+        {
+          "from": "github-actions",
+          "to": "docker-build"
+        },
+        {
+          "from": "docker-build",
+          "to": "argocd"
+        },
+        {
+          "from": "argocd",
+          "to": "kubernetes"
+        },
+        {
+          "from": "prometheus",
+          "to": "grafana"
+        },
+        {
+          "from": "loki-promtail",
+          "to": "grafana"
+        },
+        {
+          "from": "alertmanager",
+          "to": "grafana"
+        }
+      ]
+    },
+    "technologies": [
+      "Kubernetes",
+      "ArgoCD",
+      "GitHub Actions",
+      "Docker",
+      "Grafana",
+      "Prometheus",
+      "Loki",
+      "Promtail",
+      "Alertmanager"
+    ],
+    "outcomes": [
+      "Deployment time went from 30+ minutes by hand to under 5 minutes automated",
+      "Deployments run without downtime through rolling updates",
+      "Metrics, logs, and alerts are visible in one Grafana dashboard",
+      "Issues are detected in minutes, down from hours",
+      "The foundation is reusable as XYN's standard Kubernetes deployment template"
+    ]
+  }
+]

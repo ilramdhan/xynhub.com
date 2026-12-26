@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "id": "what-is-xyn",
+    "category": "about",
+    "question": "Apa itu XYN (Extended Synaptic)?",
+    "answer": "XYN (Extended Synaptic) adalah software house dan konsultan IT di Surakarta. Kami membantu startup, UKM, dan enterprise membangun software custom, mengelola infrastruktur cloud, dan mencari developer."
+  },
+  {
+    "id": "where-is-xyn",
+    "category": "about",
+    "question": "Di mana lokasi XYN?",
+    "answer": "XYN berbasis di Surakarta, Jawa Tengah. Kami bekerja secara remote, jadi proyek Anda bisa berasal dari kota atau negara mana pun."
+  },
+  {
+    "id": "when-was-xyn-founded",
+    "category": "about",
+    "question": "Kapan XYN didirikan?",
+    "answer": "XYN didirikan pada 2025 oleh Ilham Ramadhan, fullstack developer yang berpengalaman membangun sistem enterprise, platform microservices, dan infrastruktur DevOps."
+  },
+  {
+    "id": "international-clients",
+    "category": "about",
+    "question": "Apakah XYN menerima klien internasional?",
+    "answer": "Ya. Komunikasi proyek tersedia dalam Bahasa Indonesia dan Bahasa Inggris. Invoice tersedia dalam IDR dan USD."
+  },
+  {
+    "id": "industries",
+    "category": "about",
+    "question": "Industri apa saja yang bisa XYN tangani?",
+    "answer": "Kami tidak membatasi diri pada satu industri dan menyesuaikan pekerjaan dengan bidang Anda. Studi kasus founder kami mencakup manufaktur, ritel, keuangan pribadi, dan infrastruktur teknologi."
+  },
+  {
+    "id": "contact-xyn",
+    "category": "about",
+    "question": "Bagaimana cara menghubungi XYN?",
+    "answer": "Kirim email ke hello@xynhub.com atau WhatsApp ke +6285723458828."
+  },
+  {
+    "id": "services-offered",
+    "category": "services",
+    "question": "Layanan apa saja yang ditawarkan XYN?",
+    "answer": "Kami mengerjakan software web dan mobile custom, konsultasi IT dan strategi teknologi, pencarian talenta developer, pengelolaan Kubernetes dan infrastruktur cloud, desain UI/UX, serta pemeliharaan dan dukungan."
+  },
+  {
+    "id": "mobile-app",
+    "category": "services",
+    "question": "Apakah XYN bisa membuat aplikasi mobile?",
+    "answer": "Ya. Kami membangun aplikasi mobile lintas platform dengan React Native dan Progressive Web App (PWA). Satu codebase mendukung iOS dan Android."
+  },
+  {
+    "id": "erp-system",
+    "category": "services",
+    "question": "Apakah XYN bisa membangun sistem ERP?",
+    "answer": "Ya. Founder kami pernah membangun semi-ERP dengan modul HR dan keuangan, serta CMMS untuk perawatan mesin. Kami bisa membangun ERP custom dari nol atau mengembangkan sistem yang sudah Anda punya."
+  },
+  {
+    "id": "design-only",
+    "category": "services",
+    "question": "Bisakah saya memesan desain UI/UX saja, tanpa pengembangan?",
+    "answer": "Bisa. Kami menyerahkan wireframe, desain Figma high-fidelity, dan design system tanpa pekerjaan pengembangan."
+  },
+  {
+    "id": "team-augmentation",
+    "category": "services",
+    "question": "Apa itu augmentasi tim?",
+    "answer": "Dalam augmentasi tim, XYN menyediakan developer yang bekerja langsung di dalam tim Anda. Mereka memakai tools, proses, dan saluran komunikasi Anda. Model ini cocok saat Anda perlu menambah kapasitas tim dengan cepat."
+  },
+  {
+    "id": "technologies-used",
+    "category": "technology",
+    "question": "Teknologi apa yang dipakai XYN?",
+    "answer": "Frontend: Next.js, React, Tailwind CSS, TypeScript. Backend: Laravel (PHP), Golang, gRPC. Database: PostgreSQL, Oracle, Redis. DevOps: Kubernetes, Docker, ArgoCD, GitHub Actions. Monitoring: Grafana, Prometheus, Loki, Promtail."
+  },
+  {
+    "id": "existing-tech-stack",
+    "category": "technology",
+    "question": "Bisakah XYN bekerja dengan tech stack kami yang sudah ada?",
+    "answer": "Bisa, untuk sebagian besar tech stack. Kami meninjau sistem Anda saat discovery call, lalu menyarankan apakah sebaiknya diintegrasikan atau dimigrasikan."
+  },
+  {
+    "id": "start-project",
+    "category": "process",
+    "question": "Bagaimana cara memulai proyek dengan XYN?",
+    "answer": "Hubungi kami lewat email atau WhatsApp. Kami jadwalkan discovery call gratis selama 30 menit, lalu mengirim proposal detail dalam 48 jam setelahnya. Proyek dimulai setelah perjanjian ditandatangani dan uang muka dibayar."
+  },
+  {
+    "id": "project-duration",
+    "category": "process",
+    "question": "Berapa lama pengerjaan sebuah proyek?",
+    "answer": "Lamanya tergantung ruang lingkup. Setiap proposal kami memuat jadwal pengerjaan yang rinci."
+  },
+  {
+    "id": "project-communication",
+    "category": "process",
+    "question": "Bagaimana komunikasi selama proyek berjalan?",
+    "answer": "Kami memakai saluran pilihan Anda: WhatsApp, Slack, atau email. Anda menerima update kemajuan setiap minggu dan pemberitahuan setiap milestone selesai. Kami juga bisa menjadwalkan panggilan selama proyek."
+  },
+  {
+    "id": "development-process",
+    "category": "process",
+    "question": "Seperti apa proses pengembangan di XYN?",
+    "answer": "Urutannya: discovery, arsitektur dan perencanaan, pengembangan dalam sprint, pengujian dan QA, staging dan UAT, peluncuran ke produksi, lalu dukungan pascapeluncuran. Setiap fase punya hasil yang jelas dan perlu persetujuan Anda sebelum lanjut."
+  },
+  {
+    "id": "project-cost",
+    "category": "pricing",
+    "question": "Berapa biaya sebuah proyek?",
+    "answer": "Biaya tergantung ruang lingkup, kompleksitas, dan jadwal. Aplikasi web sederhana mulai dari Rp 15.000.000. Penawaran kami selalu merinci biaya per item."
+  },
+  {
+    "id": "payment-terms",
+    "category": "pricing",
+    "question": "Bagaimana sistem pembayarannya?",
+    "answer": "Struktur standarnya: uang muka 30%, lalu 30% di milestone 2, 30% di milestone 3, dan 10% saat penyerahan akhir. Layanan retainer ditagih bulanan di muka."
+  },
+  {
+    "id": "startup-discount",
+    "category": "pricing",
+    "question": "Apakah ada diskon untuk startup atau UKM?",
+    "answer": "Ada, untuk startup tahap awal dan UKM/UMKM dengan anggaran terbatas. Kami juga bisa membahas pengerjaan per fase supaya biayanya tersebar."
+  },
+  {
+    "id": "pay-in-usd",
+    "category": "pricing",
+    "question": "Bisakah kami membayar dalam USD?",
+    "answer": "Bisa. Klien internasional dapat menerima invoice dalam USD sesuai kurs pada tanggal invoice."
+  },
+  {
+    "id": "warranty",
+    "category": "support",
+    "question": "Apakah ada garansi setelah proyek diserahkan?",
+    "answer": "Ada. Garansinya 30 sampai 90 hari setelah go-live, sesuai yang tertulis di kontrak. Garansi mencakup perbaikan bug untuk semua fitur yang diserahkan."
+  },
+  {
+    "id": "after-delivery",
+    "category": "support",
+    "question": "Apa yang terjadi setelah proyek diserahkan?",
+    "answer": "Anda bisa mengambil retainer pemeliharaan mulai dari Rp 3.000.000 per bulan. Tanpa retainer, dukungan ad-hoc tetap tersedia dan ditagih per jam."
+  },
+  {
+    "id": "long-term-maintenance",
+    "category": "support",
+    "question": "Apakah XYN memelihara dan memperbarui proyek dalam jangka panjang?",
+    "answer": "Ya, lewat retainer bulanan. Cakupannya perbaikan bug, pembaruan keamanan, optimasi performa, dan penambahan fitur minor."
+  },
+  {
+    "id": "not-satisfied",
+    "category": "support",
+    "question": "Bagaimana jika saya tidak puas dengan hasilnya?",
+    "answer": "Setiap milestone mencakup putaran revisi sesuai kontrak. Jika ada masalah pada ruang lingkup yang sudah diserahkan, kami memperbaikinya."
+  },
+  {
+    "id": "code-ownership",
+    "category": "legal",
+    "question": "Siapa pemilik kode setelah proyek selesai?",
+    "answer": "Anda. Setelah pembayaran lunas, semua hak kekayaan intelektual atas hasil kerja dialihkan kepada Anda. XYN tetap berhak menampilkan proyek di portofolio, kecuali Anda meminta kerahasiaan."
+  },
+  {
+    "id": "contract",
+    "category": "legal",
+    "question": "Apakah ada kontrak?",
+    "answer": "Ada. Semua proyek memerlukan Perjanjian Proyek yang ditandatangani sebelum pekerjaan dimulai. Isinya mengatur ruang lingkup, jadwal, pembayaran, dan kepemilikan kekayaan intelektual."
+  },
+  {
+    "id": "confidentiality",
+    "category": "legal",
+    "question": "Apakah informasi proyek saya dirahasiakan?",
+    "answer": "Ya. Kami merahasiakan semua informasi klien. Bila perlu, kami bersedia menandatangani NDA dua arah sebelum discovery call."
+  },
+  {
+    "id": "what-is-xyn-hub",
+    "category": "ecosystem",
+    "question": "Apa itu Xyn Hub?",
+    "answer": "Xyn Hub adalah ekosistem induk yang menaungi semua produk dan layanan XYN. Yang direncanakan di bawahnya antara lain Xyn ERP, Xyn POS, Xyn Dev (komunitas developer), dan Xyn Design."
+  },
+  {
+    "id": "xyn-erp-availability",
+    "category": "ecosystem",
+    "question": "Kapan Xyn ERP tersedia?",
+    "answer": "Xyn ERP masih direncanakan, dan kami belum mengumumkan tanggal rilisnya. Untuk masuk waitlist, kirim email ke hello@xynhub.com."
+  }
+]

@@ -1,1 +1,614 @@
-[]
+[
+  {
+    "slug": "semi-erp-manufacturing",
+    "title": "Semi-ERP untuk HR dan Keuangan",
+    "summary": "Sistem terpusat untuk absensi, penggajian, anggaran, dan laporan keuangan, menggantikan spreadsheet yang terpisah-pisah di perusahaan tekstil.",
+    "industry": "manufacturing",
+    "clientLabel": "Perusahaan tekstil",
+    "period": "2024–2025",
+    "cover": null,
+    "featured": true,
+    "role": "Fullstack Developer (satu-satunya developer)",
+    "problem": "Perusahaan ini mengelola HR dan keuangan lewat spreadsheet dan proses manual. Karena tidak terintegrasi, datanya tidak konsisten dan laporannya lambat. Absensi, penggajian, dan catatan keuangan juga sulit dilacak.",
+    "solution": "Founder XYN membangun semi-ERP custom dengan Laravel Livewire sebagai satu-satunya developer. Modul HR dan modul keuangan berada dalam satu sistem, dengan hak akses terpisah untuk manajemen, staf HR, dan staf keuangan. Sistem ini sudah dipakai di produksi.",
+    "features": [
+      "Modul HR: data karyawan, absensi, cuti, dan perhitungan gaji",
+      "Modul keuangan: anggaran, pengeluaran, dan laporan keuangan",
+      "Hak akses berdasarkan peran",
+      "Dashboard real-time untuk metrik utama",
+      "Laporan PDF untuk penggajian dan ringkasan keuangan"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "semi-erp",
+          "label": "Semi-ERP"
+        },
+        {
+          "id": "hr-module",
+          "label": "Modul HR"
+        },
+        {
+          "id": "finance-module",
+          "label": "Modul keuangan"
+        },
+        {
+          "id": "access-control",
+          "label": "Hak akses"
+        },
+        {
+          "id": "dashboard",
+          "label": "Dashboard"
+        },
+        {
+          "id": "pdf-reports",
+          "label": "Laporan PDF"
+        }
+      ],
+      "edges": [
+        {
+          "from": "hr-module",
+          "to": "semi-erp"
+        },
+        {
+          "from": "finance-module",
+          "to": "semi-erp"
+        },
+        {
+          "from": "access-control",
+          "to": "semi-erp"
+        },
+        {
+          "from": "dashboard",
+          "to": "semi-erp"
+        },
+        {
+          "from": "pdf-reports",
+          "to": "semi-erp"
+        },
+        {
+          "from": "hr-module",
+          "to": "pdf-reports"
+        },
+        {
+          "from": "finance-module",
+          "to": "pdf-reports"
+        }
+      ]
+    },
+    "technologies": ["Laravel Livewire", "PostgreSQL", "Tailwind CSS", "Alpine.js", "PHP 8.2"],
+    "outcomes": [
+      "Proses penggajian turun dari 2 hari menjadi 2 jam",
+      "Kesalahan spreadsheet pada absensi dan perhitungan gaji hilang",
+      "Manajemen melihat data HR dan keuangan secara real-time",
+      "5+ alur kerja spreadsheet terpisah digantikan satu sistem"
+    ]
+  },
+  {
+    "slug": "retail-pos",
+    "title": "Sistem POS untuk Bisnis Ritel",
+    "summary": "Pengganti kasir manual dengan katalog produk, stok real-time, laporan penjualan, dan shift per kasir.",
+    "industry": "retail",
+    "clientLabel": "Bisnis ritel",
+    "period": "2024",
+    "cover": null,
+    "featured": false,
+    "role": "Fullstack Developer",
+    "problem": "Bisnis ritel ini masih memakai sistem kasir manual. Mereka membutuhkan katalog produk, pelacakan penjualan, peringatan stok, laporan penjualan harian, dan dukungan untuk beberapa kasir.",
+    "solution": "Founder XYN membangun sistem POS yang menangani transaksi, stok, dan laporan penjualan. Setiap kasir punya catatan shift sendiri, sedangkan produk dan pengguna dikelola dari dashboard admin. Proyek ini sudah selesai dan diserahkan.",
+    "features": [
+      "Katalog produk dengan kategori, SKU, varian, dan harga",
+      "Transaksi penjualan dengan cetak struk",
+      "Stok real-time dengan peringatan saat menipis",
+      "Laporan penjualan harian, mingguan, dan bulanan",
+      "Multi-kasir dengan catatan shift masing-masing",
+      "Dashboard admin untuk produk dan pengguna"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "pos",
+          "label": "POS"
+        },
+        {
+          "id": "product-catalog",
+          "label": "Katalog produk"
+        },
+        {
+          "id": "sales-transactions",
+          "label": "Transaksi"
+        },
+        {
+          "id": "inventory",
+          "label": "Stok"
+        },
+        {
+          "id": "sales-reports",
+          "label": "Laporan penjualan"
+        },
+        {
+          "id": "cashier-shifts",
+          "label": "Shift kasir"
+        },
+        {
+          "id": "admin-dashboard",
+          "label": "Dashboard admin"
+        }
+      ],
+      "edges": [
+        {
+          "from": "product-catalog",
+          "to": "pos"
+        },
+        {
+          "from": "sales-transactions",
+          "to": "pos"
+        },
+        {
+          "from": "inventory",
+          "to": "pos"
+        },
+        {
+          "from": "sales-reports",
+          "to": "pos"
+        },
+        {
+          "from": "cashier-shifts",
+          "to": "pos"
+        },
+        {
+          "from": "admin-dashboard",
+          "to": "pos"
+        },
+        {
+          "from": "admin-dashboard",
+          "to": "product-catalog"
+        }
+      ]
+    },
+    "technologies": ["Laravel", "PostgreSQL", "Tailwind CSS", "Livewire", "JavaScript"],
+    "outcomes": [
+      "Waktu proses transaksi turun dari 3 menit menjadi kurang dari 30 detik",
+      "Akurasi stok membaik, dan stok tidak lagi habis tanpa peringatan",
+      "Pemilik memantau penjualan dari jauh lewat dashboard",
+      "Kesalahan rekonsiliasi manual di akhir hari hilang"
+    ]
+  },
+  {
+    "slug": "industrial-cmms",
+    "title": "CMMS untuk Perawatan Mesin",
+    "summary": "Satu sistem untuk jadwal perawatan mesin, work order, dan stok suku cadang di perusahaan manufaktur.",
+    "industry": "manufacturing",
+    "clientLabel": "Perusahaan manufaktur",
+    "period": "2024",
+    "cover": null,
+    "featured": true,
+    "role": "Fullstack Developer",
+    "problem": "Perusahaan ini kesulitan melacak jadwal perawatan mesin, work order, dan stok suku cadang. Downtime yang tidak terencana memakan biaya besar, sedangkan perawatan preventif tidak konsisten karena belum ada sistem terpusat.",
+    "solution": "Founder XYN membangun Computerized Maintenance Management System (CMMS). Sistem ini menyimpan profil dan riwayat tiap mesin, mengirim pengingat perawatan otomatis, dan melacak work order dari dibuat sampai ditutup. Proyek ini sudah selesai dan diserahkan.",
+    "features": [
+      "Registri aset berisi profil mesin, spesifikasi, dan riwayat perawatan",
+      "Jadwal perawatan preventif dengan pengingat otomatis",
+      "Work order: buat, tugaskan, lacak, dan tutup",
+      "Stok suku cadang dengan peringatan batas pemesanan ulang",
+      "Pelacakan kinerja teknisi",
+      "Laporan dan analitik biaya perawatan"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "cmms",
+          "label": "CMMS"
+        },
+        {
+          "id": "asset-registry",
+          "label": "Registri aset"
+        },
+        {
+          "id": "preventive-maintenance",
+          "label": "Perawatan preventif"
+        },
+        {
+          "id": "work-orders",
+          "label": "Work order"
+        },
+        {
+          "id": "spare-parts",
+          "label": "Suku cadang"
+        },
+        {
+          "id": "technician-performance",
+          "label": "Kinerja teknisi"
+        },
+        {
+          "id": "cost-reports",
+          "label": "Laporan biaya"
+        }
+      ],
+      "edges": [
+        {
+          "from": "asset-registry",
+          "to": "cmms"
+        },
+        {
+          "from": "preventive-maintenance",
+          "to": "cmms"
+        },
+        {
+          "from": "work-orders",
+          "to": "cmms"
+        },
+        {
+          "from": "spare-parts",
+          "to": "cmms"
+        },
+        {
+          "from": "technician-performance",
+          "to": "cmms"
+        },
+        {
+          "from": "cost-reports",
+          "to": "cmms"
+        }
+      ]
+    },
+    "technologies": ["Laravel", "PostgreSQL", "Livewire", "Tailwind CSS", "Chart.js"],
+    "outcomes": [
+      "Kepatuhan perawatan preventif naik dari sekitar 40% menjadi sekitar 90%",
+      "Mean Time Between Failures (MTBF) membaik karena perawatan yang terlewat berkurang",
+      "Kehabisan stok suku cadang berkurang 70% berkat peringatan pemesanan ulang otomatis",
+      "Riwayat perawatan sepenuhnya digital, tanpa work order kertas"
+    ]
+  },
+  {
+    "slug": "personal-finance-app",
+    "title": "Aplikasi Keuangan Pribadi",
+    "summary": "Proyek pribadi founder XYN: aplikasi web untuk mencatat pemasukan, pengeluaran, anggaran, dan target tabungan di beberapa akun.",
+    "industry": "finance",
+    "clientLabel": "Proyek pribadi, open source",
+    "period": "2024",
+    "cover": null,
+    "featured": false,
+    "role": "Solo Developer (proyek pribadi)",
+    "problem": "Founder XYN membutuhkan alat untuk melacak pemasukan, pengeluaran, dan target tabungan di beberapa akun. Aplikasi yang ada terlalu rumit, harus berlangganan, atau kurang mendukung Rupiah.",
+    "solution": "Ia membangun aplikasi web keuangan pribadi yang mendukung akun tunai, bank, dan e-wallet. Transaksi dikelompokkan dalam kategori yang bisa diatur sendiri, dengan anggaran per kategori dan ringkasan bulanan serta tahunan.",
+    "features": [
+      "Beberapa akun: tunai, bank, dan e-wallet",
+      "Kategori pemasukan dan pengeluaran yang bisa disesuaikan",
+      "Anggaran per kategori",
+      "Target tabungan dengan pelacakan progres",
+      "Ringkasan keuangan bulanan dan tahunan",
+      "Ekspor catatan ke CSV"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "finance-app",
+          "label": "Aplikasi keuangan"
+        },
+        {
+          "id": "accounts",
+          "label": "Akun"
+        },
+        {
+          "id": "categories",
+          "label": "Kategori"
+        },
+        {
+          "id": "budgets",
+          "label": "Anggaran"
+        },
+        {
+          "id": "savings-goals",
+          "label": "Target tabungan"
+        },
+        {
+          "id": "summary-reports",
+          "label": "Ringkasan"
+        },
+        {
+          "id": "csv-export",
+          "label": "Ekspor CSV"
+        }
+      ],
+      "edges": [
+        {
+          "from": "accounts",
+          "to": "finance-app"
+        },
+        {
+          "from": "categories",
+          "to": "finance-app"
+        },
+        {
+          "from": "budgets",
+          "to": "finance-app"
+        },
+        {
+          "from": "savings-goals",
+          "to": "finance-app"
+        },
+        {
+          "from": "summary-reports",
+          "to": "finance-app"
+        },
+        {
+          "from": "csv-export",
+          "to": "finance-app"
+        },
+        {
+          "from": "budgets",
+          "to": "categories"
+        }
+      ]
+    },
+    "technologies": ["Laravel", "PostgreSQL", "Tailwind CSS", "Alpine.js", "Chart.js"],
+    "outcomes": [
+      "Seluruh kondisi keuangan pribadi terlihat dalam satu aplikasi",
+      "Kodenya dipakai sebagai acuan internal untuk pengerjaan modul keuangan"
+    ]
+  },
+  {
+    "slug": "golang-grpc-platform",
+    "title": "Platform Microservices Golang gRPC",
+    "summary": "Proyek pribadi founder XYN untuk menguji arsitektur microservices dengan Golang, gRPC, dan Domain-Driven Design di Kubernetes.",
+    "industry": "technology",
+    "clientLabel": "Proyek pribadi, contoh arsitektur",
+    "period": "2024–2025",
+    "cover": null,
+    "featured": false,
+    "role": "Backend Architect & Developer (proyek pribadi)",
+    "problem": "Founder XYN ingin menguji dan menunjukkan kemampuan membangun microservices dengan Golang, gRPC, dan Domain-Driven Design. Platform ini menjadi tempat belajar sekaligus portofolio untuk calon klien enterprise.",
+    "solution": "Ia membangun layanan pengguna, produk, dan pesanan sebagai bounded context terpisah. Antarlayanan berkomunikasi lewat gRPC dengan Protocol Buffers, dan tiap layanan punya database PostgreSQL sendiri. Semuanya di-deploy ke Kubernetes lewat ArgoCD. Platform ini masih dikembangkan.",
+    "features": [
+      "Arsitektur Domain-Driven Design (DDD) di setiap layanan",
+      "Komunikasi antarlayanan lewat gRPC dan Protocol Buffers",
+      "Layanan pengguna, produk, dan pesanan yang terpisah",
+      "Satu database PostgreSQL per layanan",
+      "Deployment Kubernetes dengan pod terpisah per layanan",
+      "Deployment GitOps dengan ArgoCD",
+      "Monitoring dengan Grafana, Prometheus, dan Loki"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "microservices-platform",
+          "label": "Platform microservices"
+        },
+        {
+          "id": "user-service",
+          "label": "Layanan pengguna"
+        },
+        {
+          "id": "product-service",
+          "label": "Layanan produk"
+        },
+        {
+          "id": "order-service",
+          "label": "Layanan pesanan"
+        },
+        {
+          "id": "postgresql",
+          "label": "PostgreSQL per layanan"
+        },
+        {
+          "id": "argocd",
+          "label": "ArgoCD"
+        },
+        {
+          "id": "kubernetes",
+          "label": "Kubernetes"
+        },
+        {
+          "id": "monitoring",
+          "label": "Monitoring"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user-service",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "product-service",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "order-service",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "postgresql",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "argocd",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "kubernetes",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "monitoring",
+          "to": "microservices-platform"
+        },
+        {
+          "from": "user-service",
+          "to": "postgresql"
+        },
+        {
+          "from": "product-service",
+          "to": "postgresql"
+        },
+        {
+          "from": "order-service",
+          "to": "postgresql"
+        },
+        {
+          "from": "argocd",
+          "to": "kubernetes"
+        },
+        {
+          "from": "kubernetes",
+          "to": "monitoring"
+        }
+      ]
+    },
+    "technologies": [
+      "Golang",
+      "gRPC",
+      "Protocol Buffers",
+      "PostgreSQL",
+      "Kubernetes",
+      "Docker",
+      "ArgoCD",
+      "Grafana",
+      "Prometheus",
+      "Loki",
+      "Promtail"
+    ],
+    "outcomes": [
+      "Dipakai sebagai arsitektur acuan dalam proposal enterprise XYN",
+      "Mencakup siklus DevOps lengkap: kode, CI, ArgoCD, Kubernetes, lalu monitoring"
+    ]
+  },
+  {
+    "slug": "kubernetes-monitoring",
+    "title": "Infrastruktur Kubernetes dan Monitoring",
+    "summary": "Aplikasi internal perusahaan tekstil pindah dari bare server ke Kubernetes, dengan deployment otomatis dan monitoring terpusat.",
+    "industry": "manufacturing",
+    "clientLabel": "Perusahaan tekstil",
+    "period": "2024–2025",
+    "cover": null,
+    "featured": true,
+    "role": "DevOps / Infrastructure Engineer",
+    "problem": "Aplikasi internal perusahaan berjalan di bare server tanpa orkestrasi container, CI/CD, atau monitoring. Deployment dilakukan manual dan berisiko. Kesehatan dan performa aplikasi tidak terlihat.",
+    "solution": "Founder XYN merancang dan menerapkan infrastrukturnya. GitHub Actions memicu build Docker, lalu ArgoCD men-deploy hasilnya ke Kubernetes. Metrik dikumpulkan Prometheus, log dikumpulkan Loki dan Promtail, dan keduanya tampil di Grafana. Infrastruktur ini berjalan di produksi dan masih dipelihara.",
+    "features": [
+      "Cluster Kubernetes dengan pemisahan namespace",
+      "Pipeline CI/CD dari GitHub Actions, build Docker, ArgoCD, sampai Kubernetes",
+      "Dashboard Grafana untuk metrik aplikasi dan infrastruktur",
+      "Prometheus untuk metrik dari semua layanan",
+      "Loki dan Promtail untuk log terpusat",
+      "Alertmanager untuk peringatan kritis",
+      "Batas resource dan kebijakan autoscaling"
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "infrastructure",
+          "label": "Infrastruktur"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions"
+        },
+        {
+          "id": "docker-build",
+          "label": "Build Docker"
+        },
+        {
+          "id": "argocd",
+          "label": "ArgoCD"
+        },
+        {
+          "id": "kubernetes",
+          "label": "Kubernetes"
+        },
+        {
+          "id": "prometheus",
+          "label": "Prometheus"
+        },
+        {
+          "id": "loki-promtail",
+          "label": "Loki + Promtail"
+        },
+        {
+          "id": "alertmanager",
+          "label": "Alertmanager"
+        },
+        {
+          "id": "grafana",
+          "label": "Grafana"
+        }
+      ],
+      "edges": [
+        {
+          "from": "github-actions",
+          "to": "infrastructure"
+        },
+        {
+          "from": "docker-build",
+          "to": "infrastructure"
+        },
+        {
+          "from": "argocd",
+          "to": "infrastructure"
+        },
+        {
+          "from": "kubernetes",
+          "to": "infrastructure"
+        },
+        {
+          "from": "prometheus",
+          "to": "infrastructure"
+        },
+        {
+          "from": "loki-promtail",
+          "to": "infrastructure"
+        },
+        {
+          "from": "alertmanager",
+          "to": "infrastructure"
+        },
+        {
+          "from": "grafana",
+          "to": "infrastructure"
+        },
+        {
+          "from": "github-actions",
+          "to": "docker-build"
+        },
+        {
+          "from": "docker-build",
+          "to": "argocd"
+        },
+        {
+          "from": "argocd",
+          "to": "kubernetes"
+        },
+        {
+          "from": "prometheus",
+          "to": "grafana"
+        },
+        {
+          "from": "loki-promtail",
+          "to": "grafana"
+        },
+        {
+          "from": "alertmanager",
+          "to": "grafana"
+        }
+      ]
+    },
+    "technologies": [
+      "Kubernetes",
+      "ArgoCD",
+      "GitHub Actions",
+      "Docker",
+      "Grafana",
+      "Prometheus",
+      "Loki",
+      "Promtail",
+      "Alertmanager"
+    ],
+    "outcomes": [
+      "Waktu deployment turun dari 30+ menit secara manual menjadi kurang dari 5 menit secara otomatis",
+      "Deployment berjalan tanpa downtime lewat rolling update",
+      "Metrik, log, dan peringatan terlihat dalam satu dashboard Grafana",
+      "Masalah terdeteksi dalam hitungan menit, sebelumnya berjam-jam",
+      "Fondasinya bisa dipakai ulang sebagai template standar deployment Kubernetes di XYN"
+    ]
+  }
+]

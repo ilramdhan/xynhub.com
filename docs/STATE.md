@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W3
-**Task berikutnya:** P1-3, P2-2, P4-1 (paralel)
+**Wave aktif:** W4
+**Task berikutnya:** P1-4 → P2-3, bersamaan dengan P4-2
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** diisi saat branch `wave/3` dibuat dari `main` terbaru
+**Base review:** diisi saat branch `wave/4` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -14,10 +14,10 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | --- | --- | --- |
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
 | P0 Fondasi repo | Selesai | PR #1 |
-| P1 Design system dan shell | Berjalan | P1-1 dan P1-2 selesai |
-| P2 Kontrak, mock, konten | Berjalan | P2-1 selesai. Fixture masih kosong |
+| P1 Design system dan shell | Berjalan | P1-1 sampai P1-3 selesai |
+| P2 Kontrak, mock, konten | Berjalan | P2-1 dan P2-2 selesai. Isi layanan dan diagram disetujui user |
 | P3 Halaman | Belum | |
-| P4 Form dan proteksi | Belum | |
+| P4 Form dan proteksi | Berjalan | P4-1 selesai. Review Fable bersama P4-2 |
 | P5 Motion dan 3D | Belum | |
 | P6 Hardening dan deploy | Belum | |
 | P7 QA dan rilis | Belum | |
@@ -29,7 +29,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | --- | --- |
 | W1 | Selesai |
 | W2 | Selesai |
-| W3 | Belum |
+| W3 | Selesai |
 | W4 | Belum |
 | W5 | Belum |
 | W6 | Belum |
@@ -48,7 +48,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | # | Kebutuhan | Dibutuhkan pada | Default sementara |
 | --- | --- | --- | --- |
 | U1 | File logo SVG. Tidak ada satu pun di folder brand | P7 | Wordmark "XYN" dengan Syne 800 |
-| U2 | Izin menampilkan nama PT. Mutu Gading Tekstil (2 studi kasus) | P7 | Ditulis "Perusahaan tekstil" |
+| U2 | Izin menampilkan nama klien tekstil (2 studi kasus) | P7 | Ditulis "Perusahaan tekstil" |
 | U3 | Akun media sosial mana yang sudah aktif. Dokumen brand masih menandai "Claim now" | P7 | Hanya email dan WhatsApp |
 | U4 | Tanggal efektif Privacy Policy dan ToS, serta review hukum | P7 | Halaman ditandai noindex |
 | U5 | Akses Vercel, Cloudflare, Upstash, dan key Turnstile | P6 | Test key Turnstile |
@@ -56,18 +56,27 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | U7 | Foto asli founder atau tempat kerja | P7 | Tanpa foto. Tidak memakai foto stok sebagai tim |
 | U8 | Screenshot proyek yang boleh dipublikasikan | P7 | Diagram modul sistem |
 | U9 | ID Google Analytics 4 | P6 | Analitik mati, tanpa banner |
-| U11 | Menyetujui isi layanan dan diagram studi kasus | Akhir P2-2 | Tidak ada, P3-0 menunggu |
 
 ## Catatan untuk task berikutnya
 
 | Task | Catatan |
 | --- | --- |
-| P1-3 | Skala bawaan Tailwind seperti `rounded-md` dan `shadow-lg` masih ada. Sesuaikan kelas shadcn agar hanya memakai nilai di DESIGN |
+| P1-4 | `Link` dari `src/i18n/navigation` gagal di Client Component sampai layout punya `NextIntlClientProvider` |
+| P1-4 | Tombol putih `CtaBand` memakai `text-primary`, bukan `text-link`, dan menimpa `hover:bg-primary-hover`. Label tombol tidak membungkus baris, jadi label panjang melebar di 320px |
+| P3-5 | Jawaban accordion yang tertutup tidak ada di HTML server. Putuskan `forceMount` atau `<details>` sebelum halaman FAQ dibuat |
+| P4-3 | Tombol loading memakai `aria-disabled aria-busy`, jadi handler harus menolak kirim ganda. Validasi Select lewat `onOpenChange(false)`, bukan `onBlur`. Pesan gagal kirim harus menetap di form, karena toast hilang sendiri |
+| `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
+| shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
+| Halaman dev | `/en/dev/ui` sengaja hanya berbahasa Indonesia, karena alat internal |
+| Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
 | P1-4 | Focus ring `link` tidak terlihat di atas `CtaBand` yang juga `primary`. Putuskan warnanya di DESIGN dulu. next-themes butuh `suppressHydrationWarning` di `<html>` |
-| P2-2 | Cukup isi file JSON. Fixture divalidasi saat dimuat, dan test memeriksa slug serta urutan sama di kedua bahasa |
+| P4-3 | FAQ `xyn-erp-availability` mengarahkan waitlist ke email. Ubah setelah form waitlist aktif |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
-| P4-1 | ARCHITECTURE menulis Upstash wajib di Vercel tetapi juga mengizinkan limiter memori. `env.ts` tidak memaksanya. Putuskan di sini |
+| P4-2 | Urutan guard: `assertJson`, `assertSameOrigin`, `readJson`, `limit`, validasi Zod, honeypot, `verifyTurnstile`. Semuanya melempar `GuardError`, cukup satu `catch` dengan `problem(error, requestId)` |
+| P4-2 | `429` dari backend belum membawa `Retry-After`, karena `ApiError` tidak menyimpannya. API.md mewajibkannya |
+| P4-3 | `action` widget Turnstile harus `leads` atau `waitlist` |
+| P6-3 | Upstash dan Turnstile baru diuji dengan jawaban tiruan. Uji dengan akun asli. Preview dengan secret asli butuh `SITE_URL` yang sama dengan host preview |
 | Sesi baru | `pnpm check` dan `pnpm build` butuh env. Di checkout atau worktree baru jalankan `cp .env.example .env.local` dulu |
 | P6-2 | Env tidak valid tidak menghentikan server standalone, hanya menjawab 500. Healthcheck harus menangkapnya |
 | P6-2 | Tambahkan ekosistem `docker` ke `.github/dependabot.yml` bersama `Dockerfile` |
@@ -78,6 +87,9 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P2-2 · 6 layanan, 6 studi kasus, 3 artikel, 30 FAQ, 9 brand ekosistem dalam ID dan EN · check, build, test kata terlarang, teks ID dibaca penuh terhadap sumber. Review: 5 kalimat dan celah test diperbaiki, 9 mutasi data tertangkap. User menyetujui isi layanan, diagram, dan tagline sub-brand
+- 2026-12-26 · P4-1 · guard form dan aturan env D-27. Review keamanan: 1 tinggi, 2 sedang, 3 rendah. Memori habis lewat chunk 1 byte, body yang berhenti, dan sumber IP yang salah diperbaiki. Batas perkiraan Upstash diterima di SECURITY, `Retry-After` backend diteruskan ke P4-2 · 200 test, 10 mutasi tertangkap, serangan diulang pada build standalone dengan heap 256 MB: 100 koneksi dijawab dan ditutup
+- 2026-12-26 · P1-3 · 13 komponen shadcn dan `/dev/ui`. Review: 4 temuan diperbaiki (fokus saat loading, tombol tutup Sheet, focus ring accordion, durasi toast) · check, build, 33 e2e dengan axe light dan dark, 404 pada `APP_ENV=production`, detector impeccable tanpa temuan
 - 2026-12-26 · P2-1 · klien API, mock, validasi env, dan pemeriksaan `api:*` di CI. Review keamanan: 9 temuan (3 sedang, 6 rendah) diperbaiki, dengan satu batas: `GET` yang di-cache Next dibaca penuh sebelum batas 5 MB diperiksa · check, build, e2e, dan uji mutasi pada klien
 - 2026-12-26 · P1-2 · `/id` dan `/en` statis, locale dari `next/root-params` · output build dan e2e redirect
 - 2026-12-26 · P1-1 · token, font, dan test kontras. Review P1: 5 temuan diperbaiki. Skill `tailwind-4-docs` dipakai tanpa snapshot dokumentasinya · check, build, screenshot light dan dark, axe tanpa pelanggaran

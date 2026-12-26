@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "id": "what-is-xyn",
+    "category": "about",
+    "question": "What is XYN (Extended Synaptic)?",
+    "answer": "XYN (Extended Synaptic) is a software house and IT consultancy in Surakarta, Indonesia. We help startups, SMEs, and enterprises build custom software, manage cloud infrastructure, and find developers."
+  },
+  {
+    "id": "where-is-xyn",
+    "category": "about",
+    "question": "Where is XYN located?",
+    "answer": "XYN is based in Surakarta, Central Java, Indonesia. We work remotely, so your project can come from any city or country."
+  },
+  {
+    "id": "when-was-xyn-founded",
+    "category": "about",
+    "question": "When was XYN founded?",
+    "answer": "XYN was founded in 2025 by Ilham Ramadhan, a fullstack developer with experience building enterprise systems, microservices platforms, and DevOps infrastructure."
+  },
+  {
+    "id": "international-clients",
+    "category": "about",
+    "question": "Does XYN take on international clients?",
+    "answer": "Yes. Project communication is available in English and Bahasa Indonesia. Invoicing is available in IDR and USD."
+  },
+  {
+    "id": "industries",
+    "category": "about",
+    "question": "What industries can XYN work in?",
+    "answer": "We are not limited to one industry and adapt to your domain. Our founder's case studies cover manufacturing, retail, personal finance, and technology infrastructure."
+  },
+  {
+    "id": "contact-xyn",
+    "category": "about",
+    "question": "How do I contact XYN?",
+    "answer": "Email hello@xynhub.com or send a WhatsApp message to +6285723458828."
+  },
+  {
+    "id": "services-offered",
+    "category": "services",
+    "question": "What services does XYN offer?",
+    "answer": "We offer custom web and mobile software development, IT consulting and technology strategy, developer talent acquisition, Kubernetes and cloud infrastructure management, UI/UX design, and ongoing maintenance and support."
+  },
+  {
+    "id": "mobile-app",
+    "category": "services",
+    "question": "Can XYN build a mobile app?",
+    "answer": "Yes. We build cross-platform mobile applications with React Native and Progressive Web Apps (PWA). A single codebase supports iOS and Android."
+  },
+  {
+    "id": "erp-system",
+    "category": "services",
+    "question": "Can XYN build an ERP system?",
+    "answer": "Yes. Our founder has built a semi-ERP with HR and finance modules, and a CMMS for machine maintenance. We can build a custom ERP from scratch or extend the system you already have."
+  },
+  {
+    "id": "design-only",
+    "category": "services",
+    "question": "Can I order UI/UX design only, without development?",
+    "answer": "Yes. We deliver wireframes, high-fidelity Figma designs, and design systems without the development work."
+  },
+  {
+    "id": "team-augmentation",
+    "category": "services",
+    "question": "What is team augmentation?",
+    "answer": "With team augmentation, XYN provides developers who work directly within your existing team. They use your tools, processes, and communication channels. It suits you when you need to add capacity quickly."
+  },
+  {
+    "id": "technologies-used",
+    "category": "technology",
+    "question": "What technologies does XYN use?",
+    "answer": "Frontend: Next.js, React, Tailwind CSS, TypeScript. Backend: Laravel (PHP), Golang, gRPC. Database: PostgreSQL, Oracle, Redis. DevOps: Kubernetes, Docker, ArgoCD, GitHub Actions. Monitoring: Grafana, Prometheus, Loki, Promtail."
+  },
+  {
+    "id": "existing-tech-stack",
+    "category": "technology",
+    "question": "Can XYN work with our existing tech stack?",
+    "answer": "Yes, with most tech stacks. We review your existing systems during the discovery call, then recommend whether to work alongside them or migrate."
+  },
+  {
+    "id": "start-project",
+    "category": "process",
+    "question": "How do I start a project with XYN?",
+    "answer": "Contact us by email or WhatsApp. We schedule a free 30-minute discovery call, then send a detailed proposal within 48 hours of that call. The project starts once the agreement is signed and the down payment is made."
+  },
+  {
+    "id": "project-duration",
+    "category": "process",
+    "question": "How long does a project take?",
+    "answer": "It depends on the scope. Every proposal we send includes a detailed timeline."
+  },
+  {
+    "id": "project-communication",
+    "category": "process",
+    "question": "How does XYN handle project communication?",
+    "answer": "We use the channel you prefer: WhatsApp, Slack, or email. You receive weekly progress updates and a notification when each milestone is delivered. We are also available for scheduled calls throughout the project."
+  },
+  {
+    "id": "development-process",
+    "category": "process",
+    "question": "What is your development process?",
+    "answer": "The order is discovery, architecture and planning, development in sprints, testing and QA, staging and UAT, production launch, then post-launch support. Each phase has clear deliverables and needs your approval before we proceed."
+  },
+  {
+    "id": "project-cost",
+    "category": "pricing",
+    "question": "How much does a project cost?",
+    "answer": "Pricing depends on scope, complexity, and timeline. A simple web app starts from Rp 15,000,000. Our quotes are always itemized."
+  },
+  {
+    "id": "payment-terms",
+    "category": "pricing",
+    "question": "How does payment work?",
+    "answer": "The standard structure is a 30% down payment, 30% at milestone 2, 30% at milestone 3, and 10% at final delivery. Retainer services are billed monthly in advance."
+  },
+  {
+    "id": "startup-discount",
+    "category": "pricing",
+    "question": "Do you offer discounts for startups or small businesses?",
+    "answer": "Yes, for early-stage startups and small businesses with limited budgets. We can also discuss phased delivery to spread the cost over time."
+  },
+  {
+    "id": "pay-in-usd",
+    "category": "pricing",
+    "question": "Can we pay in USD?",
+    "answer": "Yes. International clients can be invoiced in USD at the exchange rate on the invoice date."
+  },
+  {
+    "id": "warranty",
+    "category": "support",
+    "question": "Does XYN provide a warranty after delivery?",
+    "answer": "Yes. The warranty runs 30 to 90 days after go-live, as defined in the contract. It covers bug fixes for all delivered features."
+  },
+  {
+    "id": "after-delivery",
+    "category": "support",
+    "question": "What happens after the project is delivered?",
+    "answer": "You can take a maintenance retainer starting from Rp 3,000,000 per month. Without a retainer, ad-hoc support is available and billed hourly."
+  },
+  {
+    "id": "long-term-maintenance",
+    "category": "support",
+    "question": "Will XYN maintain and update the project long-term?",
+    "answer": "Yes, through a monthly retainer. It covers bug fixes, security updates, performance optimization, and minor feature additions."
+  },
+  {
+    "id": "not-satisfied",
+    "category": "support",
+    "question": "What if I am not happy with the work?",
+    "answer": "Each milestone includes revision rounds as defined in the contract. If there are issues with the delivered scope, we fix them."
+  },
+  {
+    "id": "code-ownership",
+    "category": "legal",
+    "question": "Who owns the code after the project?",
+    "answer": "You do. Once full payment is received, all intellectual property rights for the delivered work transfer to you. XYN retains the right to show the project in its portfolio unless you request confidentiality."
+  },
+  {
+    "id": "contract",
+    "category": "legal",
+    "question": "Is there a contract?",
+    "answer": "Yes. All projects require a signed Project Agreement before work begins. It defines scope, timeline, payment, and intellectual property ownership."
+  },
+  {
+    "id": "confidentiality",
+    "category": "legal",
+    "question": "Is my project information kept confidential?",
+    "answer": "Yes. We keep all client information strictly confidential. If required, we can sign a mutual NDA before the discovery call."
+  },
+  {
+    "id": "what-is-xyn-hub",
+    "category": "ecosystem",
+    "question": "What is Xyn Hub?",
+    "answer": "Xyn Hub is the parent ecosystem for all XYN products and services. Planned brands under it include Xyn ERP, Xyn POS, Xyn Dev (a developer community), and Xyn Design."
+  },
+  {
+    "id": "xyn-erp-availability",
+    "category": "ecosystem",
+    "question": "When will Xyn ERP be available?",
+    "answer": "Xyn ERP is still planned, and we have not announced a release date. To join the waitlist, email hello@xynhub.com."
+  }
+]
