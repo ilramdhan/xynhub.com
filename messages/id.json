@@ -1,1 +1,47 @@
-{ "home": { "title": "Perluas Batas Digital Anda." } }
+{
+  "common": {
+    "startProject": "Mulai Proyek Anda",
+    "viewWork": "Lihat Portofolio",
+    "whatsapp": "Chat WhatsApp",
+    "backHome": "Kembali ke Beranda"
+  },
+  "layout": {
+    "skipLink": "Langsung ke konten",
+    "home": "XYN, ke beranda",
+    "mainNav": "Navigasi utama",
+    "footerNav": "Navigasi footer",
+    "legalNav": "Dokumen hukum",
+    "menu": "Menu",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "darkTheme": "Aktifkan tema gelap",
+    "lightTheme": "Aktifkan tema terang",
+    "location": "Surakarta, Jawa Tengah",
+    "nav": {
+      "services": "Layanan",
+      "work": "Portofolio",
+      "about": "Tentang",
+      "ecosystem": "Ekosistem",
+      "insights": "Insight",
+      "faq": "FAQ",
+      "privacy": "Kebijakan Privasi",
+      "terms": "Syarat Layanan"
+    },
+    "ctaBand": {
+      "title": "Siap Memperluas Batas Anda?",
+      "body": "Ceritakan kebutuhan proyek Anda. Kami membalas dalam 24 jam pada hari kerja, lalu menjadwalkan discovery call gratis selama 30 menit."
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Alamat ini tidak ada",
+      "body": "Mungkin ada salah ketik, atau halamannya sudah dipindahkan. Anda bisa mulai lagi dari beranda, melihat proyek yang pernah dikerjakan, atau bertanya langsung kepada kami."
+    },
+    "error": {
+      "title": "Konten gagal dimuat",
+      "body": "Ada kesalahan di situs kami, bukan di perangkat Anda. Coba muat lagi. Bila masih gagal, hubungi kami lewat WhatsApp.",
+      "retry": "Coba Lagi"
+    }
+  },
+  "home": { "title": "Perluas Batas Digital Anda." }
+}

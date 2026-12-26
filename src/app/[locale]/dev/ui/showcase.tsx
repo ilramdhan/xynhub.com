@@ -3,6 +3,7 @@
 import { ArrowUpRightIcon, LoaderCircleIcon, MenuIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Section } from "@/components/layout/section";
 import {
   Accordion,
   AccordionContent,
@@ -85,14 +86,18 @@ function ServiceSelect(props: React.ComponentProps<typeof SelectTrigger> & { val
 
 export function Showcase() {
   const [locale, setLocale] = useState("id");
+  const [crashed, setCrashed] = useState(false);
+  if (crashed) throw new Error("Triggered from /dev/ui to show error.tsx");
 
   return (
-    <main lang="id" className="mx-auto max-w-page px-5 py-12 md:px-8 lg:px-10">
-      <div className="flex flex-wrap items-center justify-between gap-6 pb-12">
-        <h1 className="text-heading">Komponen UI</h1>
+    <Section>
+      <div className="flex flex-wrap items-center gap-6 pb-12">
         {/* On <html>, because overlays are portaled to <body>. */}
         <Button variant="outline" onClick={() => document.documentElement.classList.toggle("dark")}>
           Ganti tema
+        </Button>
+        <Button variant="outline" onClick={() => setCrashed(true)}>
+          Picu error
         </Button>
       </div>
 
@@ -361,6 +366,6 @@ export function Showcase() {
         </div>
       </Group>
       <Toaster containerAriaLabel="Notifikasi" />
-    </main>
+    </Section>
   );
 }

@@ -107,6 +107,8 @@ test("enabled controls have a 44px touch target and the page never scrolls sidew
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/id/dev/ui");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Komponen UI");
+  // Radix sends a hidden input with each checkbox and removes it on hydration.
+  await expect(page.locator("main input[type=checkbox]")).toHaveCount(0);
 
   const small = await page
     .locator("main :is(a, button, input, textarea):visible")
