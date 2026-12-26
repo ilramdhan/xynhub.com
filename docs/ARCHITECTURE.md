@@ -27,13 +27,14 @@ Diperiksa di npm pada 2026-12-26. Versi dipasang persis (tanpa `^`) dan lockfile
 | react-markdown, remark-gfm | 10.1.0, 4.0.1 | Artikel dan dokumen hukum, tanpa HTML mentah. GFM untuk tabel |
 | lucide-react | 1.96.0 | Ikon |
 | server-only | 0.0.1 | Penjaga batas server |
+| radix-ui, class-variance-authority, clsx, tailwind-merge, tw-animate-css, sonner | 1.9.1, 0.7.1, 2.1.1, 3.7.3, 1.5.0, 2.0.8 | Bawaan komponen shadcn |
 | eslint, eslint-config-next | 9.39.5, 16.5.3 | |
 | prettier, prettier-plugin-tailwindcss | 3.10.3, 0.8.1 | |
 | @redocly/cli | 2.99.0 | Lint OpenAPI |
 | @types/node, @types/react, @types/react-dom, @types/three | 24.19.5, 19.3.4, 19.3.0, 0.188.0 | |
 | vitest, @playwright/test, @axe-core/playwright | 5.1.2, 1.66.1, 4.14.1 | |
 
-Komponen shadcn memakai primitif Radix. Paket yang ditambahkan CLI shadcn untuk komponen di P1-3 (misalnya `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css`, `sonner`) sudah disetujui. Kunci versinya dan tambahkan ke tabel ini.
+Komponen shadcn memakai primitif Radix. Paket pendukungnya ada di tabel.
 
 Tidak dipasang karena belum ada kebutuhan: state manager, TanStack Query, react-hook-form, MSW, Storybook, monorepo, pino.
 
@@ -107,7 +108,7 @@ Divalidasi Zod di `src/config/env.ts` saat start. Contoh ada di `.env.example`.
 | `ALLOW_MOCK_WRITES` | Tidak | `true` untuk menerima form tanpa backend. Ditolak bila `APP_ENV=production` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Ya | Tertanam saat build |
 | `TURNSTILE_SECRET_KEY` | Ya | Secret uji Cloudflare ditolak bila `APP_ENV=production` |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Di Vercel | Tanpa ini memakai limiter memori |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Bila `CLIENT_IP_SOURCE=vercel` dan `APP_ENV=production` | Di tempat lain, tanpa ini memakai limiter memori |
 | `CLIENT_IP_SOURCE` | Ya | `vercel`, `cloudflare`, atau `none` |
 | `NEXT_PUBLIC_GA_ID` | Tidak | Kosong berarti analitik mati |
 
