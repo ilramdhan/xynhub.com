@@ -23,3 +23,6 @@ coverage/
 .vscode/*
 /tmp-dir
 .claude/worktrees/
+
+# Server secrets for deploy/compose.yaml
+/deploy/*.env
