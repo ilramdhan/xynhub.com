@@ -2,18 +2,18 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W1
-**Task berikutnya:** P0-3
+**Wave aktif:** W2
+**Task berikutnya:** P1-1, P1-2, P2-1 (paralel)
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `e93d42b`, branch `wave/1`
+**Base review:** diisi saat branch `wave/2` dibuat dari `main` terbaru
 
 ## Progres
 
 | Fase | Status | Catatan |
 | --- | --- | --- |
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
-| P0 Fondasi repo | Berjalan | P0-1 dan P0-2 selesai |
+| P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Belum | |
 | P2 Kontrak, mock, konten | Belum | |
 | P3 Halaman | Belum | |
@@ -27,7 +27,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 | Wave | Status |
 | --- | --- |
-| W1 | Berjalan |
+| W1 | Selesai |
 | W2 | Belum |
 | W3 | Belum |
 | W4 | Belum |
@@ -58,10 +58,21 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | U9 | ID Google Analytics 4 | P6 | Analitik mati, tanpa banner |
 | U11 | Menyetujui isi layanan dan diagram studi kasus | Akhir P2-2 | Tidak ada, P3-0 menunggu |
 
+## Catatan untuk task berikutnya
+
+| Task | Catatan |
+| --- | --- |
+| P2-1 | `pnpm start` menjalankan server standalone yang tidak membaca `.env.local`. Saat `env.ts` mewajibkan env, tambahkan nilainya di `playwright.config.ts` dan pada step build di `ci.yml` |
+| P6-2 | Tambahkan ekosistem `docker` ke `.github/dependabot.yml` bersama `Dockerfile` |
+| PR Dependabot pertama | Setelah squash merge, periksa CI `main`. Upload CodeQL bisa gagal bila run itu mendapat token read-only |
+| Pengaturan GitHub | Jangan aktifkan CodeQL default setup, karena berbenturan dengan CodeQL di `ci.yml`. Dependabot security updates masih nonaktif, menunggu keputusan user |
+
 ## Log
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P0-4 · squash merge saja, hapus branch otomatis, token Actions read-only, secret scanning, dan ruleset `main` (PR dan `ci-ok` wajib, tanpa force push, tanpa bypass) · dibaca ulang lewat `gh api`. Push langsung ke `main` tidak dicoba
+- 2026-12-26 · P0-3 · CI, Dependabot, template PR · `ci-ok` hijau di PR #1 dan di `main`, merah di PR uji #2 yang sengaja gagal. Run Dependabot npm pertama selesai tanpa error dengan pnpm 12.28.0. Review keamanan tanpa temuan sedang ke atas
 - 2026-12-26 · P0-2 · ESLint, Prettier, Vitest, Playwright. `pnpm start` menjalankan server standalone karena `next start` tidak mendukung `output: standalone` · check, build, dan 3 e2e lulus, 3 import terlarang ditolak lint
 - 2026-12-26 · P0-1 · aplikasi Next.js kosong · install frozen, typecheck, dan build lulus dari kondisi bersih, `tmp-dir` dan `.env.local` di-ignore
 - 2026-12-26 · persiapan · 34 task disusun menjadi 13 wave. User memilih repo tetap publik dan mengizinkan push `main` pertama
