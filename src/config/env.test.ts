@@ -12,6 +12,13 @@ const production = {
   TURNSTILE_SECRET_KEY: "0x4AAAAAAA-real-secret",
 };
 
+const vercel = {
+  ...production,
+  CLIENT_IP_SOURCE: "vercel",
+  UPSTASH_REDIS_REST_URL: "https://redis.test",
+  UPSTASH_REDIS_REST_TOKEN: "t",
+};
+
 let parseEnv: typeof import("./env").parseEnv;
 
 beforeAll(async () => {
@@ -49,6 +56,11 @@ test.each([
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1#", API_TOKEN: "t" }],
   ["SITE_URL", { ...example, SITE_URL: "https://xynhub.com/" }],
   ["UPSTASH_REDIS_REST_URL", { ...example, UPSTASH_REDIS_REST_TOKEN: "t" }],
+  ["UPSTASH_REDIS_REST_URL", { ...vercel, UPSTASH_REDIS_REST_TOKEN: "" }],
+  [
+    "UPSTASH_REDIS_REST_URL",
+    { ...vercel, UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "" },
+  ],
   ["ALLOW_MOCK_WRITES", { ...production, ALLOW_MOCK_WRITES: "true" }],
   ["TURNSTILE_SECRET_KEY", { ...production, TURNSTILE_SECRET_KEY: example.TURNSTILE_SECRET_KEY }],
   ...["2x", "3x"].map((prefix): [string, Record<string, string>] => [
@@ -61,10 +73,19 @@ test.each([
 });
 
 test("accepts production on Vercel and previews on Vercel", () => {
-  expect(parseEnv({ ...production, VERCEL_ENV: "production" }).APP_ENV).toBe("production");
+  expect(parseEnv({ ...vercel, VERCEL_ENV: "production" }).APP_ENV).toBe("production");
   expect(parseEnv({ ...example, APP_ENV: "preview", VERCEL_ENV: "preview" }).APP_ENV).toBe(
     "preview",
   );
+});
+
+test("allows the in-memory rate limiter outside production on Vercel", () => {
+  for (const source of [
+    { ...production, CLIENT_IP_SOURCE: "cloudflare" },
+    { ...example, APP_ENV: "preview", CLIENT_IP_SOURCE: "vercel" },
+  ]) {
+    expect(parseEnv(source).UPSTASH_REDIS_REST_URL).toBeUndefined();
+  }
 });
 
 test("never prints a value", () => {
