@@ -1,6 +1,5 @@
 "use client";
 
-import { prefetchPages } from "@/config/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +15,6 @@ export function NavLink({
   return (
     <Link
       href={href}
-      prefetch={prefetchPages}
       aria-current={current}
       className={cn(
         "flex min-h-11 items-center rounded-lg px-3 font-medium underline-offset-8 transition-colors hover:bg-accent aria-[current]:underline aria-[current]:decoration-2",

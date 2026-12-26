@@ -22,7 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { prefetchPages, site } from "@/config/site";
+import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 const SERVICES = [
@@ -255,12 +255,7 @@ export function LeadForm({
               {t.rich("consent.text", {
                 // A new tab, so reading the policy does not throw away what was typed.
                 privacy: (chunks) => (
-                  <Link
-                    href="/legal/privacy"
-                    target="_blank"
-                    prefetch={prefetchPages}
-                    className="text-link underline"
-                  >
+                  <Link href="/legal/privacy" target="_blank" className="text-link underline">
                     {chunks}
                   </Link>
                 ),

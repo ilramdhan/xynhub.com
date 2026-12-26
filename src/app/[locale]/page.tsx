@@ -9,7 +9,6 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { FaqList } from "@/components/sections/faq-list";
 import { TitleLink } from "@/components/sections/title-link";
 import { Button } from "@/components/ui/button";
-import { prefetchPages } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -131,9 +130,7 @@ function ServiceTitle({ slug, title }: ServiceSummary) {
 function AllLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Button asChild variant="link" className="h-auto min-h-11 border-0 whitespace-normal">
-      <Link href={href} prefetch={prefetchPages}>
-        {children}
-      </Link>
+      <Link href={href}>{children}</Link>
     </Button>
   );
 }
