@@ -326,6 +326,7 @@
   "contact": {
     "title": "Contact Us",
     "intro": "Tell us about your project using this form. We reply within 24 hours on business days.",
+    "form": "Project brief",
     "direct": {
       "title": "Reach us directly",
       "email": "Email",
