@@ -1,1 +1,47 @@
-{ "home": { "title": "Extend Your Digital Limits." } }
+{
+  "common": {
+    "startProject": "Start Your Project",
+    "viewWork": "View Our Work",
+    "whatsapp": "Chat on WhatsApp",
+    "backHome": "Back to Home"
+  },
+  "layout": {
+    "skipLink": "Skip to content",
+    "home": "XYN, go to home",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "legalNav": "Legal documents",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "darkTheme": "Switch to dark theme",
+    "lightTheme": "Switch to light theme",
+    "location": "Surakarta, Central Java, Indonesia",
+    "nav": {
+      "services": "Services",
+      "work": "Work",
+      "about": "About",
+      "ecosystem": "Ecosystem",
+      "insights": "Insights",
+      "faq": "FAQ",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "ctaBand": {
+      "title": "Ready to Extend Your Limits?",
+      "body": "Tell us what your project needs. We reply within 24 hours on business days, then schedule a free 30-minute discovery call."
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "This page could not be found",
+      "body": "The address may have a typo, or the page has moved. You can start again from the home page, look at past projects, or ask us directly."
+    },
+    "error": {
+      "title": "This page failed to load",
+      "body": "Something went wrong on our site, not on your device. Try loading it again. If it still fails, message us on WhatsApp.",
+      "retry": "Try Again"
+    }
+  },
+  "home": { "title": "Extend Your Digital Limits." }
+}

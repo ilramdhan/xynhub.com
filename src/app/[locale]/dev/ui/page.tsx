@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { CtaBand } from "@/components/sections/cta-band";
+import { PageHeader } from "@/components/sections/page-header";
 import { env } from "@/config/env";
 import { Showcase } from "./showcase";
 
@@ -16,5 +18,16 @@ export default async function DevUiPage() {
   await connection();
   if (!["local", "test", "preview"].includes(env.APP_ENV)) notFound();
 
-  return <Showcase />;
+  return (
+    <>
+      <div lang="id">
+        <PageHeader
+          title="Komponen UI"
+          lead="Semua komponen dan state-nya. Halaman internal, tidak tampil di produksi."
+        />
+        <Showcase />
+      </div>
+      <CtaBand />
+    </>
+  );
 }
