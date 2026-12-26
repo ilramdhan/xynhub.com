@@ -69,7 +69,7 @@
     },
     "work": {
       "title": "Sistem yang pernah dibangun founder kami",
-      "body": "Tiga proyek dari pengalaman founder XYN, lengkap dengan diagram sistemnya.",
+      "body": "Proyek dari pengalaman founder XYN, lengkap dengan diagram sistemnya.",
       "all": "Lihat semua studi kasus",
       "previous": "Lihat proyek sebelumnya",
       "next": "Lihat proyek berikutnya"
@@ -125,8 +125,8 @@
           "body": "Kami bekerja remote dalam bahasa Indonesia dan Inggris. Invoice dalam IDR, atau USD untuk klien internasional."
         },
         "stack": {
-          "title": "Teknologi yang teruji",
-          "body": "Kami memakai Laravel, Golang, Next.js, Kubernetes, dan gRPC.",
+          "title": "Rilis versi baru otomatis",
+          "body": "Kami menyiapkan jalur rilis otomatis (CI/CD), jadi versi baru sampai ke server tanpa langkah manual.",
           "proof": "Founder kami memasang deployment otomatis dengan GitHub Actions dan ArgoCD untuk aplikasi internal perusahaan tekstil."
         },
         "longTerm": {
@@ -224,6 +224,10 @@
     "solution": "Solusi",
     "features": "Fitur",
     "diagram": "Diagram sistem {title}",
+    "diagramText": "Isi diagram sebagai teks",
+    "diagramParts": "Bagian dari {system}:",
+    "diagramRelations": "Hubungan antarbagian:",
+    "diagramRelation": "{from} ke {to}",
     "technologies": "Teknologi",
     "outcomes": "Dampak",
     "next": "Proyek berikutnya"

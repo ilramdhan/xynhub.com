@@ -176,7 +176,7 @@
   },
   {
     "slug": "industrial-cmms",
-    "title": "CMMS untuk Perawatan Mesin",
+    "title": "Sistem Perawatan Mesin (CMMS)",
     "summary": "Satu sistem untuk jadwal perawatan mesin, work order, dan stok suku cadang di perusahaan manufaktur.",
     "industry": "manufacturing",
     "clientLabel": "Perusahaan manufaktur",
@@ -255,7 +255,7 @@
     "technologies": ["Laravel", "PostgreSQL", "Livewire", "Tailwind CSS", "Chart.js"],
     "outcomes": [
       "Kepatuhan perawatan preventif naik dari sekitar 40% menjadi sekitar 90%",
-      "Mean Time Between Failures (MTBF) membaik karena perawatan yang terlewat berkurang",
+      "Jarak antar kerusakan mesin (MTBF) makin panjang karena perawatan yang terlewat berkurang",
       "Kehabisan stok suku cadang berkurang 70% berkat peringatan pemesanan ulang otomatis",
       "Riwayat perawatan sepenuhnya digital, tanpa work order kertas"
     ]
@@ -476,14 +476,14 @@
   {
     "slug": "kubernetes-monitoring",
     "title": "Infrastruktur Kubernetes dan Monitoring",
-    "summary": "Aplikasi internal perusahaan tekstil pindah dari bare server ke Kubernetes, dengan deployment otomatis dan monitoring terpusat.",
+    "summary": "Aplikasi internal perusahaan tekstil pindah dari server tanpa container ke Kubernetes, dengan deployment otomatis dan monitoring terpusat.",
     "industry": "manufacturing",
     "clientLabel": "Perusahaan tekstil",
     "period": "2024–2025",
     "cover": null,
     "featured": true,
     "role": "DevOps / Infrastructure Engineer",
-    "problem": "Aplikasi internal perusahaan berjalan di bare server tanpa orkestrasi container, CI/CD, atau monitoring. Deployment dilakukan manual dan berisiko. Kesehatan dan performa aplikasi tidak terlihat.",
+    "problem": "Aplikasi internal perusahaan berjalan langsung di server tanpa container, CI/CD, atau monitoring. Deployment dilakukan manual dan berisiko. Kesehatan dan performa aplikasi tidak terlihat.",
     "solution": "Founder XYN merancang dan menerapkan infrastrukturnya. GitHub Actions memicu build Docker, lalu ArgoCD men-deploy hasilnya ke Kubernetes. Metrik dikumpulkan Prometheus, log dikumpulkan Loki dan Promtail, dan keduanya tampil di Grafana. Infrastruktur ini berjalan di produksi dan masih dipelihara.",
     "features": [
       "Cluster Kubernetes dengan pemisahan namespace",
@@ -605,7 +605,7 @@
     ],
     "outcomes": [
       "Waktu deployment turun dari 30+ menit secara manual menjadi kurang dari 5 menit secara otomatis",
-      "Deployment berjalan tanpa downtime lewat rolling update",
+      "Aplikasi tetap bisa dipakai saat versi baru dirilis",
       "Metrik, log, dan peringatan terlihat dalam satu dashboard Grafana",
       "Masalah terdeteksi dalam hitungan menit, sebelumnya berjam-jam",
       "Fondasinya bisa dipakai ulang sebagai template standar deployment Kubernetes di XYN"

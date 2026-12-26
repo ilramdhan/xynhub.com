@@ -20,7 +20,7 @@ Jika dokumen saling bertentangan: permintaan user, lalu `docs/DECISIONS.md`, lal
 
 ## Stack
 
-Next.js 16 App Router, React 19.3, TypeScript 6.0 strict, Tailwind CSS 4, shadcn/ui, next-intl, GSAP, three + React Three Fiber, Zod 4, Vitest, Playwright. Versi persis dan alasannya ada di `docs/ARCHITECTURE.md`.
+Next.js 16 App Router, React 19.3, TypeScript 6.0 strict, Tailwind CSS 4, shadcn/ui, next-intl, GSAP, Zod 4, Vitest, Playwright. Versi persis dan alasannya ada di `docs/ARCHITECTURE.md`.
 
 Pengetahuan bawaan model soal Next.js bisa usang. Setelah dependency terpasang, baca `node_modules/next/dist/docs/` bila tersedia, atau dokumentasi resmi, sebelum memakai API yang tidak Anda yakini. Contoh: `middleware.ts` kini bernama `proxy.ts`.
 
@@ -44,7 +44,7 @@ Tersedia setelah task P0-1 dan P0-2 selesai.
 4. Komponen adalah Server Component kecuali butuh state, event, atau API browser.
 5. Browser tidak pernah memanggil backend langsung. Browser hanya memanggil `/api/*` milik Next.
 6. Input dari luar divalidasi Zod di server. Secret tidak pernah memakai prefix `NEXT_PUBLIC_`.
-7. Konten tetap terbaca dan bisa dipakai tanpa animasi, tanpa WebGL, dan dengan `prefers-reduced-motion`.
+7. Konten tetap terbaca dan bisa dipakai tanpa animasi dan dengan `prefers-reduced-motion`.
 8. Tidak ada dependency baru tanpa baris di `docs/DECISIONS.md`.
 9. Kerjakan hanya task yang sedang aktif. Temuan lain dicatat di `docs/STATE.md`.
 10. Task UI wajib melewati gerbang anti-slop di `docs/WORKFLOW.md`.

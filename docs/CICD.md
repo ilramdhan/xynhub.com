@@ -58,7 +58,6 @@ Analisis statis memakai CodeQL bila repo publik. Untuk repo privat, CodeQL memer
 | --- | --- | --- |
 | `typescript` | `<6.1` | `typescript-eslint` |
 | `eslint` | `<10` | Plugin bawaan `eslint-config-next` belum mendukung 10 |
-| `react`, `react-dom` | `<19.4` | `@react-three/fiber` |
 | `@types/node` | 24.x | Mengikuti runtime |
 
 Tidak ada auto-merge. Setiap update melewati CI yang sama.

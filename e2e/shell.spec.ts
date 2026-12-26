@@ -77,6 +77,17 @@ test("the header works with the Tab key alone", async ({ page, browserName }) =>
   }
 });
 
+test("the header offers the contact page on a phone", async ({ page }) => {
+  for (const [width, locale, name] of [
+    [320, "id", "Mulai Proyek Anda"],
+    [320, "en", "Start Your Project"],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`/${locale}`);
+    await expect(page.getByRole("banner").getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("the mobile menu closes on Escape, navigation and back", async ({ page }) => {
   await page.setViewportSize(phone);
   await page.goto("/id");

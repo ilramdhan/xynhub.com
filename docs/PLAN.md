@@ -11,7 +11,7 @@ Tanda task: **selesai** sudah masuk `main`, **langsung** dikerjakan orchestrator
 | P2 | Kontrak, mock, dan seluruh konten | P0 |
 | P3 | Semua halaman lengkap tanpa animasi besar | P1, P2 |
 | P4 | Form dan seluruh proteksinya | P2. P4-3 juga butuh P3-4 dan P3-6 |
-| P5 | Motion dan hero 3D | P1 dan halaman yang dianimasikan |
+| P5 | Motion | P1 dan halaman yang dianimasikan |
 | P6 | Header keamanan, Docker, CD, analitik | P4 |
 | P7 | QA menyeluruh dan rilis | P5, P6 |
 | P8 | Paket serah terima untuk sesi backend | P4 |
@@ -31,7 +31,7 @@ Fase mengelompokkan isi, wave menentukan urutan kerja. Satu wave satu sesi. Task
 | W5 | P3-0, P8-1 | P3-0 kritis, P8-1 rendah | Pilih arah visual |
 | W6 | P3-1, P5-1 | P3-1 kritis, P5-1 sedang | Nilai beranda |
 | W7 | P3-2, P3-3, P3-6 | Tinggi | - |
-| W8 | P3-4, P3-5, P5-3 | Tinggi | - |
+| W8 | P3-4, P3-5 | Tinggi | - |
 | W9 | P4-3, P5-2, P6-2 | P4-3 kritis, lainnya sedang | - |
 | W10 | P5-4, P6-1 | P6-1 kritis, P5-4 sedang | - |
 | W11 | P3-7, P6-4 | P3-7 tinggi, P6-4 rendah | ID GA4, boleh menyusul |
@@ -213,12 +213,12 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** user memilih satu arah. Keputusannya ditulis di `DESIGN.md` dan DECISIONS.
 - **Verifikasi:** persetujuan user. P3-1 tidak dimulai sebelum itu.
 
-### P3-1. Beranda · berat
+### P3-1. Beranda · berat · selesai
 
 - **Bergantung:** P3-0
 - **Baca:** DESIGN, CONTENT (urutan beranda) · **Skill:** `frontend-design`, `emil-design-eng`, `vercel-composition-patterns`
-- **File:** `src/app/[locale]/page.tsx`, `src/components/sections/*`, `src/components/synapse/poster.tsx`
-- **Langkah:** bangun delapan section dalam keadaan diam sesuai "Komposisi beranda" di DESIGN. Prototipenya `.design/p3-0/a.html`, hanya ada di checkout utama. Hero memakai poster SVG dua chevron yang nanti menjadi fallback 3D. Studi kasus memakai scroll-snap native dengan tombol. Cara kerja berupa daftar biasa. `SystemDiagram` dibuat dari data `diagram`, bukan screenshot palsu.
+- **File:** `src/app/[locale]/page.tsx`, `src/components/sections/*`
+- **Langkah:** bangun delapan section dalam keadaan diam sesuai "Komposisi beranda" di DESIGN. Prototipenya `.design/p3-0/a.html`, hanya ada di checkout utama. Hero hanya teks dan CTA (D-34). Studi kasus memakai scroll-snap native dengan tombol. Cara kerja berupa daftar biasa. `SystemDiagram` dibuat dari data `diagram`, bukan screenshot palsu.
 - **Selesai jika:** halaman lengkap dan layak rilis tanpa animasi apa pun.
 - **Verifikasi:** pemeriksaan UI dan gerbang anti-slop, Lighthouse mobile ≥ 90. **Berhenti dan minta user menilai sebelum P3-2.**
 
@@ -242,7 +242,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 
 - **Skill:** `frontend-design`, `emil-design-eng`, `apple-design`
 - **File:** `src/app/[locale]/about/**`, `src/app/[locale]/ecosystem/**`
-- **Langkah:** Tentang berisi cerita, arti nama dengan diagram sinaps, visi, misi, nilai, dan founder tanpa foto stok. Ekosistem membedakan jelas yang aktif, direncanakan, dan masa depan. Tempat form waitlist disiapkan.
+- **Langkah:** Tentang berisi cerita, arti nama dengan diagram tanpa bentuk chevron (D-34), visi, misi, nilai, dan founder tanpa foto stok. Ekosistem membedakan jelas yang aktif, direncanakan, dan masa depan. Tempat form waitlist disiapkan.
 - **Selesai jika:** tidak ada produk terencana yang terbaca seolah sudah tersedia.
 - **Verifikasi:** pemeriksaan UI dan batas klaim
 
@@ -306,11 +306,11 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 
 ---
 
-## P5. Motion dan 3D
+## P5. Motion
 
 Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tiap task, reviewer terpisah menilai dengan `review-animations`. Animasi yang tidak bisa dijelaskan alasannya dihapus.
 
-### P5-1. Fondasi motion · berat
+### P5-1. Fondasi motion · berat · selesai
 
 - **Skill:** `animate`, `gsap-core`, `gsap-scrolltrigger`
 - **File:** `src/components/motion/*`
@@ -326,19 +326,9 @@ Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tia
 - **Selesai jika:** fokus keyboard selalu terlihat di area sticky, dan mengubah ukuran jendela tidak merusak posisi.
 - **Verifikasi:** e2e keyboard, resize 1440 ke 390 dan kembali, pindah bahasa di tengah section
 
-### P5-3. Hero 3D sinaps · fable
+### P5-3. Hero 3D sinaps · dibatalkan
 
-- **Skill:** `threejs-react-three-fiber`, `threejs-fundamentals`
-- **File:** `src/components/synapse/*`
-- **Langkah:**
-  1. Ukur dulu chunk three dan R3F dengan satu objek kosong. Bila melewati anggaran, pakai three langsung tanpa R3F dan catat di DECISIONS.
-  2. Pembungkus client yang memutuskan memuat 3D atau tetap di poster, sesuai kondisi di DESIGN.
-  3. Bentuk, posisi, dan warna chevron serasi dengan poster agar pergantian tidak terlihat meloncat.
-  4. Progres scroll dibaca lewat ref, bukan state.
-  5. Berhenti di luar viewport dan saat tab tersembunyi. DPR turun bila frame lambat.
-  6. Tangani context hilang dengan kembali ke poster. Warna mengikuti tema.
-- **Selesai jika:** LCP beranda tidak naik lebih dari 100 ms dari hasil P3-1, dan batas chunk terpenuhi.
-- **Verifikasi:** e2e dengan WebGL mati dan reduced motion, pindah halaman 10 kali tanpa context tersisa, rekaman performa dengan CPU throttling 4x
+Bentuk chevron dihapus atas permintaan user, lihat D-34.
 
 ### P5-4. Transisi dan gerak halaman lain
 
@@ -356,7 +346,7 @@ Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tia
 
 - **Baca:** SECURITY (header) · **File:** `next.config.ts`, `e2e/security.spec.ts`
 - **Langkah:** pasang seluruh header. Mulai dari `Report-Only`, telusuri semua halaman, lalu aktifkan penuh.
-- **Selesai jika:** Turnstile, 3D, tema, dan font bekerja tanpa pelanggaran CSP.
+- **Selesai jika:** Turnstile, tema, dan font bekerja tanpa pelanggaran CSP.
 - **Verifikasi:** e2e gagal bila ada pelanggaran CSP di console
 
 ### P6-2. Docker · keamanan

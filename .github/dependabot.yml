@@ -15,10 +15,6 @@ updates:
         versions: [">=6.1"]
       - dependency-name: eslint
         versions: [">=10"]
-      - dependency-name: react
-        versions: [">=19.4"]
-      - dependency-name: react-dom
-        versions: [">=19.4"]
       - dependency-name: "@types/node"
         versions: [">=25"]
 
