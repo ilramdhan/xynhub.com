@@ -159,8 +159,10 @@ test("the language link keeps the path, query and hash", async ({ page }) => {
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/work\/retail-pos\?industri=retail#dampak$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page could not be found");
-  await expect(page).toHaveTitle("This page could not be found | XYN");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "POS System for a Retail Business",
+  );
+  await expect(page).toHaveTitle("POS System for a Retail Business | XYN");
 });
 
 test("the theme follows the system until it is changed, and survives a reload", async ({
