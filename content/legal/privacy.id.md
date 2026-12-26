@@ -47,10 +47,10 @@ Sesuai UU PDP, Anda berhak untuk:
 - **Portabilitas**: menerima data dalam format yang dapat dipindahkan
 - **Keberatan**: keberatan terhadap pemrosesan untuk tujuan pemasaran
 
-Untuk menggunakan hak apapun, hubungi: [hello@xynhub.com](mailto:hello@xynhub.com)
+Untuk menggunakan hak apapun, hubungi: [info@xynhub.com](mailto:info@xynhub.com)
 
 ## 5. Hubungi Kami
 
-- Email: [hello@xynhub.com](mailto:hello@xynhub.com)
+- Email: [info@xynhub.com](mailto:info@xynhub.com)
 - WhatsApp: +6285723458828
 - Alamat: Surakarta, Jawa Tengah, Indonesia

@@ -65,6 +65,6 @@ Sengketa yang tidak dapat diselesaikan melalui negosiasi dengan itikad baik dala
 
 Pertanyaan mengenai Syarat ini:
 
-- Email: [hello@xynhub.com](mailto:hello@xynhub.com)
+- Email: [info@xynhub.com](mailto:info@xynhub.com)
 - WhatsApp: +6285723458828
 - Website: [xynhub.com](https://xynhub.com)
