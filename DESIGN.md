@@ -4,7 +4,7 @@ Sumber tunggal untuk tampilan dan gerak. Skill desain hanya membantu eksekusi, b
 
 ## Arah
 
-Tenang, presisi, dan banyak ruang kosong. Dari Apple diambil hierarki tipografi, satu ide per layar, dan respons langsung saat disentuh. Dari shadcn diambil komponen netral dengan border tipis. Identitas XYN datang dari Syne, biru `#005FFF`, dan satu motif.
+Tenang, presisi, dan banyak ruang kosong. Dari Apple diambil hierarki tipografi, satu ide per layar, dan respons langsung saat disentuh. Dari shadcn diambil komponen netral dengan border tipis. Identitas XYN datang dari biru `#005FFF` dan satu motif. Tipografinya sengaja tenang, supaya bentuk di hero yang berbicara.
 
 ### Motif: celah sinaps
 
@@ -20,6 +20,18 @@ Sinaps adalah celah kecil tempat sinyal menyeberang. Huruf X terbentuk dari dua 
 Motif ini bukan logo. Saat logo asli tersedia (U1), cocokkan bentuknya dan minta user menilai ulang.
 
 Keberanian desain dihabiskan di hero dan di `CtaBand` berlatar biru penuh. Selebihnya sengaja tenang.
+
+### Komposisi beranda
+
+Arah "celah sebagai panggung", dipilih di P3-0 (D-31). Acuan untuk P3-1:
+
+| Bagian | Komposisi |
+| --- | --- |
+| Hero | Teks rata kiri di atas. Di bawahnya panggung selebar viewport berisi dua chevron yang terpotong tepi layar, celah di tengah, dan tiga butir sinyal. Teks dan bentuk tidak pernah berbagi ruang. H1 dan kedua CTA terlihat tanpa scroll di 1440x900 dan 390x844 |
+| Chevron | Lengannya memanjang melewati tepi layar, supaya ujung luarnya tidak terlihat saat celah menutup. Susunan sempit dipakai di bawah 1024px, karena susunan lebar terpotong menjadi dua segitiga di tablet |
+| Layanan | Dua layanan utama sebagai panel `surface` dengan lebar 7 banding 5, masing-masing dengan satu studi kasus dan peran founder. Daftar aktivitas hanya ada di halaman detail. Empat layanan lain berupa baris teks |
+| Studi kasus | Latar `surface`. Urutan slide: judul, konteks dan peran founder, ringkasan, diagram, lalu paling banyak dua kalimat dampak. Slide berikutnya mengintip |
+| Diagram | Modul di kiri, sistem di kanan, garis `link` mengipas melewati celah. Relasi antarmodul memakai garis `foreground` berpanah. Di layar sempit modul ditumpuk di atas sistem |
 
 ### Ciri AI slop yang dilarang
 
@@ -104,14 +116,16 @@ Dimuat lewat `next/font/google`, jadi file font dilayani dari domain sendiri.
 
 | Gaya | Font | Ukuran | Line height | Tracking |
 | --- | --- | --- | --- | --- |
-| `display` (H1) | Syne 800 | `clamp(2.5rem, 1.6rem + 3.6vw, 4rem)` | 1.05 | -0.02em |
-| `heading` (H2) | Syne 700 | `clamp(1.875rem, 1.4rem + 1.9vw, 2.5rem)` | 1.15 | -0.015em |
-| `title` (H3) | Syne 700 | `clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)` | 1.25 | -0.01em |
+| `display` (H1) | DM Sans 600 | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 1.05 | -0.02em |
+| `heading` (H2) | DM Sans 600 | `clamp(1.875rem, 1.4rem + 1.9vw, 2.5rem)` | 1.15 | -0.015em |
+| `title` (H3) | DM Sans 600 | `clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)` | 1.25 | -0.01em |
 | `lead` | DM Sans 400 | `clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)` | 1.55 | 0 |
 | `body` | DM Sans 400 | 1rem | 1.65 | 0 |
 | `small` | DM Sans 400/500 | 0.875rem | 1.5 | 0 |
 | `code` | Space Mono 400 | 0.875rem | 1.6 | 0 |
 
+- Satu keluarga font untuk judul dan isi. Hierarki datang dari ukuran, tracking, dan ruang, bukan dari font kedua atau bobot berat. Bobot 600 hanya untuk judul, dan tidak ada yang lebih tebal.
+- DM Sans dimuat sebagai font variabel dengan sumbu `opsz`, jadi judul otomatis memakai potongan untuk ukuran besar yang sudah lebih rapat. Jangan menambah tracking negatif di luar tabel.
 - Lebar paragraf maksimal `65ch`. Judul memakai `text-balance`, paragraf `text-pretty`.
 - Satu H1 per halaman, level heading tidak melompat.
 - Space Mono hanya untuk kode. Nama teknologi memakai DM Sans.
@@ -232,7 +246,7 @@ Sengaja tidak dipakai:
 
 - Dua chevron ekstrusi tebal bertepi halus, saling berhadapan pada ujungnya. Kiri warna `foreground`, kanan `primary`. Material matte, satu cahaya utama dan satu cahaya lembut, bayangan dihitung di shader sederhana atau tidak ada.
 - Keadaan awal: ada celah yang jelas. Paling banyak 200 butir sinyal (`InstancedMesh`) bergerak dari kiri dan sebagian menyeberang.
-- Scroll 0 sampai 100% hero: celah menutup hingga membentuk X, lalu satu pulsa melewatinya. Scroll balik mengembalikannya.
+- Celah menutup hingga membentuk X, lalu satu pulsa melewatinya. Keduanya selesai paling lambat pada 70% scroll hero, karena setelah itu titik tengah X lewat di bawah header. Scroll balik mengembalikannya.
 - Pointer menggeser kamera maks 3 derajat dengan peredaman.
 - Anggaran: DPR maks 1.75, 60fps di laptop, 30fps di ponsel menengah. Tanpa post-processing, tekstur, atau model eksternal.
 - Render berhenti saat canvas di luar viewport atau tab tersembunyi. Tombol pause tersedia.

@@ -19,7 +19,7 @@ export function Header() {
         <Link
           href="/"
           aria-label={t("home")}
-          className="flex h-11 items-center rounded-lg text-title font-extrabold"
+          className="flex h-11 items-center rounded-lg text-title"
         >
           XYN
         </Link>

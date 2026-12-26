@@ -34,7 +34,9 @@ Mode asli tidak pernah diam-diam kembali ke mock. Jika backend gagal saat revali
 - Data yang belum diterjemahkan tidak dikembalikan. Detail yang tidak ada menghasilkan `404`.
 - `Authorization: Bearer <API_TOKEN>` pada setiap request.
 - `X-Request-Id` dikirim oleh Next dan dikembalikan backend pada header serta `requestId`.
-- `Idempotency-Key` wajib untuk `POST`. Key dan body yang sama dalam 24 jam mengembalikan hasil pertama. Key sama dengan body berbeda menghasilkan `409 idempotency_conflict`. Perbandingan body mengabaikan `consentedAt`, karena Next membuatnya ulang pada setiap percobaan. Yang disimpan adalah nilai dari percobaan pertama.
+- `Idempotency-Key` wajib untuk `POST`. Key dan body yang sama dalam 24 jam mengembalikan hasil pertama. Key sama dengan body berbeda menghasilkan `409 idempotency_conflict`. Perbandingan body mengabaikan `consentedAt`, karena Next membuatnya ulang pada setiap percobaan. Yang disimpan adalah nilai dari percobaan pertama. Key berlaku per endpoint, tidak membedakan huruf besar dan kecil, dan tidak terpakai oleh request yang ditolak `422`. Replay yang datang bersamaan hanya menyimpan satu data.
+- Waitlist ganda dengan key baru dijawab `201` dengan `id` dan `createdAt` baru, agar tidak membocorkan siapa yang sudah terdaftar.
+- Teks boleh memuat karakter NUL. Backend membuangnya, bukan menjawab `500`.
 - `GET` sebaiknya mengirim `ETag` dan `Cache-Control`.
 
 ## Aturan response
@@ -88,6 +90,10 @@ Body sama dengan `WaitlistInput`, dengan perbedaan yang sama.
 ### `GET /api/health`
 
 `200 {"status":"ok"}` bila proses hidup. Tidak memeriksa backend, karena backend yang mati tidak boleh membuat container website ikut di-restart.
+
+## Suite kontrak dan backend
+
+`src/server/api/contract.test.ts` berjalan terhadap mock di `pnpm check`, atau terhadap backend lewat `CONTRACT_BASE_URL` dan `CONTRACT_API_TOKEN`. Jangan arahkan ke produksi, karena suite menyimpan lead uji. Panduan membangun backend ada di `docs/BACKEND_HANDOFF.md`. Perubahan aturan di dokumen ini ikut ditulis di sana.
 
 ## Mengubah kontrak
 

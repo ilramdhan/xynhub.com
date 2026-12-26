@@ -115,7 +115,7 @@ File bersama punya satu pemilik per wave:
   1. Tulis semua token warna light dan dark, petakan ke variabel shadcn sesuai tabel di DESIGN, lalu ke `@theme inline`.
   2. Token radius, durasi, easing, container, dan jarak section.
   3. Utility tipografi `text-display`, `text-heading`, `text-title`, `text-lead`.
-  4. Syne, DM Sans, Space Mono lewat `next/font/google` dengan `display: swap` dan hanya bobot yang dipakai.
+  4. DM Sans dan Space Mono lewat `next/font/google` dengan `display: swap`. Syne dilepas di W5 (D-30).
   5. Tata seleksi teks, caret, focus ring, garis bawah, dan `color-scheme`.
   6. Blok `prefers-reduced-motion` global untuk transisi CSS.
 - **Selesai jika:** setiap token di DESIGN ada tepat sekali di CSS.
@@ -201,7 +201,7 @@ P3-0 dan P3-1 lebih dulu karena menetapkan pola visual. Setelah disetujui user, 
 
 Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman detail, dan lolos pemeriksaan UI dan gerbang anti-slop di WORKFLOW, serta axe tanpa pelanggaran serius.
 
-### P3-0. Arah visual beranda · fable
+### P3-0. Arah visual beranda · fable · selesai
 
 - **Baca:** PRODUCT, DESIGN, CONTENT, WORKFLOW (jalur desain UI, tahap 1 dan 2)
 - **File:** `.design/p3-0/{a,b,c}.html`, tidak ikut dirilis dan di-gitignore
@@ -218,7 +218,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Bergantung:** P3-0
 - **Baca:** DESIGN, CONTENT (urutan beranda) · **Skill:** `frontend-design`, `emil-design-eng`, `vercel-composition-patterns`
 - **File:** `src/app/[locale]/page.tsx`, `src/components/sections/*`, `src/components/synapse/poster.tsx`
-- **Langkah:** bangun delapan section dalam keadaan diam sesuai arah terpilih. Hero memakai poster SVG dua chevron yang nanti menjadi fallback 3D. Studi kasus memakai scroll-snap native dengan tombol. Cara kerja berupa daftar biasa. `SystemDiagram` dibuat dari data `diagram`, bukan screenshot palsu.
+- **Langkah:** bangun delapan section dalam keadaan diam sesuai "Komposisi beranda" di DESIGN. Prototipenya `.design/p3-0/a.html`, hanya ada di checkout utama. Hero memakai poster SVG dua chevron yang nanti menjadi fallback 3D. Studi kasus memakai scroll-snap native dengan tombol. Cara kerja berupa daftar biasa. `SystemDiagram` dibuat dari data `diagram`, bukan screenshot palsu.
 - **Selesai jika:** halaman lengkap dan layak rilis tanpa animasi apa pun.
 - **Verifikasi:** pemeriksaan UI dan gerbang anti-slop, Lighthouse mobile ≥ 90. **Berhenti dan minta user menilai sebelum P3-2.**
 
@@ -427,7 +427,7 @@ Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tia
 
 ## P8. Serah terima backend
 
-### P8-1. Paket backend · berat
+### P8-1. Paket backend · berat · selesai
 
 - **File:** `docs/BACKEND_HANDOFF.md`, `src/server/api/contract.test.ts`
 - **Langkah:**
