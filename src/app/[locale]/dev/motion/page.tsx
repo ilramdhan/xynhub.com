@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChevronDownIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Section } from "@/components/layout/section";
@@ -49,34 +50,43 @@ export default async function DevMotionPage() {
           <h2 className="text-heading">Garis diagram</h2>
           <div className="mt-8">
             <DrawLines>
-              <svg
-                aria-hidden
-                data-testid="wide"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                className="h-64 w-full max-md:hidden"
-              >
-                <path
-                  className={line}
-                  vectorEffect="non-scaling-stroke"
-                  d="M0 10C50 10 50 90 100 90"
-                />
-                <path
-                  className={line}
-                  vectorEffect="non-scaling-stroke"
-                  d="M0 90C50 90 50 10 100 10"
-                />
-                <path className={line} vectorEffect="non-scaling-stroke" d="M0 50H100" />
-              </svg>
-              <svg
-                aria-hidden
-                data-testid="narrow"
-                viewBox="0 0 100 100"
-                className="h-64 w-full md:hidden"
-              >
-                <path className={line} d="M20 0V50H80V100" />
-                <path className={line} d="M80 0V30H20V100" />
-              </svg>
+              <div role="img" aria-label="Contoh garis diagram">
+                <svg
+                  aria-hidden
+                  data-testid="wide"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="h-64 w-full max-md:hidden"
+                >
+                  <path
+                    className={line}
+                    vectorEffect="non-scaling-stroke"
+                    d="M0 10C50 10 50 90 100 90"
+                  />
+                  <path
+                    className={line}
+                    vectorEffect="non-scaling-stroke"
+                    d="M0 90C50 90 50 10 100 10"
+                  />
+                  <path className={line} vectorEffect="non-scaling-stroke" d="M0 50H100" />
+                </svg>
+                <svg
+                  aria-hidden
+                  data-testid="narrow"
+                  viewBox="0 0 100 100"
+                  className="h-64 w-full md:hidden"
+                >
+                  <path className={line} d="M20 0V50H80V100" />
+                  <path className={line} d="M80 0V30H20V100" />
+                </svg>
+              </div>
+              <details>
+                <summary className="flex min-h-11 items-center gap-2">
+                  Ikon ini tidak ikut digambar
+                  <ChevronDownIcon aria-hidden data-testid="icon" />
+                </summary>
+                Isi yang menambah tinggi halaman.
+              </details>
             </DrawLines>
           </div>
         </Section>

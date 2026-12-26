@@ -160,6 +160,70 @@ test("lines are drawn once and survive resizing", async ({ page }) => {
     .toBe(0);
 });
 
+test("lines on screen at scroll position 0 are drawn without scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1600 });
+  // Removes the spacers on the test page.
+  await page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(".h-dvh { display: none }");
+    document.adoptedStyleSheets = [sheet];
+  });
+  await page.goto(url);
+  const path = page.locator("[data-testid=wide] path").last();
+  await expect(path).toBeInViewport();
+  await expect(path).not.toHaveCSS("stroke-dasharray", "none");
+  await expectLinesComplete(page);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("lines start on time after the content above has changed height", async ({ page }) => {
+  await page.setViewportSize(wide);
+  await page.goto(url);
+  await effectsReady(page);
+  await page
+    .locator("main .h-dvh")
+    .first()
+    .evaluate((spacer) => spacer.remove());
+  await scrollToMiddle(page, "[data-testid=wide]");
+  await expectLinesComplete(page);
+});
+
+test("icons next to a diagram are not hidden, and print shows every line", async ({ page }) => {
+  await page.goto(url);
+  await effectsReady(page);
+  await expect(page.locator("[data-testid=icon] path")).toHaveCSS("opacity", "1");
+  await page.emulateMedia({ media: "print" });
+  await expectLinesComplete(page);
+});
+
+test("the reading position follows an article that grows", async ({ page }) => {
+  await page.setViewportSize(wide);
+  await page.goto(url);
+  await effectsReady(page);
+  const width = () => progress(page).evaluate((bar) => bar.getBoundingClientRect().width);
+  await page.locator("main ul").evaluate((list) => list.scrollIntoView({ block: "end" }));
+  await expect.poll(width).toBeGreaterThan(wide.width * 0.8);
+  await page.locator("main ul").evaluate((list) => (list.style.paddingBottom = "3000px"));
+  await expect.poll(width).toBeLessThan(wide.width * 0.6);
+});
+
+test("the heading also moves when the page is reached through a link", async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector("h1 > *")) document.documentElement.dataset.split = "";
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto("/id/dev/ui");
+  await page.waitForTimeout(500);
+  // No link leads here from a page without effects, so this uses the router of Next.
+  await page.evaluate((href) => {
+    const next = (window as unknown as { next: { router: { push(url: string): void } } }).next;
+    next.router.push(href);
+  }, url);
+  await expect(heading(page)).toHaveText(/^Judul panjang/);
+  await expect(page.locator("html")).toHaveAttribute("data-split");
+});
+
 test("a non-scaling line is hidden completely before it is drawn", async ({ page }) => {
   await page.setViewportSize(wide);
   await page.goto(url);
@@ -178,7 +242,7 @@ test("leaving the page removes every effect, returning starts them again", async
   for (let round = 0; round < 3; round++) {
     await effectsReady(page);
     await page.evaluate(() => {
-      const nodes = document.querySelectorAll("svg[data-testid] path, main [aria-hidden].fixed");
+      const nodes = document.querySelectorAll("[role=img] path, main [aria-hidden].fixed");
       Object.assign(window, { left: [...nodes] });
     });
     await page.getByRole("link", { name: "Ke komponen UI" }).click();
@@ -220,6 +284,19 @@ test("a focused link in a covered card is brought into view", async ({ page, bro
     await expect(page.getByRole("link", { name })).toBeFocused();
     await expect.poll(() => uncovered(name)).toBe(true);
   }
+});
+
+test("a mouse click still lands after keyboard focus in the cards", async ({ page }) => {
+  await page.setViewportSize(wide);
+  await page.goto(url);
+  const cards = page.locator("main ul > li");
+  await cards.last().evaluate((card) => scrollBy(0, card.getBoundingClientRect().top - 100));
+  // A key press first, so that the browser shows the focus.
+  await page.keyboard.press("Shift");
+  await bodyLinks(page).nth(1).focus();
+  await expect(cards.first()).toHaveCSS("position", "static");
+  await bodyLinks(page).first().click();
+  await expect(page).toHaveURL(/#main$/);
 });
 
 test("the magnetic button moves at most 6px, for a mouse only", async ({ page, isMobile }) => {

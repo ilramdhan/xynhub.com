@@ -186,8 +186,8 @@ UI biasa selalu di bawah 300ms. Tidak ada `ease-in`, `transition-all`, `scale(0)
 
 | Teknologi | Dipakai untuk |
 | --- | --- |
-| CSS | Hover, press, focus, accordion, sheet, skeleton, sticky |
-| GSAP + ScrollTrigger + SplitText | Hero, "Cara kerja", garis diagram, kartu bertumpuk |
+| CSS | Hover, press, focus, accordion, sheet, skeleton, sticky, kartu bertumpuk |
+| GSAP + ScrollTrigger + SplitText | Hero, "Cara kerja", garis diagram, progres baca, tombol magnetik |
 | `<ViewTransition>` React | Transisi halaman dan kartu ke detail |
 
 Tidak memakai Lenis, Motion, Lottie, Rive, atau drei. Scroll tetap native. Alasannya di `docs/DECISIONS.md`.

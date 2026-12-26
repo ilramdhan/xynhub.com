@@ -1,13 +1,16 @@
+import { useRef } from "react";
 import { duration, ease, gsap, ScrollTrigger, SplitText, useGSAP } from "./gsap";
 import { finePointer } from "./magnetic";
 import { motionOk, type EffectProps } from "./motion-effect";
 
 export function SplitHeadingEffect({ target, late }: EffectProps) {
+  const done = useRef(false);
   useGSAP(
     () => {
       // Moving a heading that is being read is worse than not moving it.
       if (late) return;
       gsap.matchMedia().add(motionOk, () => {
+        if (done.current) return;
         SplitText.create(target.current, {
           type: "lines",
           autoSplit: true, // Splits again when the width or the font changes.
@@ -18,7 +21,10 @@ export function SplitHeadingEffect({ target, late }: EffectProps) {
               ease: ease.out,
               stagger: 0.06,
               // Back to plain text, so later resizes wrap natively.
-              onComplete: () => void split.revert(),
+              onComplete: () => {
+                done.current = true;
+                split.revert();
+              },
             }),
         });
       });
@@ -45,14 +51,20 @@ function dashLength(path: SVGPathElement) {
   return length * 1.02;
 }
 
+// Fine enough to notice a quarter of a tall diagram.
+const thresholds = Array.from({ length: 21 }, (_, i) => i / 20);
+
 export function DrawLinesEffect({ target, late }: EffectProps) {
+  const drawn = useRef(false);
   useGSAP(
     () => {
       const root = target.current!;
       // Lines that were already seen are not taken away to be drawn again.
       if (late && root.getBoundingClientRect().top < innerHeight) return;
-      gsap.matchMedia().add(motionOk, (context) => {
-        const paths = gsap.utils.toArray<SVGPathElement>("path:not(marker path)", root);
+      // Not on paper: a printed diagram needs its lines, seen before or not.
+      gsap.matchMedia().add(`screen and ${motionOk}`, (context) => {
+        if (drawn.current) return;
+        const paths = gsap.utils.toArray<SVGPathElement>("[role=img] path", root);
         // Hidden with opacity, not with dashes: lengths are only known once an SVG is displayed,
         // and a resize before the start may display another one.
         gsap.set(paths, { opacity: 0 });
@@ -74,16 +86,21 @@ export function DrawLinesEffect({ target, late }: EffectProps) {
             },
           );
         };
-        // One tick later: right after a client navigation the window still has the scroll position
-        // of the previous page, and the lines would be drawn before anyone gets there.
-        gsap.delayedCall(0, () => {
-          ScrollTrigger.create({
-            trigger: root,
-            start: "clamp(top 75%)",
-            once: true,
-            onEnter: () => void context.add(draw),
-          });
-        });
+        // Not ScrollTrigger: it stays silent at scroll position 0 and keeps its position when
+        // content above changes height. A quarter of the diagram or of the screen is always
+        // reached, also at the end of a page.
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const { intersectionRatio, intersectionRect } = entries.at(-1)!;
+            if (intersectionRatio < 0.25 && intersectionRect.height < innerHeight / 4) return;
+            observer.disconnect();
+            drawn.current = true;
+            context.add(draw);
+          },
+          { threshold: thresholds },
+        );
+        observer.observe(root);
+        return () => observer.disconnect();
       });
     },
     { scope: target },
@@ -110,6 +127,11 @@ export function ScrollProgressEffect({ target }: EffectProps) {
             },
           },
         );
+        // Opening an answer or a late image moves the end of the article.
+        const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
+        const observer = new ResizeObserver(() => void refresh.restart(true));
+        observer.observe(document.body);
+        return () => observer.disconnect();
       });
     },
     { scope: target },

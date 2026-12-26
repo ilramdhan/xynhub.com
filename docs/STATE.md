@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W6
-**Task berikutnya:** selesaikan review P5-1, lalu tutup W6
+**Wave aktif:** W7
+**Task berikutnya:** P3-2, P3-3, dan P3-6
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** b7a389bd3de357b06c9e770aa95e69a7ade6bf25 di branch `wave/6`
+**Base review:** diisi saat branch `wave/7` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -18,7 +18,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
 | P3 Halaman | Berjalan | P3-0 dan P3-1 selesai. Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1 dan P4-2 selesai |
-| P5 Motion | Berjalan | P5-1 dalam review. P5-3 dibatalkan (D-34) |
+| P5 Motion | Berjalan | P5-1 selesai. P5-3 dibatalkan (D-34) |
 | P6 Hardening dan deploy | Belum | |
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Selesai | Keputusan untuk sesi backend ada di akhir `docs/BACKEND_HANDOFF.md` |
@@ -32,7 +32,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W3 | Selesai |
 | W4 | Selesai |
 | W5 | Selesai |
-| W6 | Berjalan |
+| W6 | Selesai |
 | W7 | Belum |
 | W8 | Belum |
 | W9 | Belum |
@@ -86,6 +86,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P3-3 | Judul CMMS kini "Sistem Perawatan Mesin (CMMS)". Halaman detail memakai `SystemDiagram` yang sama. Label `workDetail.diagram*` sudah ada |
 | P5-2 | Hero hanya teks (D-34), jadi geraknya cukup judul per baris. Kolom kiri "Cara kerja" baru berisi judul, daftar langkah sticky ditambahkan di sana. Efek langkah aktif masuk `effects.tsx` agar tetap satu chunk |
 | P5-4 | Tombol magnetik di `CtaBand` belum punya task pemilik. Tetapkan sebelum W10 |
+| P5-4 | `DrawLines` hanya menggambar `path` di dalam `role="img"`. Kepala panah `SystemDiagram` satu path dengan garisnya, jadi muncul sebelum garisnya sampai. Pisahkan menjadi path sendiri sebelum dianimasikan |
+| P5-2, P5-4 | Judul tidak bergerak bila GSAP tiba lebih dari 300ms setelah halaman terlihat. Angka itu belum diuji di perangkat nyata atau CPU lambat |
 | P3-7 | `favicon.ico` belum ada. `metadataBase` lebih tepat di layout |
 | Judul layanan dan proyek | Garis bawah link hanya muncul saat hover, jadi di layar sentuh tampak seperti judul biasa. Mengikuti prototipe yang disetujui. Tanyakan ke user bila ada umpan balik |
 | Diagram di ponsel | Label mengikuti lebar slide, jadi tidak ikut membesar pada teks 200%. Daftar teksnya ikut membesar |
@@ -99,6 +101,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P5-1 · lima pembungkus motion dan `/dev/motion`, chunk GSAP sekitar 51 KB gzip di luar muatan awal. Review: 1 tinggi, 3 sedang, 4 rendah. Semua diperbaiki kecuali kepala panah (catatan P5-4). Perbaikannya belum direview ulang · check, build, 201 e2e, test motion diulang 3 kali tanpa gagal
 - 2026-12-26 · P3-1 · beranda disetujui user, bentuk chevron dihapus atas permintaannya (D-34), CTA header tampil di ponsel, istilah teknis dijelaskan. Review: 1 sedang dan 5 rendah, 3 diperbaiki, 1 dicatat di DESIGN, 2 dicatat di atas · check, build, 183 e2e, Lighthouse mobile performa 100, LCP 0,9 detik, screenshot dilihat
 - 2026-12-26 · P3-0 · tiga prototipe oleh Fable, arah A dipilih (D-31), lalu diperbaiki sesuai temuan review. Reviewer pertama memberi B skor rubrik 2 poin lebih tinggi, tetapi keduanya menaruh A di urutan pertama · pemeriksaan otomatis A di 5 lebar tanpa masalah, screenshot dilihat. Versi EN dan perbaikan setelah review belum direview ulang
 - 2026-12-26 · tipografi · judul memakai DM Sans 600, Syne dilepas atas permintaan user (D-30) · check, build, 92 e2e, screenshot dilihat

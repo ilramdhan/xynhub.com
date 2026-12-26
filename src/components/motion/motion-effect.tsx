@@ -17,6 +17,13 @@ const LATE_AFTER_MS = 300;
 
 let loaded: Effects | undefined;
 
+/** When the visitor first saw this page. The browser reports a paint for the first page only. */
+function seenAt() {
+  const [entry] = performance.getEntriesByType("navigation");
+  if (entry && new URL(entry.name).pathname !== location.pathname) return performance.now();
+  return performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
+}
+
 /**
  * Loads GSAP after hydration and runs one effect on `target`. Renders nothing, so content never
  * depends on it. Place it after the target: refs are attached in tree order.
@@ -37,11 +44,13 @@ export function MotionEffect({
     // ponytail: checked once, so turning reduced motion off takes effect on the next page.
     if (loaded || !matchMedia(media).matches) return;
     let mounted = true;
+    const seen = seenAt();
     import("./effects").then(
       (effects) => {
         loaded = effects;
-        const painted = performance.getEntriesByName("first-contentful-paint")[0];
-        const late = !!painted && performance.now() - painted.startTime > LATE_AFTER_MS;
+        // Hydration can come before the first paint, so an unknown time is asked for again.
+        const since = seen ?? seenAt();
+        const late = since !== undefined && performance.now() - since > LATE_AFTER_MS;
         if (mounted) setState({ effects, late });
       },
       () => {}, // Without the chunk the page simply stays still.

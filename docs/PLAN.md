@@ -310,7 +310,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 
 Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tiap task, reviewer terpisah menilai dengan `review-animations`. Animasi yang tidak bisa dijelaskan alasannya dihapus.
 
-### P5-1. Fondasi motion · berat
+### P5-1. Fondasi motion · berat · selesai
 
 - **Skill:** `animate`, `gsap-core`, `gsap-scrolltrigger`
 - **File:** `src/components/motion/*`
