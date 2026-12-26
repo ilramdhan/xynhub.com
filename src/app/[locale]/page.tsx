@@ -9,7 +9,7 @@ import { CaseStudyDiagram } from "@/components/sections/case-study-diagram";
 import { CarouselControls } from "@/components/sections/carousel-controls";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqList } from "@/components/sections/faq-list";
-import { TitleLink } from "@/components/sections/title-link";
+import { CaseStudyTitle, TitleLink } from "@/components/sections/title-link";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/metadata";
@@ -245,7 +245,7 @@ function Project({ project }: { project: CaseStudy }) {
               href={`/work/${project.slug}`}
               label={work("view", { title: project.title })}
             >
-              {project.title}
+              <CaseStudyTitle slug={project.slug}>{project.title}</CaseStudyTitle>
             </TitleLink>
           </h3>
           <p className="text-sm text-muted-foreground">{project.clientLabel}</p>

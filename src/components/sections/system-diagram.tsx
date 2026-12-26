@@ -1,4 +1,5 @@
 import { ChevronDownIcon } from "lucide-react";
+import { Fragment } from "react";
 import { layoutDiagram, ROW, wrapLabel, type Diagram } from "./system-diagram-layout";
 
 type Layout = ReturnType<typeof layoutDiagram>;
@@ -175,10 +176,13 @@ function Modules({ layout, x, side }: { layout: Layout; x: number; side: -1 | 1 
         {steps.map(({ y1, y2 }) => {
           const s = Math.sign(y2 - y1);
           return (
-            <path
-              key={`${y1} ${y2}`}
-              d={`M${stepX} ${y1}V${y2 - s}M${stepX - 4} ${y2 - s * 6}L${stepX} ${y2 - s}L${stepX + 4} ${y2 - s * 6}`}
-            />
+            <Fragment key={`${y1} ${y2}`}>
+              <path d={`M${stepX} ${y1}V${y2 - s}`} />
+              <path
+                data-head
+                d={`M${stepX - 4} ${y2 - s * 6}L${stepX} ${y2 - s}L${stepX + 4} ${y2 - s * 6}`}
+              />
+            </Fragment>
           );
         })}
         {arcs.map(({ y1, y2, depth }) => {
@@ -187,10 +191,15 @@ function Modules({ layout, x, side }: { layout: Layout; x: number; side: -1 | 1 
           const inner = lane - side * 6;
           const tip = edge + side;
           return (
-            <path
-              key={`${y1} ${y2}`}
-              d={`M${edge} ${y1}H${inner}Q${lane} ${y1} ${lane} ${y1 + s * 6}V${y2 - s * 6}Q${lane} ${y2} ${inner} ${y2}H${tip}M${tip + side * 5} ${y2 - 4}L${tip} ${y2}L${tip + side * 5} ${y2 + 4}`}
-            />
+            <Fragment key={`${y1} ${y2}`}>
+              <path
+                d={`M${edge} ${y1}H${inner}Q${lane} ${y1} ${lane} ${y1 + s * 6}V${y2 - s * 6}Q${lane} ${y2} ${inner} ${y2}H${tip}`}
+              />
+              <path
+                data-head
+                d={`M${tip + side * 5} ${y2 - 4}L${tip} ${y2}L${tip + side * 5} ${y2 + 4}`}
+              />
+            </Fragment>
           );
         })}
       </g>

@@ -95,6 +95,7 @@
 
   --transition-duration-press: 120ms;
   --transition-duration-fast: 160ms;
+  --transition-duration-page: 200ms;
   --transition-duration-base: 220ms;
   --transition-duration-sheet: 350ms;
   --transition-duration-story: 700ms;
@@ -132,6 +133,73 @@
 @utility text-lead {
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.55;
+}
+
+/*
+ * Page changes. `page` is the crossfade of the content, `title` a case study title that moves to its
+ * new place. Unnamed parts such as the footer are not captured and stay live.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Everything that changes has its own snapshot, so the rest of the page stays live. */
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 2;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.page),
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: var(--transition-duration-page);
+  animation-timing-function: var(--ease-out);
+}
+
+/* Above the incoming page. Only the new text is shown, or two line breaks would overlap. */
+::view-transition-group(.title) {
+  z-index: 1;
+  animation-duration: var(--transition-duration-page);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(.title) {
+  display: none;
+}
+
+::view-transition-new(.title) {
+  animation-duration: var(--transition-duration-page);
+  animation-timing-function: var(--ease-out);
+}
+
+/* The new snapshot keeps its aspect ratio, so the text is scaled evenly while the box changes. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(.title) {
+    animation: none;
+  }
+}
+
+/* Nothing moves or resizes, the fades stay. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
 }
 
 @layer base {

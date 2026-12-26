@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { fontVariables } from "@/app/fonts";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { PageTransition } from "@/components/motion/page-transition";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -40,7 +41,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             </a>
             <Header />
             <main id="main" tabIndex={-1} className="flex-1 outline-none">
-              {children}
+              <PageTransition>{children}</PageTransition>
             </main>
             <Footer />
           </ThemeProvider>

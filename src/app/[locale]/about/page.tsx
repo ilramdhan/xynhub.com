@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/layout/section";
+import { DrawLines } from "@/components/motion/draw-lines";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
 import { SystemDiagram } from "@/components/sections/system-diagram";
@@ -48,16 +49,18 @@ export default function AboutPage() {
             <p className="text-lead font-medium">{t("name.combined")}</p>
           </div>
           {/* Three edges into one node, so there are no relations between modules to list. */}
-          <SystemDiagram
-            diagram={diagram}
-            labels={{
-              title: t("name.diagram"),
-              text: t("name.diagramText"),
-              parts: (system) => t("name.diagramParts", { system }),
-              relations: "",
-              relation: () => "",
-            }}
-          />
+          <DrawLines>
+            <SystemDiagram
+              diagram={diagram}
+              labels={{
+                title: t("name.diagram"),
+                text: t("name.diagramText"),
+                parts: (system) => t("name.diagramParts", { system }),
+                relations: "",
+                relation: () => "",
+              }}
+            />
+          </DrawLines>
         </div>
       </Section>
 

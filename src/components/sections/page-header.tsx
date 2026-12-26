@@ -7,7 +7,7 @@ export function PageHeader({
   breadcrumb,
   children,
 }: {
-  title: string;
+  title: React.ReactNode;
   lead?: string;
   breadcrumb?: React.ReactNode;
   children?: React.ReactNode;
