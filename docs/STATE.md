@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W9
-**Task berikutnya:** PR untuk W8 dan W9 dari `wave/9`, menunggu izin push. Setelah masuk `main`: W10 (P5-4, P6-1)
+**Wave aktif:** W10
+**Task berikutnya:** P5-4 dan P6-1
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `fbdd8b1`, branch `wave/9` di atas `wave/8`. Base W8 `bf7dd7e`
+**Base review:** diisi saat branch `wave/10` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -34,8 +34,8 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W5 | Selesai |
 | W6 | Selesai |
 | W7 | Selesai |
-| W8 | Menunggu PR |
-| W9 | Menunggu PR |
+| W8 | Selesai |
+| W9 | Selesai |
 | W10 | Belum |
 | W11 | Belum |
 | W12 | Belum |
