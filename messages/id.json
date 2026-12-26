@@ -303,9 +303,8 @@
     },
     "waitlist": {
       "title": "Waitlist Xyn ERP dan Xyn POS",
-      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Kirim email kepada kami bila Anda ingin dikabari.",
-      "action": "Kirim Email Minat",
-      "subject": "Waitlist Xyn ERP dan Xyn POS"
+      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Gabung waitlist bila Anda ingin dikabari.",
+      "noScript": "Form ini butuh JavaScript. Untuk masuk waitlist, kirim email ke alamat berikut."
     },
     "unavailable": {
       "planned": "Produk di kelompok ini belum tersedia. Kami masih merencanakannya.",
@@ -381,7 +380,7 @@
     "phone": {
       "title": "Nomor WhatsApp atau telepon",
       "help": "Awali dengan kode negara, misalnya +6281234567890.",
-      "invalid": "Tulis nomor dengan kode negara, tanpa spasi atau tanda hubung."
+      "invalid": "Tulis nomor lengkap dengan kode negara, misalnya +6281234567890."
     },
     "service": {
       "title": "Layanan yang dibutuhkan",
@@ -433,6 +432,7 @@
     "waitlist": {
       "product": {
         "title": "Produk",
+        "placeholder": "Pilih produk",
         "required": "Pilih satu produk.",
         "options": {
           "xyn-erp": "Xyn ERP",
@@ -469,7 +469,7 @@
     },
     "ecosystem": {
       "title": "Ekosistem Xyn Hub",
-      "description": "Xyn Hub menaungi XYN dan produk yang direncanakan, termasuk Xyn ERP dan Xyn POS. Kirim email bila Anda ingin dikabari perkembangannya."
+      "description": "Xyn Hub menaungi XYN dan produk yang direncanakan, termasuk Xyn ERP dan Xyn POS. Gabung waitlist bila Anda ingin dikabari perkembangannya."
     },
     "insights": {
       "title": "Insight",

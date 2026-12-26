@@ -1,11 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { LeadForm } from "@/components/forms/lead-form";
+import { useFormSubmit } from "@/components/forms/use-form-submit";
 
 export function ContactForm() {
-  const t = useTranslations("errors.codes");
+  const { state, submit, field, preload, botCheck } = useFormSubmit("leads");
   // Read once, so the choice never changes under the visitor. Not useSearchParams, which would
   // leave the form out of the static HTML.
   const [service, setService] = useState<string | null>(null);
@@ -13,14 +13,15 @@ export function ContactForm() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the server cannot know the query
     setService(new URLSearchParams(window.location.search).get("service"));
   }, []);
-  const [failed, setFailed] = useState(false);
 
   return (
     <LeadForm
       service={service}
-      state={failed ? { status: "failed", message: t("unavailable") } : { status: "idle" }}
-      // P4-3 sends the data here. Until then nothing is sent and the form says so.
-      onSubmit={() => setFailed(true)}
+      state={state}
+      botCheck={botCheck}
+      onSubmit={submit}
+      onField={field}
+      onFocus={preload}
     />
   );
 }
