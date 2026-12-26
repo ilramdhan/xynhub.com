@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider, useTranslations } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { WaitlistForm } from "@/components/forms/waitlist-form";
 import { Section } from "@/components/layout/section";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
+import { PRODUCTS } from "@/lib/lead-schema-values";
 import { pageMetadata } from "@/lib/metadata";
 import { getProducts } from "@/server/api/content";
 import type { Product } from "@/server/api/generated";
@@ -20,15 +22,31 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EcosystemPage() {
-  return <Ecosystem products={await getProducts(await getLocale())} />;
+  const { forms, errors, common } = await getMessages();
+  return (
+    <Ecosystem
+      products={await getProducts(await getLocale())}
+      messages={{ forms, errors, common }}
+    />
+  );
 }
 
-function Ecosystem({ products }: { products: Product[] }) {
+function Ecosystem({
+  products,
+  messages,
+}: {
+  products: Product[];
+  messages: React.ComponentProps<typeof NextIntlClientProvider>["messages"];
+}) {
   const t = useTranslations("ecosystem");
   const of = (status: Product["status"]) => products.filter((item) => item.status === status);
   const active = of("active");
   const planned = of("planned");
   const future = of("future");
+  // Only what the data opens and the contract accepts.
+  const open = PRODUCTS.filter((slug) =>
+    products.some((product) => product.slug === slug && product.waitlistOpen),
+  );
 
   // The status is part of the heading, so it is read out with every product name.
   const name = ({ name, status }: Product, size: string) => (
@@ -116,23 +134,25 @@ function Ecosystem({ products }: { products: Product[] }) {
         </Section>
       )}
 
-      {products.some(({ waitlistOpen }) => waitlistOpen) && (
+      {open.length > 0 && (
         <Section tone="surface" id="waitlist" className="scroll-mt-16">
           <div className="max-w-[65ch] wrap-anywhere">
             <h2 className="text-heading">{t("waitlist.title")}</h2>
             <p className="mt-4 text-lead">{t("waitlist.body")}</p>
-            {/* P4-3 puts the waitlist form here. Until then email is the path that works. */}
-            <Button
-              asChild
-              size="lg"
-              className="mt-8 h-auto min-h-13 max-w-full shrink py-3 text-center whitespace-normal"
-            >
-              <a href={`mailto:${site.email}?subject=${encodeURIComponent(t("waitlist.subject"))}`}>
-                {t("waitlist.action")}
+            <noscript>
+              <p className="mt-4 font-medium">{t("waitlist.noScript")}</p>
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex min-h-11 items-center wrap-anywhere underline"
+              >
+                {site.email}
               </a>
-            </Button>
-            {/* For visitors whose browser has no mail app to open. */}
-            <p className="mt-3 text-muted-foreground">{site.email}</p>
+            </noscript>
+            <div className="mt-8">
+              <NextIntlClientProvider messages={messages}>
+                <WaitlistForm products={open} />
+              </NextIntlClientProvider>
+            </div>
           </div>
         </Section>
       )}

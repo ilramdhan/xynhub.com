@@ -303,9 +303,8 @@
     },
     "waitlist": {
       "title": "Xyn ERP and Xyn POS waitlist",
-      "body": "Both are still planned, with no release date or price yet. Send us an email if you want to hear from us.",
-      "action": "Email Us Your Interest",
-      "subject": "Xyn ERP and Xyn POS waitlist"
+      "body": "Both are still planned, with no release date or price yet. Join the waitlist if you want to hear from us.",
+      "noScript": "This form needs JavaScript. To join the waitlist, email the address below."
     },
     "unavailable": {
       "planned": "The products in this group are not available yet. We are still planning them.",
@@ -381,7 +380,7 @@
     "phone": {
       "title": "WhatsApp or phone number",
       "help": "Start with the country code, for example +6281234567890.",
-      "invalid": "Write the number with its country code, without spaces or hyphens."
+      "invalid": "Write the full number with its country code, for example +6281234567890."
     },
     "service": {
       "title": "Service you need",
@@ -433,6 +432,7 @@
     "waitlist": {
       "product": {
         "title": "Product",
+        "placeholder": "Choose a product",
         "required": "Choose a product.",
         "options": {
           "xyn-erp": "Xyn ERP",
@@ -469,7 +469,7 @@
     },
     "ecosystem": {
       "title": "The Xyn Hub ecosystem",
-      "description": "Xyn Hub is the parent of XYN and its planned products, including Xyn ERP and Xyn POS. Email us if you want to hear how they progress."
+      "description": "Xyn Hub is the parent of XYN and its planned products, including Xyn ERP and Xyn POS. Join the waitlist if you want to hear how they progress."
     },
     "insights": {
       "title": "Insights",

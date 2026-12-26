@@ -26,10 +26,10 @@ test("the whole form works with the keyboard, and keeps everything after failing
   browserName,
 }) => {
   test.skip(browserName === "webkit", "Safari skips links by default");
-  const requests: string[] = [];
-  page.on("request", (request) => {
-    if (new URL(request.url()).pathname.startsWith("/api") || request.method() !== "GET")
-      requests.push(`${request.method()} ${request.url()}`);
+  let requests = 0;
+  await page.route("**/api/leads", (route) => {
+    requests++;
+    return route.fulfill({ status: 503, body: JSON.stringify({ code: "unavailable" }) });
   });
   await open(page);
   const tab = async (text?: string) => {
@@ -62,7 +62,11 @@ test("the whole form works with the keyboard, and keeps everything after failing
   await page.keyboard.press("Space");
   await tab();
   await expect(page.locator(":focus")).toHaveText("Kebijakan Privasi");
-  await tab();
+  // The Turnstile widget has tab stops of its own before the button.
+  for (let stop = 0; stop < 5; stop++) {
+    if (await submit(page).evaluate((element) => element === document.activeElement)) break;
+    await page.keyboard.press("Tab");
+  }
   await expect(submit(page)).toBeFocused();
   await expect(failure(page)).toHaveCount(0);
   await page.keyboard.press("Enter");
@@ -71,8 +75,10 @@ test("the whole form works with the keyboard, and keeps everything after failing
   await expect(failure(page)).toContainText("Form sedang tidak bisa menerima pesan");
   await expect(failure(page).getByRole("link")).toHaveCount(2);
   await expect(submit(page)).toBeFocused();
-  // A second attempt changes nothing.
+  // A second attempt keeps everything too.
   await page.keyboard.press("Enter");
+  await expect.poll(() => requests).toBe(2);
+  await expect(failure(page)).toContainText("Pesan belum terkirim");
   const sent = await form(page).evaluate((element) =>
     Object.fromEntries(new FormData(element as HTMLFormElement)),
   );
@@ -85,9 +91,9 @@ test("the whole form works with the keyboard, and keeps everything after failing
     budget: "under-15m",
     message: "Kami perlu sistem perawatan mesin untuk pabrik.",
     consent: "on",
+    website: "",
   });
   expect(new URL(page.url()).search).toBe("");
-  expect(requests).toEqual([]);
 });
 
 test("?service= chooses a service until the visitor picks another", async ({ page }) => {
@@ -135,10 +141,7 @@ test("after going back the form sends exactly what it shows", async ({ page }) =
   await service(page).click();
   await page.getByRole("option").first().click();
   await submit(page).click();
-  await expect(failure(page).getByRole("link", { name: "Chat WhatsApp" })).toHaveAttribute(
-    "target",
-    "_blank",
-  );
+  await expect(failure(page)).toBeVisible();
   await page.goto("/id/services");
   await page.goBack();
   await expect(submit(page)).toBeEnabled();

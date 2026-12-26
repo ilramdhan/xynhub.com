@@ -1,18 +1,8 @@
 "use client";
 
-import { LoaderCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { useId, useRef, useState } from "react";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -22,95 +12,62 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { site } from "@/config/site";
-import { Link } from "@/i18n/navigation";
+import { BUDGETS, SERVICES } from "@/lib/lead-schema-values";
+import {
+  Consent,
+  ErrorSummary,
+  Failure,
+  fieldProps,
+  type FormState,
+  Honeypot,
+  SubmitButton,
+  SuccessPanel,
+  useFormFocus,
+} from "./form-parts";
 
-const SERVICES = [
-  "custom-software",
-  "it-consulting",
-  "developer-talent",
-  "cloud-infrastructure",
-  "product-design",
-  "maintenance-support",
-  "unsure",
-] as const;
-const BUDGETS = ["under-15m", "15m-50m", "50m-150m", "150m-500m", "over-500m", "unsure"] as const;
+export type LeadFormState = FormState;
 
-type LeadField =
-  "name" | "email" | "company" | "phone" | "service" | "budget" | "message" | "consent";
-
-/** Messages arrive translated, so the form does not care where a failure came from. */
-export type LeadFormState =
-  | { status: "idle" | "sending" | "sent" }
-  | { status: "invalid"; errors: Partial<Record<LeadField, string>> }
-  | { status: "failed"; message: string };
-
-const never = () => () => {};
-
-const contactLink = "inline-flex min-h-11 items-center font-medium wrap-anywhere underline";
+type LeadField = "name" | "email" | "company" | "phone" | "service" | "budget" | "message";
 
 /** `service` preselects an option until the visitor picks one. Unknown values are ignored. */
 export function LeadForm({
   state,
   service,
+  botCheck,
   onSubmit,
+  onField,
+  onFocus,
 }: {
   state: LeadFormState;
   service?: string | null;
+  botCheck?: React.ReactNode;
   onSubmit?: (data: FormData) => void;
+  /** A field was left or a choice made. `flagEmpty` when leaving it empty is already a mistake. */
+  onField?: (name: string, value: string, flagEmpty?: boolean) => void;
+  onFocus?: () => void;
 }) {
   const t = useTranslations("forms");
-  const common = useTranslations("common");
   const id = useId();
   const [picked, setPicked] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  // Until then a submit would reload the page and lose everything without a word.
-  const hydrated = useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  );
-  const panel = useRef<HTMLDivElement>(null);
-  const previous = useRef(state.status);
-
-  // Only a success that happens in front of the visitor takes the focus, not one already there.
-  useEffect(() => {
-    if (state.status === "sent" && previous.current !== "sent") panel.current?.focus();
-    previous.current = state.status;
-  }, [state.status]);
+  // The select closes in the same event as the pick, before the state is rendered.
+  const chosen = useRef("");
+  const { form, panel } = useFormFocus(state);
+  const preselected = SERVICES.find((option) => option === service) ?? "";
 
   if (state.status === "sent") {
     return (
-      <div
+      <SuccessPanel
         ref={panel}
-        tabIndex={-1}
-        role="group"
-        aria-labelledby={`${id}-sent`}
-        className="rounded-2xl bg-surface p-6 md:p-10"
-      >
-        <h3 id={`${id}-sent`} className="text-title">
-          {t("lead.successTitle")}
-        </h3>
-        <p className="mt-3 max-w-[65ch] text-muted-foreground">{t("lead.successBody")}</p>
-      </div>
+        id={`${id}-sent`}
+        title={t("lead.successTitle")}
+        body={t("lead.successBody")}
+        className="bg-surface"
+      />
     );
   }
 
   const sending = state.status === "sending";
-  const errors: Partial<Record<LeadField, string>> = state.status === "invalid" ? state.errors : {};
-  const errorCount = Object.keys(errors).length;
-
-  const control = (name: LeadField, help = false) => {
-    const describedBy = [help && `${id}-${name}-help`, errors[name] && `${id}-${name}-error`]
-      .filter(Boolean)
-      .join(" ");
-    return {
-      id: `${id}-${name}`,
-      name,
-      "aria-invalid": errors[name] ? true : undefined,
-      "aria-describedby": describedBy || undefined,
-    };
-  };
+  const { control, error } = fieldProps(id, state.errors ?? {});
   const label = (name: Exclude<LeadField, "consent">, optional = false) => (
     <FieldLabel htmlFor={`${id}-${name}`}>
       {t(`${name}.title`)}
@@ -120,28 +77,30 @@ export function LeadForm({
   const help = (name: "email" | "phone" | "message") => (
     <FieldDescription id={`${id}-${name}-help`}>{t(`${name}.help`)}</FieldDescription>
   );
-  const error = (name: LeadField) => (
-    <FieldError id={`${id}-${name}-error`}>{errors[name]}</FieldError>
-  );
   const pair = "md:grid md:grid-cols-2 md:items-start";
 
   return (
     // `post`, so that a submit before the scripts run never puts personal data in the URL.
     // Required fields are announced, the messages come from `state` instead of the browser.
     <form
+      ref={form}
       method="post"
       noValidate
+      onFocus={onFocus}
+      // Only what is typed. The select and the checkbox report for themselves.
+      onBlur={({ target }) => {
+        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+          onField?.(target.name, target.value);
+        }
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         if (!sending) onSubmit?.(new FormData(event.currentTarget));
       }}
     >
+      <Honeypot />
       <FieldGroup>
-        {errorCount > 0 && (
-          <p role="alert" className="font-medium text-destructive">
-            {t("invalidSummary", { count: errorCount })}
-          </p>
-        )}
+        <ErrorSummary state={state} />
         <FieldGroup className={pair}>
           <Field>
             {label("name")}
@@ -194,9 +153,16 @@ export function LeadForm({
               // The browser would restore the hidden select after "back", but not what is shown.
               autoComplete="off"
               required
-              value={picked || (SERVICES.find((option) => option === service) ?? "")}
+              value={picked || preselected}
               // Radix reports "" from its hidden native select when the value is set from outside.
-              onValueChange={(value) => value && setPicked(value)}
+              onValueChange={(value) => {
+                if (!value) return;
+                chosen.current = value;
+                setPicked(value);
+              }}
+              onOpenChange={(open) => {
+                if (!open) onField?.("service", chosen.current || preselected, true);
+              }}
             >
               <SelectTrigger {...control("service")}>
                 <SelectValue placeholder={t("service.placeholder")} />
@@ -240,56 +206,15 @@ export function LeadForm({
           {help("message")}
           {error("message")}
         </Field>
-        <Field orientation="horizontal">
-          {/* Radix's own hidden input can be restored as checked while the box looks empty. */}
-          <Checkbox
-            {...control("consent")}
-            name={undefined}
-            required
-            checked={agreed}
-            onCheckedChange={(checked) => setAgreed(checked === true)}
-          />
-          {agreed && <input type="hidden" name="consent" value="on" />}
-          <FieldContent>
-            <FieldLabel htmlFor={`${id}-consent`} className="font-normal">
-              {t.rich("consent.text", {
-                // A new tab, so reading the policy does not throw away what was typed.
-                privacy: (chunks) => (
-                  <Link href="/legal/privacy" target="_blank" className="text-link underline">
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </FieldLabel>
-            {error("consent")}
-          </FieldContent>
-        </Field>
-        {state.status === "failed" && (
-          <div role="alert" className="rounded-lg border border-destructive p-4">
-            <p className="font-medium text-destructive">{t("lead.failureTitle")}</p>
-            <p className="mt-1">{state.message}</p>
-            <div className="mt-2 flex flex-wrap gap-x-6">
-              {/* A new tab here too, or coming back would find an empty form. */}
-              <a href={site.whatsapp.href} target="_blank" className={contactLink}>
-                {common("whatsapp")}
-              </a>
-              <a href={`mailto:${site.email}`} className={contactLink}>
-                {site.email}
-              </a>
-            </div>
-          </div>
-        )}
-        <Button
-          type="submit"
-          size="lg"
-          disabled={!hydrated}
-          aria-disabled={sending || undefined}
-          aria-busy={sending || undefined}
-          className="h-auto min-h-13 max-w-full shrink py-3 whitespace-normal sm:self-start"
-        >
-          {sending && <LoaderCircleIcon aria-hidden className="animate-spin" />}
-          {sending ? t("lead.sending") : t("lead.submit")}
-        </Button>
+        <Consent
+          control={control("consent")}
+          error={error("consent")}
+          text="consent.text"
+          onChange={(value) => onField?.("consent", value)}
+        />
+        {botCheck}
+        <Failure state={state} title={t("lead.failureTitle")} />
+        <SubmitButton sending={sending} label={t("lead.submit")} sendingLabel={t("lead.sending")} />
       </FieldGroup>
       {/* A new label on a focused button is not announced everywhere. */}
       <p role="status" className="sr-only">
