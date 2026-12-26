@@ -157,7 +157,8 @@ Permukaan bawaan browser ikut ditata dari token: seleksi teks, caret, focus ring
 | --- | --- | --- |
 | Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Batas `outline` memakai `input-border`. Satu `default` per area pandang. CTA di header sticky memakai `outline`, karena header selalu ikut terlihat |
 | Card | shadcn | `surface` tanpa border, atau latar dengan border. Tidak keduanya, tidak bersarang |
-| Accordion, Sheet, DropdownMenu, NavigationMenu | shadcn | FAQ, menu mobile, bahasa, navigasi. NavigationMenu hanya bila ada submenu, daftar link biasa memakai `<nav>` dan `<ul>`. Latar di belakang Sheet: `background` 80% |
+| FAQ | `<details>` bawaan | D-33. Garis pemisah tipis, ikon chevron berputar saat terbuka |
+| Sheet, DropdownMenu, NavigationMenu | shadcn | Menu mobile, bahasa, navigasi. NavigationMenu hanya bila ada submenu, daftar link biasa memakai `<nav>` dan `<ul>`. Latar di belakang Sheet: `background` 80% |
 | Input, Textarea, Select, Checkbox, Field | shadcn | Label selalu terlihat. Error di bawah field dan terhubung `aria-describedby` |
 | Skeleton, Sonner | shadcn | Skeleton untuk loading, toast hanya untuk hasil aksi |
 | Section, Container, PageHeader, CaseStudyCard | Milik sendiri | Dipakai semua halaman |
@@ -223,7 +224,7 @@ Beranda punya dua. Halaman lain paling banyak satu.
 | Tombol magnetik | Hanya di `CtaBand`, geser maks 6px dengan peredaman |
 | Studi kasus di beranda | Geser horizontal native dengan scroll-snap dan tombol. Scroll vertikal tidak dibajak |
 | Transisi halaman | Crossfade 200ms, header diam. Kartu studi kasus berubah menjadi header detail |
-| Accordion | Tinggi terukur, 220ms buka, 160ms tutup |
+| Accordion dan FAQ | Tinggi terukur, 220ms buka, 160ms tutup. Tanpa dukungan `::details-content`, FAQ terbuka langsung |
 | Toggle | Tema, bahasa. Ikon menu tidak berubah, karena Sheet menutupinya dan punya tombol tutup sendiri |
 | Dropdown | Muncul dari tombol pemicunya |
 | Skeleton, spinner | Kirim form dan data yang dimuat |
