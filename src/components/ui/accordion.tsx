@@ -45,11 +45,14 @@ function AccordionContent({
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
-      className="overflow-hidden ease-out data-[state=closed]:animate-accordion-up data-[state=closed]:duration-fast data-[state=open]:animate-accordion-down data-[state=open]:duration-base"
+      className="-mx-1 overflow-hidden ease-out data-[state=closed]:animate-accordion-up data-[state=closed]:duration-fast data-[state=open]:animate-accordion-down data-[state=open]:duration-base"
       {...props}
     >
-      {/* Padding on the animated element would keep it from reaching zero height. */}
-      <div className={cn("max-w-prose pb-4 text-muted-foreground", className)}>{children}</div>
+      {/* Padding on the animated element would keep it from reaching zero height. px-1 and pt-1 leave
+          room for the focus ring of a link. */}
+      <div className={cn("max-w-prose px-1 pt-1 pb-4 text-muted-foreground", className)}>
+        {children}
+      </div>
     </AccordionPrimitive.Content>
   );
 }

@@ -124,3 +124,22 @@ test("enabled controls have a 44px touch target and the page never scrolls sidew
   expect(small).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("a loading button keeps the focus", async ({ page }) => {
+  await page.goto("/id/dev/ui");
+  const button = page.getByRole("button", { name: "Mengirim" }).first();
+  await button.focus();
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute("aria-disabled", "true");
+});
+
+test("the close button stays in view when the sheet scrolls", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 200 });
+  await page.goto("/id/dev/ui");
+  await page.getByRole("button", { name: "Buka sheet" }).click();
+  const last = page.getByRole("dialog").getByRole("button", { name: "Insight" });
+  await expect(last).not.toBeInViewport();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Tutup menu" })).toBeInViewport({ ratio: 1 });
+});

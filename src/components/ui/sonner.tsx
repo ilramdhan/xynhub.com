@@ -26,7 +26,7 @@ function Toaster(props: ToasterProps & { containerAriaLabel: string }) {
       }
       toastOptions={{
         classNames: {
-          toast: "gap-3! text-sm! duration-base! ease-out!",
+          toast: "gap-3! text-sm! duration-base! ease-out! data-[removed=true]:duration-fast!",
           icon: "m-0! size-5!",
           description: "text-muted-foreground!",
         },

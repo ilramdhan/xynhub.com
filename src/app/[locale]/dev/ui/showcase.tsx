@@ -106,7 +106,7 @@ export function Showcase() {
             <Button variant={variant} disabled>
               Tidak aktif
             </Button>
-            <Button variant={variant} disabled aria-busy>
+            <Button variant={variant} aria-disabled aria-busy>
               <LoaderCircleIcon aria-hidden className="animate-spin" />
               Mengirim
             </Button>

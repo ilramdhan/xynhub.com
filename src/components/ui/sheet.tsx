@@ -22,18 +22,21 @@ function SheetContent({
         // Radix warns about a missing description otherwise. Pass an id to override.
         aria-describedby={undefined}
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-5/6 max-w-sm flex-col gap-6 overflow-y-auto overscroll-contain bg-popover p-6 text-popover-foreground shadow-lg ease-drawer data-[state=closed]:animate-out data-[state=closed]:duration-fast data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:duration-sheet data-[state=open]:slide-in-from-right",
+          "fixed inset-y-0 right-0 z-50 w-5/6 max-w-sm bg-popover text-popover-foreground shadow-lg ease-drawer data-[state=closed]:animate-out data-[state=closed]:duration-fast data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:duration-sheet data-[state=open]:slide-in-from-right",
           className,
         )}
         {...props}
       >
-        {children}
+        {/* Scrolls on its own, so the close button stays in view. */}
+        <div className="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-6">
+          {children}
+        </div>
         <SheetPrimitive.Close asChild>
           <Button
             variant="ghost"
             size="icon"
             aria-label={closeLabel}
-            className="absolute top-4 right-4"
+            className="absolute top-4 right-4 bg-popover"
           >
             <XIcon aria-hidden />
           </Button>
