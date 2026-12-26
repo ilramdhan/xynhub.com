@@ -25,7 +25,7 @@ Yang murah lebih dulu. Berhenti pada kegagalan pertama.
 3. Body maksimal 32 KB, dihitung saat stream dibaca. Jangan percaya `Content-Length`. Lewat batas `413`. Body yang belum lengkap dalam 10 detik dijawab `503`.
 4. Rate limit: 5 request per 10 menit per IP, per endpoint. Lewat batas `429` dengan `Retry-After`. Sliding window Upstash adalah perkiraan, jadi lonjakan di pergantian window bisa meloloskan sampai 10. Diterima karena Turnstile tetap memeriksa tiap request.
 5. Validasi Zod dan `Idempotency-Key`, gagal `422`.
-6. Honeypot terisi: balas `201` palsu, jangan teruskan.
+6. Honeypot terisi: balas `201` palsu, jangan teruskan. Key yang sama mendapat receipt palsu yang sama. Bot yang mengukur waktu jawaban atau mengirim body lain dengan key yang sama masih bisa membedakannya. Diterima, karena Turnstile tetap menjaga jalur asli.
 7. Turnstile diverifikasi di server. Cocokkan `success`, `hostname` dengan `SITE_URL`, dan `action` (`leads` atau `waitlist`, sama dengan widget). Gagal `403`. Secret uji Cloudflare selalu menjawab `hostname: example.com` tanpa `action`, ditandai `metadata.result_with_testing_key: true`. Untuk jawaban itu kedua pencocokan dilewati di luar produksi, dan request ditolak di produksi.
 8. Teruskan ke backend lewat `apiFetch`.
 
@@ -85,7 +85,7 @@ Cross-Origin-Opener-Policy: same-origin
 ## Data pribadi (UU PDP)
 
 - Field dibatasi pada yang ada di `LeadInput`. Persetujuan berupa checkbox yang tidak dicentang dari awal, dengan link ke kebijakan privasi.
-- Log berisi request ID, route, status, durasi, dan `code`. Tidak berisi nama, email, telepon, pesan, IP mentah, atau token.
+- Log berisi request ID, route, status, durasi, `code`, dan `reason` berupa teks tetap dari server. Tidak berisi nama, email, telepon, pesan, IP mentah, atau token.
 - Analitik dimuat hanya setelah persetujuan, dan bisa ditarik kembali.
 
 ## Container dan server

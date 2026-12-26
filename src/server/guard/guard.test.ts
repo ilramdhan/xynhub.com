@@ -160,6 +160,15 @@ describe("readJson", () => {
     expect(cancel).toHaveBeenCalledOnce();
   });
 
+  test("a connection that breaks is not a server error", async () => {
+    const { readJson } = await load();
+    const pull = (controller: ReadableStreamDefaultController) =>
+      controller.error(new Error("person@example.com"));
+    const error = await readJson(post(json, new ReadableStream({ pull }))).catch((e) => e);
+    expect(error).toMatchObject({ code: "validation_failed" });
+    expect(String(error)).not.toContain("person");
+  });
+
   test("keeps one buffer, however small the chunks are", async () => {
     const { readJson } = await load();
     let sent = 0;

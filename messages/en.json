@@ -1,1 +1,470 @@
-{ "home": { "title": "Extend Your Digital Limits." } }
+{
+  "common": {
+    "startProject": "Start Your Project",
+    "viewWork": "View Our Work",
+    "whatsapp": "Chat on WhatsApp",
+    "backHome": "Back to Home",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home"
+  },
+  "layout": {
+    "skipLink": "Skip to content",
+    "home": "XYN, go to home",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "legalNav": "Legal documents",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "darkTheme": "Switch to dark theme",
+    "lightTheme": "Switch to light theme",
+    "location": "Surakarta, Central Java, Indonesia",
+    "nav": {
+      "services": "Services",
+      "work": "Work",
+      "about": "About",
+      "ecosystem": "Ecosystem",
+      "insights": "Insights",
+      "faq": "FAQ",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "ctaBand": {
+      "title": "Ready to Extend Your Limits?",
+      "body": "Tell us what your project needs. We reply within 24 hours on business days, then schedule a free 30-minute discovery call."
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "This page could not be found",
+      "body": "The address may have a typo, or the page has moved. You can start again from the home page, look at past projects, or ask us directly."
+    },
+    "error": {
+      "title": "This page failed to load",
+      "body": "Something went wrong on our site, not on your device. Try loading it again. If it still fails, message us on WhatsApp.",
+      "retry": "Try Again"
+    },
+    "codes": {
+      "validation_failed": "Some details are not valid. Check them and send again. If it still fails, message us on WhatsApp.",
+      "unauthorized": "Our site could not connect to the receiving service. Contact us by WhatsApp or email.",
+      "not_found": "Our site could not process this submission. Use WhatsApp or email. What you typed is still here.",
+      "idempotency_conflict": "We may already have your earlier submission. To send the changed details, send again. What you typed is still here.",
+      "payload_too_large": "Your submission is too large. Shorten the message and send again.",
+      "rate_limited": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}. What you typed is still here.",
+      "internal_error": "Something went wrong on our site. Try again, or message us on WhatsApp.",
+      "unavailable": "The form cannot accept messages right now. Use WhatsApp or email. What you typed is still here.",
+      "bot_check_failed": "The security check failed. Run it again, then send.",
+      "origin_not_allowed": "Our site could not process this submission. Use WhatsApp or email. What you typed is still here.",
+      "unsupported_media_type": "Our site could not process this submission. Use WhatsApp or email. What you typed is still here."
+    },
+    "offline": "Your device is offline. Reconnect to the internet, then send again. What you typed is still here.",
+    "connection": "The connection to our site was lost. Send again. What you typed is still here."
+  },
+  "home": {
+    "title": "Extend Your Digital Limits.",
+    "subtitle": "A software house and IT consultancy in Surakarta, Indonesia. We build custom software, set up infrastructure, and find developers for your team.",
+    "services": {
+      "title": "What we can do for you",
+      "all": "See all services"
+    },
+    "work": {
+      "title": "Systems our founder has built",
+      "body": "Three projects from the XYN founder's own experience, each with its system diagram.",
+      "all": "See all case studies",
+      "previous": "See previous project",
+      "next": "See next project"
+    },
+    "process": {
+      "title": "How we work",
+      "steps": {
+        "discovery": {
+          "title": "Discovery",
+          "body": "A free 30-minute call to understand the problem, the users, and the systems you already run."
+        },
+        "proposal": {
+          "title": "Proposal",
+          "body": "You get the scope, timeline, and itemised cost in writing."
+        },
+        "kickoff": {
+          "title": "Kickoff",
+          "body": "Work starts once the Project Agreement is signed and the down payment is made."
+        },
+        "development": {
+          "title": "Development",
+          "body": "We build in sprints and send a progress update every week over WhatsApp, Slack, or email."
+        },
+        "handover": {
+          "title": "Handover",
+          "body": "You test on staging, then we release to production. Once paid in full, the rights to work created specifically for you are yours."
+        },
+        "support": {
+          "title": "Support",
+          "body": "Bugs in delivered features are fixed during the 30 to 90 day warranty set in your contract. A monthly retainer is available afterwards."
+        }
+      }
+    },
+    "why": {
+      "title": "Why XYN",
+      "points": {
+        "fullStack": {
+          "title": "Design through deployment",
+          "body": "UI/UX design, software, and Kubernetes come from one place. You talk directly to the lead engineer.",
+          "proof": "Our founder built an HR and finance semi-ERP at a textile company as its only developer."
+        },
+        "scalable": {
+          "title": "Built to take more load",
+          "body": "From the design stage we plan how your system will take on more modules, data, and users.",
+          "proof": "In our founder's personal Golang gRPC platform, every service has its own PostgreSQL database."
+        },
+        "transparent": {
+          "title": "Project status in view",
+          "body": "You get an update every week and a notice each time a milestone is done."
+        },
+        "local": {
+          "title": "Based in Surakarta",
+          "body": "We work remotely in Indonesian and English. Invoices are in IDR, or USD for international clients."
+        },
+        "stack": {
+          "title": "Proven technology",
+          "body": "We work with Laravel, Golang, Next.js, Kubernetes, and gRPC.",
+          "proof": "Our founder set up automated deployment with GitHub Actions and ArgoCD for a textile company's internal apps."
+        },
+        "longTerm": {
+          "title": "Still here after release",
+          "body": "A monthly retainer covers bug fixes, security updates, performance work, and minor features."
+        }
+      }
+    },
+    "technology": {
+      "title": "Technology we use",
+      "frontend": {
+        "title": "Frontend",
+        "items": "Next.js, React, TypeScript, Tailwind CSS, React Native, PWA"
+      },
+      "backend": {
+        "title": "Backend",
+        "items": "Laravel, Livewire, Golang, gRPC, Protocol Buffers"
+      },
+      "data": {
+        "title": "Data",
+        "items": "PostgreSQL, Oracle, Redis"
+      },
+      "infrastructure": {
+        "title": "Infrastructure",
+        "items": "Kubernetes, Docker, ArgoCD, GitHub Actions"
+      },
+      "monitoring": {
+        "title": "Monitoring",
+        "items": "Grafana, Prometheus, Loki, Promtail, Alertmanager"
+      }
+    },
+    "faq": {
+      "title": "Questions before you start",
+      "all": "See all questions"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Six services, from consulting and design to Kubernetes and maintenance. Take one, or combine them to fit your project.",
+    "view": "See the {name} service",
+    "models": {
+      "title": "Ways to work with us",
+      "bestFor": "Best for",
+      "project": {
+        "title": "Project based",
+        "fit": "One-time builds and MVPs",
+        "body": "Scope, timeline, and price are fixed up front. The standard payment structure is 30% down, 30% at each of two milestones, and 10% at final delivery."
+      },
+      "retainer": {
+        "title": "Monthly retainer",
+        "fit": "Ongoing development",
+        "body": "Dedicated hours each month with priority support, delivered in iterations."
+      },
+      "augmentation": {
+        "title": "Team augmentation",
+        "fit": "Adding capacity to your team",
+        "body": "Developers we provide join your team and work with your tools and processes."
+      },
+      "consultation": {
+        "title": "Consultation only",
+        "fit": "Strategy and audits",
+        "body": "Advisory sessions, architecture reviews, and technology audits."
+      }
+    }
+  },
+  "serviceDetail": {
+    "activities": "What we do",
+    "technologies": "Technology",
+    "caseStudies": "Related case studies",
+    "faqs": "Questions about this service",
+    "discuss": "Discuss this service"
+  },
+  "work": {
+    "title": "Case Studies",
+    "intro": "Six projects from the XYN founder's background, each with the founder's role, the problem, and the system that was built.",
+    "filter": {
+      "title": "Filter by industry",
+      "all": "All industries",
+      "industries": {
+        "manufacturing": "Manufacturing",
+        "retail": "Retail",
+        "finance": "Finance",
+        "technology": "Technology"
+      }
+    },
+    "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+    "view": "Read the {title} case study"
+  },
+  "workDetail": {
+    "client": "Context",
+    "industry": "Industry",
+    "role": "Founder's role",
+    "period": "Period",
+    "problem": "Problem",
+    "solution": "Solution",
+    "features": "Features",
+    "diagram": "System diagram of {title}",
+    "technologies": "Technology",
+    "outcomes": "Outcomes",
+    "next": "Next project"
+  },
+  "about": {
+    "title": "About XYN",
+    "intro": "XYN, short for Extended Synaptic, is a software house and IT consultancy founded in Surakarta, Indonesia, in 2025.",
+    "story": {
+      "title": "Why XYN exists",
+      "body": "Many ideas stay on paper because building reliable technology feels too expensive, too complex, and too dependent on finding the right people. XYN puts consulting, development, developer sourcing, and infrastructure in one place so you can run your business."
+    },
+    "name": {
+      "title": "What the name means",
+      "extended": "Extended means going beyond limits, and being extensible by design.",
+      "synaptic": "Synaptic comes from synapse, the connection point between neurons. XYN connects businesses, technology, and people in the same way.",
+      "combined": "Together they mean an extended network of connections that turns ideas into reality.",
+      "diagram": "Diagram of the XYN name: business and technology connected across a synapse gap"
+    },
+    "vision": {
+      "title": "Vision",
+      "body": "To make Xyn Hub the most trusted technology ecosystem in Indonesia, connecting businesses with digital solutions that help them grow beyond borders."
+    },
+    "mission": {
+      "title": "Mission",
+      "body": "To help startups, SMEs, and enterprises through consulting, development, talent, and infrastructure, with transparency, craftsmanship, and an understanding of their goals."
+    },
+    "values": {
+      "title": "Our values",
+      "connected": {
+        "title": "Connected",
+        "body": "We link technology to business processes and the people who run them."
+      },
+      "extensible": {
+        "title": "Extensible",
+        "body": "We build for today's needs and design room for the next ones."
+      },
+      "innovative": {
+        "title": "Innovative",
+        "body": "We keep learning new technology and use it when it helps your work."
+      },
+      "trustworthy": {
+        "title": "Trustworthy",
+        "body": "We deliver what we promise, raise problems as we meet them, and own what we build."
+      },
+      "humanFirst": {
+        "title": "Human first",
+        "body": "Technology is a means. Every system is built to make work easier for the people using it."
+      }
+    },
+    "founder": {
+      "title": "Founder",
+      "name": "Ilham Ramadhan",
+      "role": "Founder & Lead Engineer",
+      "body": "Ilham's background is as a fullstack developer at a textile company, building an HR and finance semi-ERP and DevOps infrastructure. Ilham works in full-stack development, system architecture, DevOps, and IT consulting."
+    }
+  },
+  "ecosystem": {
+    "title": "Xyn Hub",
+    "intro": "Xyn Hub is the parent brand for XYN and the products we plan. Each name below is marked active, planned, or future.",
+    "status": {
+      "active": "Active",
+      "planned": "Planned",
+      "future": "Future"
+    },
+    "waitlist": {
+      "title": "Xyn ERP and Xyn POS waitlist",
+      "body": "Both are still planned, with no release date or price yet. Leave your email if you want to hear from us."
+    }
+  },
+  "insights": {
+    "title": "Insights",
+    "intro": "Writing from XYN on startup infrastructure, choosing between Laravel and Golang, and picking an IT vendor.",
+    "read": "Read the article {title}",
+    "author": "Written by {name}",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "contents": "Contents",
+    "more": "More articles",
+    "readingTime": "{minutes} min read"
+  },
+  "faq": {
+    "title": "FAQ",
+    "intro": "Answers about XYN services, process, pricing, warranty, and code ownership.",
+    "categories": {
+      "about": "About XYN",
+      "services": "Services",
+      "technology": "Technology",
+      "process": "Process",
+      "pricing": "Pricing",
+      "support": "Support",
+      "legal": "Contracts and rights",
+      "ecosystem": "Xyn Hub"
+    },
+    "anchor": "Link to the question: {question}"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "intro": "Tell us about your project using this form. We reply within 24 hours on business days.",
+    "direct": {
+      "title": "Reach us directly",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "location": "Location"
+    }
+  },
+  "legal": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "contents": "Contents"
+  },
+  "forms": {
+    "optional": "Optional",
+    "name": {
+      "title": "Name",
+      "required": "Enter your name.",
+      "tooShort": "Your name needs at least 2 characters.",
+      "tooLong": "Keep your name to 100 characters."
+    },
+    "email": {
+      "title": "Email",
+      "help": "We send our reply to this address.",
+      "required": "Enter your email address.",
+      "invalid": "Write the full address, for example name@example.com.",
+      "tooLong": "Keep the email to 254 characters."
+    },
+    "company": {
+      "title": "Company",
+      "tooLong": "Keep the company name to 120 characters."
+    },
+    "phone": {
+      "title": "WhatsApp or phone number",
+      "help": "Start with the country code, for example +6281234567890.",
+      "invalid": "Write the number with its country code, without spaces or hyphens."
+    },
+    "service": {
+      "title": "Service you need",
+      "placeholder": "Choose a service",
+      "required": "Choose a service.",
+      "options": {
+        "custom-software": "Custom software development",
+        "it-consulting": "IT consulting and technology strategy",
+        "developer-talent": "Developer talent acquisition",
+        "cloud-infrastructure": "Kubernetes and cloud infrastructure",
+        "product-design": "UI/UX and product design",
+        "maintenance-support": "Maintenance and support",
+        "unsure": "Not sure yet, help me choose"
+      }
+    },
+    "budget": {
+      "title": "Estimated budget",
+      "placeholder": "Choose a range",
+      "options": {
+        "under-15m": "Under IDR 15 million",
+        "15m-50m": "IDR 15 to 50 million",
+        "50m-150m": "IDR 50 to 150 million",
+        "150m-500m": "IDR 150 to 500 million",
+        "over-500m": "Over IDR 500 million",
+        "unsure": "Not sure, please recommend"
+      }
+    },
+    "message": {
+      "title": "Your project",
+      "help": "What you want to build, the problem it solves, and who will use it. At least 20 characters.",
+      "required": "Tell us about your project.",
+      "tooShort": "Add a little more detail, at least 20 characters.",
+      "tooLong": "Keep the message to 4000 characters."
+    },
+    "consent": {
+      "text": "I agree that XYN may use these details to answer my request, as described in the <privacy>Privacy Policy</privacy>.",
+      "required": "Tick the consent box to continue."
+    },
+    "invalidSummary": "{count, plural, one {# field needs fixing.} other {# fields need fixing.}}",
+    "botCheck": "Complete the security check before sending.",
+    "lead": {
+      "submit": "Send Project Brief",
+      "sending": "Sending your message",
+      "successTitle": "Your message was sent",
+      "successBody": "We have your project brief and will reply to the email address you entered.",
+      "failureTitle": "Your message was not sent",
+      "whatsappText": "Hello XYN, I am {name}. I would like to discuss a project: {message}"
+    },
+    "waitlist": {
+      "product": {
+        "title": "Product",
+        "required": "Choose a product.",
+        "options": {
+          "xyn-erp": "Xyn ERP",
+          "xyn-pos": "Xyn POS"
+        }
+      },
+      "consent": "I agree that XYN may use this email to send me news about the product I chose, as described in the <privacy>Privacy Policy</privacy>.",
+      "submit": "Join the Waitlist",
+      "sending": "Adding your email",
+      "successTitle": "You are on the {product} waitlist",
+      "successBody": "We will email you when there is news.",
+      "failureTitle": "Your email was not added"
+    },
+    "botCheckFailed": "The security check did not load. Use WhatsApp or email. What you typed is still here."
+  },
+  "meta": {
+    "siteName": "XYN",
+    "titleTemplate": "{title} | XYN",
+    "home": {
+      "title": "XYN, software house and IT consultancy in Surakarta",
+      "description": "XYN builds custom software, sets up Kubernetes and cloud infrastructure, and finds developers. Based in Surakarta, Central Java, Indonesia."
+    },
+    "services": {
+      "title": "Services",
+      "description": "Six XYN services: custom software, IT consulting, developer talent, Kubernetes and cloud, UI/UX design, and maintenance and support."
+    },
+    "work": {
+      "title": "Case Studies",
+      "description": "Six projects from the XYN founder's experience, including a semi-ERP, a CMMS, a POS system, and Kubernetes infrastructure with monitoring."
+    },
+    "about": {
+      "title": "About XYN",
+      "description": "The story of XYN (Extended Synaptic), what the name means, its vision, mission, values, and founder Ilham Ramadhan. Founded in Surakarta in 2025."
+    },
+    "ecosystem": {
+      "title": "The Xyn Hub ecosystem",
+      "description": "Xyn Hub is the parent of XYN and its planned products, including Xyn ERP and Xyn POS. Join the waitlist to hear how they progress."
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "XYN articles on infrastructure strategy for startups, how Laravel and Golang compare, and what a poor choice of IT vendor costs."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "description": "Answers about XYN services, the technology we use, how projects run, pricing, payment, warranty, contracts, and who owns the code."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Send XYN your project brief by form, WhatsApp, or email. The first discovery call takes 30 minutes and is free of charge."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "What personal data XYN collects, how it is used and shared, your rights under Indonesia's PDP Law, and how to contact us."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Terms for using the XYN website and services: project agreements, payment, intellectual property, confidentiality, and disputes."
+    }
+  }
+}

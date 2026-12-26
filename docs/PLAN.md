@@ -141,7 +141,7 @@ File bersama punya satu pemilik per wave:
 - **Selesai jika:** semua state terlihat benar di kedua tema.
 - **Verifikasi:** `pnpm check`, axe pada `/id/dev/ui`, screenshot light dan dark.
 
-### P1-4. Shell halaman · berat
+### P1-4. Shell halaman · berat · selesai
 
 - **Bergantung:** P1-2, P1-3 · **Skill:** `frontend-design`, `apple-design`
 - **File:** `src/components/layout/*`, `src/components/sections/{page-header,cta-band}.tsx`, `src/config/site.ts`
@@ -184,7 +184,7 @@ P2-1 lebih dulu. P2-3 menunggu P1-4 karena keduanya mengubah `messages/`.
 - **Selesai jika:** 6 layanan, 6 studi kasus, 3 artikel, seluruh FAQ yang lolos batas klaim, dan seluruh sub-brand tersedia dalam dua bahasa.
 - **Verifikasi:** test kontrak pada semua fixture, slug sama di kedua bahasa, dan pencarian kata terlarang (`24/7`, `99.9`, nama badan usaha klien, `many of our clients`). Orchestrator membaca seluruh teks ID, lalu menunjukkan isi layanan dan diagram ke user untuk disetujui. P3-0 menunggu persetujuan itu.
 
-### P2-3. Copy halaman dan dokumen hukum
+### P2-3. Copy halaman dan dokumen hukum · selesai
 
 - **Baca:** CONTENT, sumber `01`, `02`, `03`, `06`
 - **File:** `messages/{id,en}.json`, `content/legal/*`
@@ -282,7 +282,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** perilaku saat Upstash dan Turnstile mati sesuai tabel di SECURITY.
 - **Verifikasi:** test tiap jalur gagal, termasuk body tanpa `Content-Length`, `Origin` kosong, header IP palsu, `hostname` dan `action` yang salah, Upstash `reason: "timeout"`, serta jawaban secret uji saat produksi
 
-### P4-2. Endpoint · berat, keamanan, review fable
+### P4-2. Endpoint · berat, keamanan, review fable · selesai
 
 - **Bergantung:** P4-1. Review Fable mencakup P4-1 dan P4-2 sekaligus
 - **File:** `src/app/api/{leads,waitlist,health}/route.ts`, `src/server/api/leads.ts`

@@ -32,6 +32,10 @@ export async function readJson(request: Request): Promise<unknown> {
       body.set(read.value, size);
       size += read.value.byteLength;
     }
+  } catch (error) {
+    if (error instanceof GuardError) throw error;
+    // The visitor disconnected. Not a 5xx, which would raise an alarm.
+    throw new GuardError("validation_failed", { reason: "body was cut off" });
   } finally {
     clearTimeout(timer);
   }

@@ -64,6 +64,7 @@ Tidak dipasang karena belum ada kebutuhan: state manager, TanStack Query, react-
     │   ├── motion/          Pembungkus GSAP
     │   └── synapse/         Scene 3D dan poster
     ├── server/              Setiap file mengimpor `server-only`
+    │   ├── submit.ts        Handler bersama untuk kedua form
     │   ├── api/             client.ts, content.ts, leads.ts, generated/
     │   ├── mock/            handler.ts, fixtures/
     │   └── guard/           turnstile, rate-limit, origin, client-ip

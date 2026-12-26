@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W4
-**Task berikutnya:** P1-4 → P2-3, bersamaan dengan P4-2
+**Wave aktif:** W5
+**Task berikutnya:** P3-0 dan P8-1
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** diisi saat branch `wave/4` dibuat dari `main` terbaru
+**Base review:** diisi saat branch `wave/5` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -14,10 +14,10 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | --- | --- | --- |
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
 | P0 Fondasi repo | Selesai | PR #1 |
-| P1 Design system dan shell | Berjalan | P1-1 sampai P1-3 selesai |
-| P2 Kontrak, mock, konten | Berjalan | P2-1 dan P2-2 selesai. Isi layanan dan diagram disetujui user |
+| P1 Design system dan shell | Selesai | |
+| P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
 | P3 Halaman | Belum | |
-| P4 Form dan proteksi | Berjalan | P4-1 selesai. Review Fable bersama P4-2 |
+| P4 Form dan proteksi | Berjalan | P4-1 dan P4-2 selesai |
 | P5 Motion dan 3D | Belum | |
 | P6 Hardening dan deploy | Belum | |
 | P7 QA dan rilis | Belum | |
@@ -30,7 +30,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W1 | Selesai |
 | W2 | Selesai |
 | W3 | Selesai |
-| W4 | Belum |
+| W4 | Selesai |
 | W5 | Belum |
 | W6 | Belum |
 | W7 | Belum |
@@ -61,20 +61,26 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
-| P1-4 | `Link` dari `src/i18n/navigation` gagal di Client Component sampai layout punya `NextIntlClientProvider` |
-| P1-4 | Tombol putih `CtaBand` memakai `text-primary`, bukan `text-link`, dan menimpa `hover:bg-primary-hover`. Label tombol tidak membungkus baris, jadi label panjang melebar di 320px |
 | P3-5 | Jawaban accordion yang tertutup tidak ada di HTML server. Putuskan `forceMount` atau `<details>` sebelum halaman FAQ dibuat |
 | P4-3 | Tombol loading memakai `aria-disabled aria-busy`, jadi handler harus menolak kirim ganda. Validasi Select lewat `onOpenChange(false)`, bukan `onBlur`. Pesan gagal kirim harus menetap di form, karena toast hilang sendiri |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
 | Halaman dev | `/en/dev/ui` sengaja hanya berbahasa Indonesia, karena alat internal |
 | Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
-| P1-4 | Focus ring `link` tidak terlihat di atas `CtaBand` yang juga `primary`. Putuskan warnanya di DESIGN dulu. next-themes butuh `suppressHydrationWarning` di `<html>` |
 | P4-3 | FAQ `xyn-erp-availability` mengarahkan waitlist ke email. Ubah setelah form waitlist aktif |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
-| P4-2 | Urutan guard: `assertJson`, `assertSameOrigin`, `readJson`, `limit`, validasi Zod, honeypot, `verifyTurnstile`. Semuanya melempar `GuardError`, cukup satu `catch` dengan `problem(error, requestId)` |
-| P4-2 | `429` dari backend belum membawa `Retry-After`, karena `ApiError` tidak menyimpannya. API.md mewajibkannya |
+| P3 | `prefetchPages = false` di `src/config/site.ts` mematikan prefetch ke halaman yang belum ada. Hapus setelah semua halaman tujuan jadi |
+| P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
+| P3-1 | `proof` pada poin Mengapa XYN bersifat opsional, tiga poin tidak punya bukti |
+| P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
+| P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
+| P3-5 | H1 Privacy ID adalah "Privasi", karena "Kebijakan" terpotong di 320px |
+| P3-6 | `contact.intro` sudah memuat janji 24 jam, jadi halaman kontak tidak memakai `CtaBand` |
+| P5 | JS awal `/id` sekitar 185 KB gzip dari anggaran 200 KB, sebelum GSAP dan form. Putuskan cara memuat GSAP sebelum P5-1 |
+| P4-3 | Setelah `409`, buat idempotency key baru. `errors.codes.rate_limited` butuh `minutes` dari `Retry-After`. Pakai `errors.connection` bila request gagal saat perangkat online, dan `forms.botCheckFailed` bila Turnstile gagal dimuat |
+| P4-3 | Honeypot `website`: pasang `autocomplete="off"`, `tabindex="-1"`, `aria-hidden`, dan uji bahwa kiriman normal tidak mengisinya. Autofill yang mengisinya membuat lead hilang dengan jawaban sukses |
+| P4-3 | Reset Turnstile sebelum setiap kirim ulang, karena token lama dijawab `403` walau lead sudah tersimpan. Setiap `422` memakan jatah 5 request, jadi validasi di client dulu |
 | P4-3 | `action` widget Turnstile harus `leads` atau `waitlist` |
 | P6-3 | Upstash dan Turnstile baru diuji dengan jawaban tiruan. Uji dengan akun asli. Preview dengan secret asli butuh `SITE_URL` yang sama dengan host preview |
 | Sesi baru | `pnpm check` dan `pnpm build` butuh env. Di checkout atau worktree baru jalankan `cp .env.example .env.local` dulu |
@@ -87,6 +93,9 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P2-3 · copy semua halaman, form, error, meta, dan dokumen hukum. Review: 2 tinggi, 9 sedang, dan 10 rendah. Semua diperbaiki kecuali isi hukum yang menunggu U4 · test render ICU, panjang isian terhadap kontrak, dan kelengkapan dokumen hukum
+- 2026-12-26 · P1-4 · header, footer, menu mobile, `PageHeader`, `CtaBand`, 404, dan error. Review: 4 sedang dan 6 rendah. Semua diperbaiki kecuali dua batas 404 dari Next (D-29) · 92 e2e, axe light dan dark, detector tanpa temuan, screenshot dilihat
+- 2026-12-26 · P4-2 · endpoint leads, waitlist, dan health lewat satu handler `src/server/submit.ts`. Review Fable P4-1 dan P4-2: tidak ada temuan sedang ke atas, 2 rendah diperbaiki, ditambah koneksi putus yang tercatat sebagai 500 · 273 test, 5 mutasi tertangkap, `curl` ke build standalone, log tanpa data pribadi
 - 2026-12-26 · P2-2 · 6 layanan, 6 studi kasus, 3 artikel, 30 FAQ, 9 brand ekosistem dalam ID dan EN · check, build, test kata terlarang, teks ID dibaca penuh terhadap sumber. Review: 5 kalimat dan celah test diperbaiki, 9 mutasi data tertangkap. User menyetujui isi layanan, diagram, dan tagline sub-brand
 - 2026-12-26 · P4-1 · guard form dan aturan env D-27. Review keamanan: 1 tinggi, 2 sedang, 3 rendah. Memori habis lewat chunk 1 byte, body yang berhenti, dan sumber IP yang salah diperbaiki. Batas perkiraan Upstash diterima di SECURITY, `Retry-After` backend diteruskan ke P4-2 · 200 test, 10 mutasi tertangkap, serangan diulang pada build standalone dengan heap 256 MB: 100 koneksi dijawab dan ditutup
 - 2026-12-26 · P1-3 · 13 komponen shadcn dan `/dev/ui`. Review: 4 temuan diperbaiki (fokus saat loading, tombol tutup Sheet, focus ring accordion, durasi toast) · check, build, 33 e2e dengan axe light dan dark, 404 pada `APP_ENV=production`, detector impeccable tanpa temuan

@@ -141,13 +141,13 @@ Permukaan bawaan browser ikut ditata dari token: seleksi teks, caret, focus ring
 
 | Komponen | Asal | Aturan |
 | --- | --- | --- |
-| Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Batas `outline` memakai `input-border`. Satu `default` per area pandang |
+| Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Batas `outline` memakai `input-border`. Satu `default` per area pandang. CTA di header sticky memakai `outline`, karena header selalu ikut terlihat |
 | Card | shadcn | `surface` tanpa border, atau latar dengan border. Tidak keduanya, tidak bersarang |
-| Accordion, Sheet, DropdownMenu, NavigationMenu | shadcn | FAQ, menu mobile, bahasa, navigasi. Latar di belakang Sheet: `background` 80% |
+| Accordion, Sheet, DropdownMenu, NavigationMenu | shadcn | FAQ, menu mobile, bahasa, navigasi. NavigationMenu hanya bila ada submenu, daftar link biasa memakai `<nav>` dan `<ul>`. Latar di belakang Sheet: `background` 80% |
 | Input, Textarea, Select, Checkbox, Field | shadcn | Label selalu terlihat. Error di bawah field dan terhubung `aria-describedby` |
 | Skeleton, Sonner | shadcn | Skeleton untuk loading, toast hanya untuk hasil aksi |
 | Section, Container, PageHeader, CaseStudyCard | Milik sendiri | Dipakai semua halaman |
-| CtaBand | Milik sendiri | Latar `primary` penuh, semua teks putih, tombol putih dengan teks `#005FFF` |
+| CtaBand | Milik sendiri | Latar `primary` penuh, semua teks putih, judul `display` mulai 768px dan `heading` di bawahnya karena kata ID terpotong di ponsel, tombol putih dengan teks `primary`. Focus ring di dalamnya putih, karena `link` tidak terlihat di atas `primary` |
 | SystemDiagram | Milik sendiri | SVG dari data `diagram`. Garis hanya untuk relasi yang ada di data. Daftar teks yang setara selalu ada |
 | Ikon | lucide-react | Stroke 1.75, ukuran 20 atau 24. Logo teknologi memakai SVG resmi |
 
@@ -178,7 +178,7 @@ UI biasa selalu di bawah 300ms. Tidak ada `ease-in`, `transition-all`, `scale(0)
 
 | Teknologi | Dipakai untuk |
 | --- | --- |
-| CSS | Hover, press, focus, accordion, sheet, skeleton, ikon menu, sticky |
+| CSS | Hover, press, focus, accordion, sheet, skeleton, sticky |
 | GSAP + ScrollTrigger + SplitText | Hero, "Cara kerja", garis diagram, kartu bertumpuk |
 | `<ViewTransition>` React | Transisi halaman dan kartu ke detail |
 | three + React Three Fiber | Hanya hero beranda |
@@ -210,7 +210,7 @@ Beranda punya dua. Halaman lain paling banyak satu.
 | Studi kasus di beranda | Geser horizontal native dengan scroll-snap dan tombol. Scroll vertikal tidak dibajak |
 | Transisi halaman | Crossfade 200ms, header diam. Kartu studi kasus berubah menjadi header detail |
 | Accordion | Tinggi terukur, 220ms buka, 160ms tutup |
-| Toggle | Ikon menu ke X, tema, bahasa |
+| Toggle | Tema, bahasa. Ikon menu tidak berubah, karena Sheet menutupinya dan punya tombol tutup sendiri |
 | Dropdown | Muncul dari tombol pemicunya |
 | Skeleton, spinner | Kirim form dan data yang dimuat |
 | Parallax | Hanya kedalaman scene hero terhadap pointer, serta cover studi kasus bila U8 tersedia. Tidak pada teks |

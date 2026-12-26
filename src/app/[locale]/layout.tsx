@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { ThemeProvider } from "next-themes";
 import { notFound } from "next/navigation";
 import { fontVariables } from "@/app/fonts";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -18,9 +22,30 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
+  const t = await getTranslations("layout");
+  // Only what client components read. Page copy would otherwise be sent twice.
+  const { common, layout, errors } = await getMessages();
+
   return (
-    <html lang={locale} className={fontVariables}>
-      <body>{children}</body>
+    // next-themes sets the theme class before React hydrates.
+    <html lang={locale} className={`${fontVariables} scroll-pt-16`} suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col">
+        <NextIntlClientProvider messages={{ common, layout, errors }}>
+          <ThemeProvider attribute="class" enableColorScheme={false} disableTransitionOnChange>
+            <a
+              href="#main"
+              className="sr-only z-50 rounded-lg bg-background font-medium text-link underline focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-5 focus:py-3"
+            >
+              {t("skipLink")}
+            </a>
+            <Header />
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer />
+          </ThemeProvider>
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }
