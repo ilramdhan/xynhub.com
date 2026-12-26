@@ -95,7 +95,7 @@
     "featured": false,
     "role": "Fullstack Developer",
     "problem": "Bisnis ritel ini masih memakai sistem kasir manual. Mereka membutuhkan katalog produk, pelacakan penjualan, peringatan stok, laporan penjualan harian, dan dukungan untuk beberapa kasir.",
-    "solution": "Founder XYN membangun sistem POS yang menangani transaksi, stok, dan laporan penjualan. Setiap kasir punya catatan shift sendiri, dan pemilik mengelola produk serta pengguna dari dashboard admin. Proyek ini sudah selesai dan diserahkan.",
+    "solution": "Founder XYN membangun sistem POS yang menangani transaksi, stok, dan laporan penjualan. Setiap kasir punya catatan shift sendiri, sedangkan produk dan pengguna dikelola dari dashboard admin. Proyek ini sudah selesai dan diserahkan.",
     "features": [
       "Katalog produk dengan kategori, SKU, varian, dan harga",
       "Transaksi penjualan dengan cetak struk",
