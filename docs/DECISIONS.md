@@ -4,6 +4,7 @@ Tambahkan di atas. Jangan menghapus, tandai "diganti oleh D-xx". Format: keputus
 
 | ID | Keputusan | Alasan | Tinjau bila |
 | --- | --- | --- | --- |
+| D-26 | Locale dibaca lewat `next/root-params`, tanpa `setRequestLocale` | next-intl menandai `setRequestLocale` sebagai API lama. Satu tempat baca, dan halaman tidak bisa menjadi dinamis karena lupa memanggilnya | Tidak ada |
 | D-25 | Skema layanan tanpa `problem` dan `deliverables`, studi kasus mendapat `diagram` | Sumber brand tidak memuat dua field itu, dan mewajibkannya mendorong agent mengarang | User menyediakan isinya |
 | D-24 | `APP_ENV` sebagai satu-satunya penanda lingkungan | `NODE_ENV` sama di test dan produksi, dan `VERCEL_ENV` tidak ada di Docker | Tidak ada |
 | D-23 | Tambah `remark-gfm`, `lucide-react`, `server-only`, Prettier, Redocly, dan paket bawaan shadcn | Dibutuhkan task tetapi belum tercantum | Tidak ada |

@@ -125,7 +125,7 @@ File bersama punya satu pemilik per wave:
 
 - **Baca:** CONTENT (peta halaman), dokumentasi next-intl untuk Next 16
 - **File:** `src/proxy.ts`, `src/i18n/{routing,request,navigation}.ts`, `src/app/[locale]/layout.tsx`, `messages/*.json`, `next.config.ts`
-- **Langkah:** locale `id` dan `en`, default `id`, prefiks selalu. `<html lang>` sesuai locale. Matcher proxy melewati `/api`, `/_next`, dan file statis. `setRequestLocale` di layout dan page. Tipe key dari `messages/id.json`.
+- **Langkah:** locale `id` dan `en`, default `id`, prefiks selalu. `<html lang>` sesuai locale. Matcher proxy melewati `/api`, `/_next`, dan file statis. Locale dari `next/root-params` (D-26). Tipe key dari `messages/id.json`.
 - **Selesai jika:** `/` mengarah ke `/id` atau `/en`, dan kedua halaman dirender statis.
 - **Verifikasi:** output `pnpm build` menandai route locale sebagai statis. E2E redirect dan atribut `lang`.
 

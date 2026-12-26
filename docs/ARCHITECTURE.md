@@ -78,7 +78,7 @@ Komponen yang hanya dipakai satu halaman tetap di samping `page.tsx`. Pindahkan 
 ## Rendering dan data
 
 - Semua halaman statis dengan `revalidate = 3600`. Slug lewat `generateStaticParams`.
-- `setRequestLocale` dipanggil di setiap layout dan page, jika tidak next-intl membuat halaman dinamis.
+- Locale dibaca dari `next/root-params` di `src/i18n/request.ts`, jadi halaman tetap statis tanpa `setRequestLocale`. `next/root-params` belum bisa dipakai di route handler dan Client Component.
 - Jangan membaca `cookies()`, `headers()`, atau `searchParams` di Server Component halaman. Filter industri pada `/work` berjalan di client atas enam item yang sudah dirender.
 - `src/server/api/client.ts` adalah satu-satunya tempat yang memanggil backend. Lihat `docs/API.md`.
 - Hanya route handler di `app/api` yang dinamis.
