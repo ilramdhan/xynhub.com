@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { createServer, type RequestListener, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -144,6 +145,35 @@ describe("readJson", () => {
     expect(sent).toBeLessThan(40 * 1024);
   });
 
+  test("gives up on a body that stops arriving", async () => {
+    vi.useFakeTimers();
+    const { readJson } = await load();
+    const cancel = vi.fn();
+    const start = (controller: ReadableStreamDefaultController) =>
+      controller.enqueue(new TextEncoder().encode("{}"));
+    const result = readJson(post(json, new ReadableStream({ start, cancel }))).catch((e) => e);
+    await vi.advanceTimersByTimeAsync(9_999);
+    expect(cancel).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    // The part that arrived is valid JSON and must still not be accepted.
+    expect(await result).toMatchObject({ code: "unavailable" });
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  test("keeps one buffer, however small the chunks are", async () => {
+    const { readJson } = await load();
+    let sent = 0;
+    const body = new ReadableStream({
+      pull(controller) {
+        controller.enqueue(new TextEncoder().encode(sent === 0 || sent === 999 ? '"' : "a"));
+        if (++sent === 1000) controller.close();
+      },
+    });
+    const concat = vi.spyOn(Buffer, "concat");
+    expect(await readJson(post(json, body))).toBe("a".repeat(998));
+    expect(concat).not.toHaveBeenCalled();
+  });
+
   test("ignores a Content-Length that claims too much", async () => {
     const { readJson } = await load();
     expect(await readJson(post({ ...json, "Content-Length": "9999999" }, "{}"))).toEqual({});
@@ -210,7 +240,11 @@ describe("getClientIp", () => {
     ["cloudflare", "198.51.100.4", "CF-Connecting-IP"],
     ["none", null, ""],
   ])("with %s reads only its own header", async (source, expected, own) => {
-    const { getClientIp } = await load({ ...upstash, CLIENT_IP_SOURCE: source });
+    const { getClientIp } = await load({
+      ...upstash,
+      APP_ENV: "test",
+      CLIENT_IP_SOURCE: source,
+    });
     expect(getClientIp(post(all))).toBe(expected);
     expect(getClientIp(post({ ...all, [own || "X-Other"]: "" }))).toBeNull();
   });
@@ -258,6 +292,13 @@ describe("limit in memory", () => {
     vi.advanceTimersByTime(540_000);
     await limit("leads", IP);
     expect(warn).not.toHaveBeenCalled();
+  });
+
+  test("counts a whole IPv6 /64 as one visitor", async () => {
+    const { limit } = await load();
+    for (let i = 0; i < 5; i++) await limit("leads", `2001:db8:1:2::${i}`);
+    await expect(limit("leads", "2001:db8:1:2:ffff::1")).rejects.toThrow("rate_limited");
+    await limit("leads", "2001:db8:1:3::1");
   });
 
   test("shares one bucket between visitors without an address", async () => {
@@ -343,6 +384,13 @@ describe("limit in Upstash", () => {
     expect(retryAfter).toBeLessThanOrEqual(600);
     expect(bodies).toHaveLength(2);
     expect(bodies.join()).not.toContain(IP);
+    // Keyed with the secret: a plain hash of an IPv4 address can be reversed by trying them all.
+    const hash = createHmac("sha256", "real-secret").update(IP).digest("base64url");
+    expect(bodies[0]).toContain(`leads:${hash}`);
+    // Limit, now, window and cost, as the library's script receives them.
+    const [max, now, window, cost] = JSON.parse(bodies[0]!).flat().slice(-4).map(Number);
+    expect([max, window, cost]).toEqual([5, 600_000, 1]);
+    expect(Math.abs(Date.now() - now!)).toBeLessThan(60_000);
     expect(warn).not.toHaveBeenCalled();
   });
 
@@ -416,6 +464,11 @@ describe("verifyTurnstile", () => {
     const fetch = mockSiteverify(answer(good));
     await verifyTurnstile("token", "leads", IP);
     await verifyTurnstile("token", "leads", null);
+    // The body holds the secret, so the address and the redirect mode matter.
+    expect(fetch.mock.calls[0]).toMatchObject([
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      { method: "POST", redirect: "error", cache: "no-store" },
+    ]);
     const [first, second] = sent(fetch);
     expect(first).toEqual({
       secret: "real-secret",

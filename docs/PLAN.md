@@ -274,7 +274,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 
 ## P4. Form dan proteksi
 
-### P4-1. Guard · berat, keamanan
+### P4-1. Guard · berat, keamanan · selesai
 
 - **Baca:** SECURITY seluruhnya, API (endpoint publik)
 - **File:** `src/server/guard/*` beserta test

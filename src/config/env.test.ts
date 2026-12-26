@@ -10,6 +10,7 @@ const production = {
   SITE_URL: "https://xynhub.com",
   ALLOW_MOCK_WRITES: "",
   TURNSTILE_SECRET_KEY: "0x4AAAAAAA-real-secret",
+  CLIENT_IP_SOURCE: "cloudflare",
 };
 
 const vercel = {
@@ -61,6 +62,8 @@ test.each([
     "UPSTASH_REDIS_REST_URL",
     { ...vercel, UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "" },
   ],
+  ["CLIENT_IP_SOURCE", { ...production, CLIENT_IP_SOURCE: "none" }],
+  ["CLIENT_IP_SOURCE", { ...production, VERCEL_ENV: "production" }],
   ["ALLOW_MOCK_WRITES", { ...production, ALLOW_MOCK_WRITES: "true" }],
   ["TURNSTILE_SECRET_KEY", { ...production, TURNSTILE_SECRET_KEY: example.TURNSTILE_SECRET_KEY }],
   ...["2x", "3x"].map((prefix): [string, Record<string, string>] => [
@@ -81,7 +84,7 @@ test("accepts production on Vercel and previews on Vercel", () => {
 
 test("allows the in-memory rate limiter outside production on Vercel", () => {
   for (const source of [
-    { ...production, CLIENT_IP_SOURCE: "cloudflare" },
+    production,
     { ...example, APP_ENV: "preview", CLIENT_IP_SOURCE: "vercel" },
   ]) {
     expect(parseEnv(source).UPSTASH_REDIS_REST_URL).toBeUndefined();
