@@ -15,7 +15,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
 | P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Berjalan | P1-1 dan P1-2 selesai |
-| P2 Kontrak, mock, konten | Berjalan | P2-1 selesai. Fixture masih kosong |
+| P2 Kontrak, mock, konten | Berjalan | P2-1 dan P2-2 selesai. Isi layanan dan diagram menunggu persetujuan user (U11) |
 | P3 Halaman | Belum | |
 | P4 Form dan proteksi | Belum | |
 | P5 Motion dan 3D | Belum | |
@@ -64,7 +64,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | --- | --- |
 | P1-3 | Skala bawaan Tailwind seperti `rounded-md` dan `shadow-lg` masih ada. Sesuaikan kelas shadcn agar hanya memakai nilai di DESIGN |
 | P1-4 | Focus ring `link` tidak terlihat di atas `CtaBand` yang juga `primary`. Putuskan warnanya di DESIGN dulu. next-themes butuh `suppressHydrationWarning` di `<html>` |
-| P2-2 | Cukup isi file JSON. Fixture divalidasi saat dimuat, dan test memeriksa slug serta urutan sama di kedua bahasa |
+| P4-3 | FAQ `xyn-erp-availability` mengarahkan waitlist ke email. Ubah setelah form waitlist aktif |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
 | P4-1 | ARCHITECTURE menulis Upstash wajib di Vercel tetapi juga mengizinkan limiter memori. `env.ts` tidak memaksanya. Putuskan di sini |
@@ -78,6 +78,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P2-2 · 6 layanan, 6 studi kasus, 3 artikel, 30 FAQ, 9 brand ekosistem dalam ID dan EN · check, build, test kata terlarang, teks ID dibaca penuh terhadap sumber
 - 2026-12-26 · P2-1 · klien API, mock, validasi env, dan pemeriksaan `api:*` di CI. Review keamanan: 9 temuan (3 sedang, 6 rendah) diperbaiki, dengan satu batas: `GET` yang di-cache Next dibaca penuh sebelum batas 5 MB diperiksa · check, build, e2e, dan uji mutasi pada klien
 - 2026-12-26 · P1-2 · `/id` dan `/en` statis, locale dari `next/root-params` · output build dan e2e redirect
 - 2026-12-26 · P1-1 · token, font, dan test kontras. Review P1: 5 temuan diperbaiki. Skill `tailwind-4-docs` dipakai tanpa snapshot dokumentasinya · check, build, screenshot light dan dark, axe tanpa pelanggaran
