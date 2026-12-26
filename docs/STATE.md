@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W4, setelah `wave/3` masuk `main`
+**Wave aktif:** W4
 **Task berikutnya:** P1-4 → P2-3, bersamaan dengan P4-2
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `ceaf031`, branch `wave/3`
+**Base review:** diisi saat branch `wave/4` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -29,7 +29,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | --- | --- |
 | W1 | Selesai |
 | W2 | Selesai |
-| W3 | Selesai, menunggu merge |
+| W3 | Selesai |
 | W4 | Belum |
 | W5 | Belum |
 | W6 | Belum |
