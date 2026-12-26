@@ -59,6 +59,8 @@ for (const colorScheme of ["light", "dark"] as const) {
   for (const locale of locales) {
     test(`about and ecosystem pass axe in ${colorScheme}, ${locale}`, async ({ page }) => {
       test.slow();
+      // axe also looks into frames, and Cloudflare's widget is not ours to check.
+      await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       for (const path of paths(locale)) {
         await open(page, path);

@@ -22,6 +22,7 @@ import {
   Honeypot,
   SubmitButton,
   SuccessPanel,
+  takeData,
   useFormFocus,
 } from "./form-parts";
 
@@ -81,7 +82,8 @@ export function LeadForm({
 
   return (
     // `post`, so that a submit before the scripts run never puts personal data in the URL.
-    // Required fields are announced, the messages come from `state` instead of the browser.
+    // Required fields are announced, the messages come from `state` instead of the browser. No
+    // `maxLength` either: it cuts off a pasted text without a word.
     <form
       ref={form}
       method="post"
@@ -94,126 +96,109 @@ export function LeadForm({
         }
       }}
       onSubmit={(event) => {
-        event.preventDefault();
-        if (!sending) onSubmit?.(new FormData(event.currentTarget));
+        const data = takeData(event);
+        if (!sending) onSubmit?.(data);
       }}
     >
       <Honeypot />
       <FieldGroup>
         <ErrorSummary state={state} />
-        <FieldGroup className={pair}>
+        <FieldGroup inert={sending}>
+          <FieldGroup className={pair}>
+            <Field>
+              {label("name")}
+              <Input {...control("name")} autoComplete="name" required minLength={2} />
+              {error("name")}
+            </Field>
+            <Field>
+              {label("email")}
+              <Input
+                {...control("email", true)}
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                spellCheck={false}
+                required
+              />
+              {help("email")}
+              {error("email")}
+            </Field>
+            <Field>
+              {label("company", true)}
+              <Input {...control("company")} autoComplete="organization" />
+              {error("company")}
+            </Field>
+            <Field>
+              {label("phone", true)}
+              <Input {...control("phone", true)} type="tel" inputMode="tel" autoComplete="tel" />
+              {help("phone")}
+              {error("phone")}
+            </Field>
+            <Field>
+              {label("service")}
+              <Select
+                name="service"
+                // The browser would restore the hidden select after "back", but not what is shown.
+                autoComplete="off"
+                required
+                value={picked || preselected}
+                // Radix reports "" from its hidden native select when the value is set from outside.
+                onValueChange={(value) => {
+                  if (!value) return;
+                  chosen.current = value;
+                  setPicked(value);
+                  // Typing on the closed select also picks.
+                  onField?.("service", value, true);
+                }}
+                onOpenChange={(open) => {
+                  if (!open) onField?.("service", chosen.current || preselected, true);
+                }}
+              >
+                <SelectTrigger {...control("service")}>
+                  <SelectValue placeholder={t("service.placeholder")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {SERVICES.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {t(`service.options.${option}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {error("service")}
+            </Field>
+            <Field>
+              {label("budget", true)}
+              <Select name="budget" autoComplete="off">
+                <SelectTrigger {...control("budget")}>
+                  <SelectValue placeholder={t("budget.placeholder")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {BUDGETS.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {t(`budget.options.${option}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {error("budget")}
+            </Field>
+          </FieldGroup>
           <Field>
-            {label("name")}
-            <Input
-              {...control("name")}
-              autoComplete="name"
-              required
-              minLength={2}
-              maxLength={100}
-            />
-            {error("name")}
+            {label("message")}
+            <Textarea {...control("message", true)} required minLength={20} className="max-h-96" />
+            {help("message")}
+            {error("message")}
           </Field>
-          <Field>
-            {label("email")}
-            <Input
-              {...control("email", true)}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              spellCheck={false}
-              required
-              maxLength={254}
-            />
-            {help("email")}
-            {error("email")}
-          </Field>
-          <Field>
-            {label("company", true)}
-            <Input {...control("company")} autoComplete="organization" maxLength={120} />
-            {error("company")}
-          </Field>
-          <Field>
-            {label("phone", true)}
-            {/* A valid number has 16 characters at most. The room keeps a pasted number with
-                spaces from losing digits unnoticed. */}
-            <Input
-              {...control("phone", true)}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              maxLength={24}
-            />
-            {help("phone")}
-            {error("phone")}
-          </Field>
-          <Field>
-            {label("service")}
-            <Select
-              name="service"
-              // The browser would restore the hidden select after "back", but not what is shown.
-              autoComplete="off"
-              required
-              value={picked || preselected}
-              // Radix reports "" from its hidden native select when the value is set from outside.
-              onValueChange={(value) => {
-                if (!value) return;
-                chosen.current = value;
-                setPicked(value);
-              }}
-              onOpenChange={(open) => {
-                if (!open) onField?.("service", chosen.current || preselected, true);
-              }}
-            >
-              <SelectTrigger {...control("service")}>
-                <SelectValue placeholder={t("service.placeholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                {SERVICES.map((option) => (
-                  <SelectItem key={option} value={option}>
-                    {t(`service.options.${option}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {error("service")}
-          </Field>
-          <Field>
-            {label("budget", true)}
-            <Select name="budget" autoComplete="off">
-              <SelectTrigger {...control("budget")}>
-                <SelectValue placeholder={t("budget.placeholder")} />
-              </SelectTrigger>
-              <SelectContent>
-                {BUDGETS.map((option) => (
-                  <SelectItem key={option} value={option}>
-                    {t(`budget.options.${option}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {error("budget")}
-          </Field>
-        </FieldGroup>
-        <Field>
-          {label("message")}
-          <Textarea
-            {...control("message", true)}
-            required
-            minLength={20}
-            maxLength={4000}
-            className="max-h-96"
+          <Consent
+            control={control("consent")}
+            error={error("consent")}
+            text="consent.text"
+            onChange={(value) => onField?.("consent", value)}
           />
-          {help("message")}
-          {error("message")}
-        </Field>
-        <Consent
-          control={control("consent")}
-          error={error("consent")}
-          text="consent.text"
-          onChange={(value) => onField?.("consent", value)}
-        />
+        </FieldGroup>
         {botCheck}
-        <Failure state={state} title={t("lead.failureTitle")} />
+        <Failure state={state} form="lead" />
         <SubmitButton sending={sending} label={t("lead.submit")} sendingLabel={t("lead.sending")} />
       </FieldGroup>
       {/* A new label on a focused button is not announced everywhere. */}

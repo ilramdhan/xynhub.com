@@ -1,7 +1,21 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
-// Cloudflare's test keys give a token at once. Only the success tests reach the real route, so the
-// shared rate limit is left alone.
+// Only the success tests reach the real route and Cloudflare, with its test keys. The others get
+// this widget, so they need no network and every token is a different one.
+const WIDGET = "https://challenges.cloudflare.com/turnstile/v0/api.js*";
+const widget = `(() => {
+  let count = 0;
+  let options;
+  const solve = () => setTimeout(() => options.callback("token-" + ++count), 50);
+  window.turnstile = {
+    render: (_, given) => ((options = given), solve(), "widget"),
+    reset: solve,
+    remove: () => {},
+    getResponse: () => "token-" + count,
+  };
+  window[new URL(document.currentScript.src).searchParams.get("onload")]();
+})()`;
+
 const forms = [
   {
     endpoint: "leads",
@@ -61,14 +75,23 @@ for (const form of forms) {
     const alert = (page: Page) => page.locator("main form [role=alert]");
 
     test.beforeEach(async ({ page }) => {
+      await page.route(WIDGET, (route) =>
+        route.fulfill({ contentType: "text/javascript", body: widget }),
+      );
       await page.goto(form.path);
       await expect(button(page)).toBeEnabled();
     });
 
     test("a message that arrives is confirmed, and takes the focus", async ({ page }) => {
+      test.slow();
+      await page.unroute(WIDGET);
+      await page.reload();
+      await expect(button(page)).toBeEnabled();
       await form.fill(page);
       await button(page).click();
-      await expect(page.getByRole("group", { name: form.success })).toBeFocused();
+      await expect(page.getByRole("group", { name: form.success })).toBeFocused({
+        timeout: 15_000,
+      });
       expect(new URL(page.url()).search).toBe("");
     });
 
@@ -156,6 +179,26 @@ for (const form of forms) {
       await form.fill(page);
       await button(page).click();
       await expect(alert(page)).toContainText("Koneksi ke situs kami terputus");
+      await expect(alert(page)).toContainText("mungkin belum");
+    });
+
+    test("after an unknown result a changed form keeps its key until the 409", async ({ page }) => {
+      const keys: string[] = [];
+      await page.route(`**/api/${form.endpoint}`, async (route) => {
+        keys.push(route.request().headers()["idempotency-key"]!);
+        if (keys.length === 1) return route.abort("connectionreset");
+        return route.fulfill(problem(409, "idempotency_conflict"));
+      });
+      await form.fill(page);
+      await button(page).click();
+      await expect(alert(page)).toContainText("Koneksi ke situs kami terputus");
+      await page.locator("main [name=email]").fill("lain@contoh.com");
+      await button(page).click();
+      await expect(alert(page)).toContainText("Kiriman sebelumnya");
+      expect(keys[1]).toBe(keys[0]);
+      await button(page).click();
+      await expect.poll(() => keys.length).toBe(3);
+      expect(keys[2]).not.toBe(keys[0]);
     });
 
     test("a double click sends once", async ({ page }) => {
@@ -170,13 +213,17 @@ for (const form of forms) {
       await form.fill(page);
       await button(page).dblclick();
       await expect(page.locator("main form [aria-busy=true]")).toHaveCount(1);
+      // What is on screen stays what was sent.
+      await expect(button(page)).toHaveCount(0);
+      await expect(page.locator("main form [inert] [name=email]")).toHaveCount(1);
+      await expect(page.locator("main form :focus")).toHaveAttribute("type", "submit");
       release();
       await expect(alert(page)).toContainText(form.failure);
       expect(count).toBe(1);
     });
 
     test("a retry goes through sending, with the same key and a new token", async ({ page }) => {
-      const sent = await answer(page, form.endpoint, problem(503, "unavailable"));
+      const sent = await answer(page, form.endpoint, problem(429, "rate_limited"));
       await form.fill(page);
       await button(page).click();
       await expect(alert(page)).toContainText(form.failure);
@@ -187,6 +234,7 @@ for (const form of forms) {
       // A new element, so it is announced again.
       expect(await first!.evaluate((element) => element.isConnected)).toBe(false);
       expect(sent[1]!.key).toBe(sent[0]!.key);
+      expect(sent[1]!.body.turnstileToken).not.toBe(sent[0]!.body.turnstileToken);
 
       await page.locator("main [name=email]").fill("lain@contoh.com");
       await button(page).click();
@@ -214,3 +262,30 @@ for (const form of forms) {
     });
   });
 }
+
+test("a product chosen before the scripts run is kept", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/id/ecosystem", { waitUntil: "commit" });
+  const product = page.locator("main [name=product]");
+  await product.selectOption("xyn-pos");
+  release();
+  await expect(page.getByRole("button", { name: "Gabung Waitlist" })).toBeEnabled();
+  await page.getByRole("button", { name: "Gabung Waitlist" }).click();
+  await expect(page.locator("main form [role=alert]")).toBeVisible();
+  await expect(product).toHaveValue("xyn-pos");
+});
+
+test("a pasted text that is too long is named, not cut", async ({ page }) => {
+  await page.goto("/id/contact");
+  const message = page.locator("main [name=message]");
+  await expect(page.getByRole("button", { name: "Kirim Kebutuhan Proyek" })).toBeEnabled();
+  await message.fill("x".repeat(4001));
+  await message.blur();
+  await expect(message).toHaveAccessibleDescription(/maksimal 4000 karakter/);
+  await expect(message).toHaveValue("x".repeat(4001));
+});

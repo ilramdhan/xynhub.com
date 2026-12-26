@@ -427,7 +427,8 @@
       "successTitle": "Pesan Anda terkirim",
       "successBody": "Kami sudah menerima kebutuhan proyek Anda dan akan membalas ke email yang Anda tulis.",
       "failureTitle": "Pesan belum terkirim",
-      "whatsappText": "Halo XYN, saya {name}. Saya ingin membahas proyek: {message}"
+      "whatsappText": "Halo XYN, saya {name}. Saya ingin membahas proyek: {message}",
+      "unsureTitle": "Pesan mungkin belum terkirim"
     },
     "waitlist": {
       "product": {
@@ -444,7 +445,8 @@
       "sending": "Mendaftarkan email",
       "successTitle": "Anda masuk waitlist {product}",
       "successBody": "Kami akan mengabari lewat email bila ada perkembangan.",
-      "failureTitle": "Email belum terdaftar"
+      "failureTitle": "Email belum terdaftar",
+      "unsureTitle": "Email mungkin belum terdaftar"
     },
     "botCheckFailed": "Pemeriksaan keamanan gagal dimuat. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang."
   },

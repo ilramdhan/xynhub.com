@@ -427,7 +427,8 @@
       "successTitle": "Your message was sent",
       "successBody": "We have your project brief and will reply to the email address you entered.",
       "failureTitle": "Your message was not sent",
-      "whatsappText": "Hello XYN, I am {name}. I would like to discuss a project: {message}"
+      "whatsappText": "Hello XYN, I am {name}. I would like to discuss a project: {message}",
+      "unsureTitle": "Your message may not have been sent"
     },
     "waitlist": {
       "product": {
@@ -444,7 +445,8 @@
       "sending": "Adding your email",
       "successTitle": "You are on the {product} waitlist",
       "successBody": "We will email you when there is news.",
-      "failureTitle": "Your email was not added"
+      "failureTitle": "Your email was not added",
+      "unsureTitle": "Your email may not have been added"
     },
     "botCheckFailed": "The security check did not load. Use WhatsApp or email. What you typed is still here."
   },

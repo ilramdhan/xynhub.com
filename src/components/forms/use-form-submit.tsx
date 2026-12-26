@@ -15,7 +15,7 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
   // A ref, because a second click can arrive before the next render.
   const busy = useRef(false);
   const attempt = useRef(0);
-  const idempotency = useRef<{ body: string; key: string }>(null);
+  const idempotency = useRef<{ body: string; key: string; unsure?: boolean }>(null);
   const bot = useRef<BotCheckHandle>(null);
 
   const pressed = useRef(false);
@@ -30,10 +30,13 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
 
   /** Loaded on first use, to keep Zod out of the first load. Without it the server still checks. */
   const load = () =>
-    import("@/lib/lead-schema").then(
-      (module) => module.shapes[endpoint],
-      () => null,
-    );
+    Promise.race([
+      import("@/lib/lead-schema").then(
+        (module) => module.shapes[endpoint],
+        () => null,
+      ),
+      new Promise<null>((resolve) => setTimeout(resolve, 3000, null)),
+    ]);
 
   const errorsFrom = (
     issues: { field: string; code: string }[],
@@ -80,6 +83,8 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
 
   async function send(data: FormData) {
     const values: Record<string, string | true> = { ...toValues(data), locale };
+    // Also on a retry, so that the same failure is announced again.
+    setState({ status: "sending" });
 
     const shape = await load();
     if (shape) {
@@ -90,16 +95,15 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
       if (issues.length) return invalid(errorsFrom(issues, values));
     }
 
-    // Also on a retry, so that the same failure is announced again.
-    setState({ status: "sending" });
     await new Promise((resolve) => setTimeout(resolve, 100));
 
-    const fail = (message: string) =>
+    const fail = (message: string, unsure = false) =>
       setState({
         status: "failed",
         message,
+        unsure,
         whatsappText:
-          endpoint === "leads"
+          endpoint === "leads" && values.name && values.message
             ? t("lead.whatsappText", {
                 name: String(values.name),
                 message: String(values.message),
@@ -113,24 +117,35 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
     if (!check) return;
     if ("error" in check) return fail(t(check.error));
 
-    // The same key for the same content, so a retry is never stored twice.
+    // The same key for the same content, so a retry is never stored twice. It also stays for
+    // changed content while the last answer is unknown: a 409 then tells that it did arrive.
     const body = JSON.stringify(values);
-    if (idempotency.current?.body !== body) idempotency.current = { body, key: newKey() };
+    const last = idempotency.current;
+    const current = last && (last.unsure || last.body === body) ? last : { body, key: newKey() };
+    idempotency.current = current;
     const result = await post(
       `/api/${endpoint}`,
       { ...values, turnstileToken: check.token },
-      idempotency.current.key,
+      current.key,
     );
     bot.current?.reset();
+    const lost = result.status === "offline" || result.status === "connection";
+    const code = result.status === "refused" ? result.code : undefined;
+    // Once unknown, only a clear answer to this key ends it. A refusal before the backend does not.
+    current.unsure ||= lost || code === "internal_error" || code === "unavailable";
 
     if (result.status === "sent") return setState({ status: "sent" });
-    if (result.status !== "refused") return fail(problems(result.status));
+    if (result.status !== "refused") return fail(problems(result.status), true);
     if (result.code === "idempotency_conflict") idempotency.current = null;
     if (result.code === "validation_failed") {
       const errors = errorsFrom(result.errors, values);
       if (Object.keys(errors).length) return invalid(errors);
     }
-    fail(problems(`codes.${result.code}`, { minutes: result.minutes }));
+    // A 503 keeps the plain title: nearly always nothing was stored, and a retry is safe.
+    fail(
+      problems(`codes.${result.code}`, { minutes: result.minutes }),
+      result.code === "internal_error" || result.code === "idempotency_conflict",
+    );
   }
 
   async function submit(data: FormData) {
@@ -140,7 +155,7 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
       await send(data);
     } catch {
       // Nothing above should throw. If it does, the form must not stay on "sending".
-      setState({ status: "failed", message: problems("codes.internal_error") });
+      setState({ status: "failed", message: problems("codes.internal_error"), unsure: true });
     } finally {
       busy.current = false;
     }

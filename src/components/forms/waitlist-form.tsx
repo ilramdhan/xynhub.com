@@ -14,6 +14,7 @@ import {
   Honeypot,
   SubmitButton,
   SuccessPanel,
+  takeData,
   useFormFocus,
 } from "./form-parts";
 import { useFormSubmit } from "./use-form-submit";
@@ -22,6 +23,7 @@ export function WaitlistForm({ products }: { products: (typeof PRODUCTS)[number]
   const t = useTranslations("forms");
   const id = useId();
   const { state, submit, field, preload, botCheck } = useFormSubmit("waitlist");
+  // What was sent, for the message after it.
   const [product, setProduct] = useState("");
   const { form, panel } = useFormFocus(state);
   const { control, error } = fieldProps(id, state.errors ?? {});
@@ -56,65 +58,64 @@ export function WaitlistForm({ products }: { products: (typeof PRODUCTS)[number]
         }
       }}
       onSubmit={(event) => {
-        event.preventDefault();
-        void submit(new FormData(event.currentTarget));
+        const data = takeData(event);
+        if (sending) return;
+        setProduct(String(data.get("product")));
+        void submit(data);
       }}
     >
       <Honeypot />
       <FieldGroup>
         <ErrorSummary state={state} />
-        <Field>
-          <FieldLabel htmlFor={`${id}-email`}>{t("email.title")}</FieldLabel>
-          <Input
-            {...control("email")}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            spellCheck={false}
-            required
-            maxLength={254}
-          />
-          {error("email")}
-        </Field>
-        <Field>
-          <FieldLabel htmlFor={`${id}-product`}>{t("waitlist.product.title")}</FieldLabel>
-          {/* The native control: two options do not earn the weight of the Radix one here. */}
-          <div className="relative">
-            <select
-              {...control("product")}
-              // The browser would restore it after "back", but not the state behind it.
-              autoComplete="off"
+        <FieldGroup inert={sending}>
+          <Field>
+            <FieldLabel htmlFor={`${id}-email`}>{t("email.title")}</FieldLabel>
+            <Input
+              {...control("email")}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              spellCheck={false}
               required
-              value={product}
-              onChange={(event) => {
-                setProduct(event.target.value);
-                void field("product", event.target.value);
-              }}
-              className="h-11 w-full appearance-none rounded-lg border border-input bg-background px-3 pr-10 text-base text-foreground transition-colors hover:border-foreground aria-invalid:border-destructive"
-            >
-              <option value="">{t("waitlist.product.placeholder")}</option>
-              {products.map((option) => (
-                <option key={option} value={option}>
-                  {t(`waitlist.product.options.${option}`)}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon
-              aria-hidden
-              strokeWidth={1.75}
-              className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
             />
-          </div>
-          {error("product")}
-        </Field>
-        <Consent
-          control={control("consent")}
-          error={error("consent")}
-          text="waitlist.consent"
-          onChange={(value) => void field("consent", value)}
-        />
+            {error("email")}
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`${id}-product`}>{t("waitlist.product.title")}</FieldLabel>
+            {/* The native control: two options do not earn the weight of the Radix one here. */}
+            <div className="relative">
+              <select
+                {...control("product")}
+                required
+                // Uncontrolled, so that a choice made before hydration stays.
+                defaultValue=""
+                onChange={(event) => void field("product", event.target.value)}
+                className="h-11 w-full appearance-none rounded-lg border border-input bg-background px-3 pr-10 text-base text-foreground transition-colors hover:border-foreground aria-invalid:border-destructive"
+              >
+                <option value="">{t("waitlist.product.placeholder")}</option>
+                {products.map((option) => (
+                  <option key={option} value={option}>
+                    {t(`waitlist.product.options.${option}`)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon
+                aria-hidden
+                strokeWidth={1.75}
+                className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
+              />
+            </div>
+            {error("product")}
+          </Field>
+          <Consent
+            control={control("consent")}
+            error={error("consent")}
+            text="waitlist.consent"
+            onChange={(value) => void field("consent", value)}
+          />
+        </FieldGroup>
         {botCheck}
-        <Failure state={state} title={t("waitlist.failureTitle")} />
+        <Failure state={state} form="waitlist" />
         <SubmitButton
           sending={sending}
           label={t("waitlist.submit")}

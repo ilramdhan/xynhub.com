@@ -17,7 +17,8 @@ export type FormState = { errors?: FieldErrors } & (
   | { status: "idle" | "sending" | "sent" }
   /** `attempt` counts submits. `quiet` once the summary must not be announced again. */
   | { status: "invalid"; errors: FieldErrors; attempt?: number; quiet?: boolean }
-  | { status: "failed"; message: string; whatsappText?: string }
+  /** `unsure` when it may have arrived after all. */
+  | { status: "failed"; message: string; unsure?: boolean; whatsappText?: string }
 );
 
 const never = () => () => {};
@@ -43,6 +44,17 @@ export function useFormFocus(state: FormState) {
   }, [attempt]);
 
   return { form, panel };
+}
+
+/**
+ * For `onSubmit`. The fields are inert while sending, so what is on screen is what was sent. The
+ * focus moves to the button first, or it would be lost with them.
+ */
+export function takeData(event: React.SubmitEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  event.currentTarget.querySelector<HTMLElement>("[type=submit]")?.focus();
+  return data;
 }
 
 /** Ids and ARIA of one control, and its message. One summary announces, the fields do not. */
@@ -93,6 +105,8 @@ export function Honeypot() {
         aria-hidden="true"
         data-1p-ignore
         data-lpignore="true"
+        data-bwignore
+        data-form-type="other"
         className="sr-only"
       />
     </div>
@@ -144,13 +158,16 @@ export function Consent({
 }
 
 /** Stays in the form until the next attempt, with the other ways to reach us. */
-export function Failure({ state, title }: { state: FormState; title: string }) {
+export function Failure({ state, form }: { state: FormState; form: "lead" | "waitlist" }) {
+  const t = useTranslations("forms");
   const common = useTranslations("common");
   if (state.status !== "failed") return null;
   const { message, whatsappText } = state;
   return (
     <div role="alert" className="rounded-lg border border-destructive p-4">
-      <p className="font-medium text-destructive">{title}</p>
+      <p className="font-medium text-destructive">
+        {t(`${form}.${state.unsure ? "unsureTitle" : "failureTitle"}`)}
+      </p>
       <p className="mt-1">{message}</p>
       <div className="mt-2 flex flex-wrap gap-x-6">
         {/* A new tab here too, or coming back would find an empty form. */}

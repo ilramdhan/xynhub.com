@@ -166,11 +166,10 @@ test("a long message scrolls inside its field", async ({ page }) => {
 test("fields say what they expect", async ({ page }) => {
   await open(page);
   for (const [name, attributes] of Object.entries({
-    name: { autocomplete: "name", maxlength: "100" },
-    email: { autocomplete: "email", inputmode: "email", type: "email", maxlength: "254" },
-    company: { autocomplete: "organization", maxlength: "120" },
+    name: { autocomplete: "name" },
+    email: { autocomplete: "email", inputmode: "email", type: "email" },
+    company: { autocomplete: "organization" },
     phone: { autocomplete: "tel", inputmode: "tel", type: "tel" },
-    message: { maxlength: "4000" },
   })) {
     for (const [attribute, value] of Object.entries(attributes)) {
       await expect(page.locator(`main [name=${name}]`)).toHaveAttribute(attribute, value);
@@ -210,6 +209,8 @@ test("the direct contacts are there without JavaScript", async ({ browser }) => 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const locale of ["id", "en"]) {
     test(`contact and every form state pass axe in ${colorScheme}, ${locale}`, async ({ page }) => {
+      // axe also looks into frames, and Cloudflare's widget is not ours to check.
+      await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await open(page, `/${locale}/contact`);
       await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${colorScheme}\\b`));
@@ -242,12 +243,11 @@ test("the states on /dev/ui are connected to their fields and steal no focus", a
 
   const sending = page.locator("[data-lead=sending]");
   const button = sending.getByRole("button", { name: "Mengirim pesan" });
-  await sending.getByRole("textbox", { name: "Nama", exact: true }).fill("Budi");
+  await expect(sending.locator("[inert] [name=name]")).toHaveCount(1);
   await button.focus();
   await page.keyboard.press("Enter");
   await expect(button).toBeFocused();
   await expect(button).toHaveAttribute("aria-busy", "true");
-  await expect(sending.getByRole("textbox", { name: "Nama", exact: true })).toHaveValue("Budi");
 
   await expect(page.locator("[data-lead=sent]")).toContainText("Pesan Anda terkirim");
   await expect(page.locator("[data-lead=sent] form")).toHaveCount(0);
