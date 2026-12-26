@@ -89,8 +89,11 @@ const components = (labels: { table: string; code: string }): Components => {
     ),
     th: element("th", { className: `${cell} font-medium` }),
     td: element("td", { className: cell }),
-    a: ({ href = "", title, children }) => {
-      const props = { href, title, children, className: "text-link underline" };
+    // The other attributes connect footnotes with their references.
+    // ponytail: the hidden "Footnotes" heading stays English. Translate it once an article has one.
+    a: ({ node, href = "", ...rest }) => {
+      void node;
+      const props = { ...rest, href, className: "text-link underline" };
       // Article links carry their locale already, so this is not the locale aware Link.
       if (/^\/(?![/\\])/.test(href)) return <Link {...props} />;
       return <a {...props} rel={href.startsWith("#") ? undefined : "noopener noreferrer"} />;

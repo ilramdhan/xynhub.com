@@ -121,6 +121,7 @@ Dimuat lewat `next/font/google`, jadi file font dilayani dari domain sendiri.
 - DM Sans dimuat sebagai font variabel dengan sumbu `opsz`, jadi judul otomatis memakai potongan untuk ukuran besar yang sudah lebih rapat. Jangan menambah tracking negatif di luar tabel.
 - Lebar paragraf maksimal `65ch`. Judul memakai `text-balance`, paragraf `text-pretty`.
 - Satu H1 per halaman, level heading tidak melompat.
+- H1 artikel memakai `heading` di bawah 768px, karena judulnya panjang dan kata ID terpotong pada ukuran `display`.
 - Space Mono hanya untuk kode. Nama teknologi memakai DM Sans.
 - Angka dalam tabel memakai `tabular-nums`.
 - Teks Indonesia sekitar 15 sampai 25% lebih panjang. Selalu uji layout dengan `id`.
@@ -250,4 +251,4 @@ Percaya diri tapi hangat, seperti tech lead senior yang juga teman. Pakai "kami"
 
 ## Definisi konsisten
 
-Halaman baru dianggap sesuai bila memakai `PageHeader`, `Section`, `Container`, dan `CtaBand`, tidak menambah token atau varian, dan lolos pemeriksaan UI di `docs/WORKFLOW.md`. Kebutuhan varian baru diputuskan di dokumen ini dulu, baru di kode.
+Halaman baru dianggap sesuai bila memakai `PageHeader`, `Section`, `Container`, dan `CtaBand`, tidak menambah token atau varian, dan lolos pemeriksaan UI di `docs/WORKFLOW.md`. Halaman kontak dan dokumen hukum tidak memakai `CtaBand`. Kebutuhan varian baru diputuskan di dokumen ini dulu, baru di kode.

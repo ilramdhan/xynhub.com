@@ -72,6 +72,16 @@ test("unknown slugs and documents answer 404", async ({ page }) => {
   }
 });
 
+test("a wide table and long code do not widen a 390px page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "/id/dev/ui");
+  for (const name of ["Tabel", "Kode"]) {
+    const box = page.getByRole("group", { name });
+    expect(await box.evaluate((e) => e.scrollWidth > e.clientWidth), name).toBe(true);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
 test("wide tables scroll inside their own box", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await open(page, "/id/legal/privacy");

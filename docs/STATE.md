@@ -3,7 +3,7 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 **Wave aktif:** W8
-**Task berikutnya:** P3-4 dan P3-5
+**Task berikutnya:** jalankan unit test dan e2e di `wave/8`, lalu PR W8. User menjeda test pada 2026-12-26
 **Terakhir diperbarui:** 2026-12-26
 
 **Base review:** `bf7dd7e`, branch `wave/8`
@@ -16,7 +16,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Selesai | |
 | P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
-| P3 Halaman | Berjalan | P3-0, P3-1, P3-2, P3-3, dan P3-6 selesai. Beranda disetujui user |
+| P3 Halaman | Berjalan | P3-7 belum. P3-4 dan P3-5 selesai ditulis, menunggu test. Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1 dan P4-2 selesai |
 | P5 Motion | Berjalan | P5-1 selesai. P5-3 dibatalkan (D-34) |
 | P6 Hardening dan deploy | Belum | |
@@ -34,7 +34,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W5 | Selesai |
 | W6 | Selesai |
 | W7 | Selesai |
-| W8 | Berjalan |
+| W8 | Menunggu test |
 | W9 | Belum |
 | W10 | Belum |
 | W11 | Belum |
@@ -61,7 +61,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
-| P3-5 | Pakai `FaqList` dengan `<details>` (D-33). Setelah itu Accordion Radix bisa dihapus bila tidak dipakai. Catatan lama: jawaban accordion yang tertutup tidak ada di HTML server. Putuskan `forceMount` atau `<details>` sebelum halaman FAQ dibuat |
 | P4-3 | Tombol loading memakai `aria-disabled aria-busy`, jadi handler harus menolak kirim ganda. Validasi Select lewat `onOpenChange(false)`, bukan `onBlur`. Pesan gagal kirim harus menetap di form, karena toast hilang sendiri |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
@@ -69,12 +68,15 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
 | P4-3 | FAQ `xyn-erp-availability` mengarahkan waitlist ke email. Ubah setelah form waitlist aktif |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
+| P4-3 | Form waitlist masuk ke `#waitlist` di `/ecosystem`, menggantikan tombol email. Kembalikan ajakan "waitlist" di `ecosystem.waitlist.body` dan `meta.ecosystem.description` |
+| P5-4 | Progres baca, garis diagram Tentang, dan kartu bertumpuk Ekosistem belum dipasang |
+| P3-7 | Test noindex dokumen hukum belum bermakna, karena layout memberi noindex ke semua halaman. Setelah default layout diubah, pastikan test itu gagal bila `robots` di `legal/[doc]` dihapus |
+| Artikel | Gambar Markdown hanya menampilkan `alt`. Judul catatan kaki GFM masih "Footnotes" di ID. Indeks membaca halaman pertama API saja |
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
-| P3 | `prefetchPages = false` di `src/config/site.ts` mematikan prefetch ke halaman yang belum ada. Kini hanya dipakai link ke halaman W8. Hapus di akhir W8 |
 | P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
 | P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
 | P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
-| P3-5 | H1 Privacy ID adalah "Privasi", karena "Kebijakan" terpotong di 320px |
+| U4 | H1 Privacy ID adalah "Privasi", karena "Kebijakan" terpotong di 320px |
 | P4-3 | Setelah `409`, buat idempotency key baru. `errors.codes.rate_limited` butuh `minutes` dari `Retry-After`. Pakai `errors.connection` bila request gagal saat perangkat online, dan `forms.botCheckFailed` bila Turnstile gagal dimuat |
 | P4-3 | Honeypot `website`: pasang `autocomplete="off"`, `tabindex="-1"`, `aria-hidden`, dan uji bahwa kiriman normal tidak mengisinya. Autofill yang mengisinya membuat lead hilang dengan jawaban sukses |
 | P4-3 | Reset Turnstile sebelum setiap kirim ulang, karena token lama dijawab `403` walau lead sudah tersimpan. Setiap `422` memakan jatah 5 request, jadi validasi di client dulu |
@@ -98,7 +100,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P4-3 | `LeadForm` menerima `state` dan `onSubmit(FormData)`. Tempat pengiriman ditandai di `contact-form.tsx`. `consent` berisi `"on"` atau tidak ada, ubah menjadi `true`. Telepon boleh sampai 24 karakter agar tempelan berspasi tidak terpotong, jadi normalkan sebelum validasi |
 | P4-3 | Kirim ulang harus melewati `sending`, agar pesan gagal yang sama diumumkan lagi. Uji itu. `FieldError` memakai `role="alert"`, jadi 7 field salah diumumkan sekaligus bersama ringkasannya. Pertimbangkan satu alert ringkasan saja |
 | P5-4 | `PageHeader` memberi gaya tombol ke anak langsungnya. Bungkus isi selain tombol dengan `<div>` |
-| P3-4, P3-5 | Pakai `pageMetadata`, `Breadcrumb`, `TitleLink`, dan `CaseStudyDiagram`. Uji juga teks 200% di 320px. Grid butuh `grid-cols-1` agar isi panjang tidak melebarkan halaman |
+| Halaman baru | Pakai `pageMetadata`, `Breadcrumb`, `TitleLink`, dan `CaseStudyDiagram`. Uji juga teks 200% di 320px. Grid butuh `grid-cols-1` agar isi panjang tidak melebarkan halaman |
 | P7-1 | Pada teks 200% di 390px, kata panjang di H1 dan `CtaBand` terpotong. Bila hanya teks yang diperbesar 200% lewat CSS, header melebarkan halaman 1440px. Tidak terjadi lewat pengaturan ukuran font browser |
 | P7-1 | Filter `/work` tetap tampil tetapi mati bila file JS gagal dimuat. Semua proyek tetap terbaca |
 | `/work` | Indeks membaca halaman pertama API saja, 12 proyek. Ikuti `meta.nextCursor` bila lebih |
@@ -109,6 +111,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P3-5 · indeks dan detail insight, FAQ dengan anchor, dokumen hukum, dan `renderProse`. Accordion Radix dihapus. Review tanpa browser: 1 sedang, 4 rendah. Diperbaiki, kecuali test noindex (catatan P3-7). Perbaikannya belum direview ulang · lint, typecheck, build. **Unit test dan e2e belum dijalankan pada kode gabungan karena dijeda user**
+- 2026-12-26 · P3-4 · Tentang dengan diagram arti nama, dan Ekosistem menurut status. Review: 1 sedang, 1 rendah, keduanya diperbaiki. Deskripsi Xyn Hub tidak lagi menyebut komunitas yang masih direncanakan · 328 unit test dan 431 e2e sebelum perbaikan, screenshot dilihat. **Test setelah perbaikan belum dijalankan**
 - 2026-12-26 · P3-6 · halaman kontak dan `LeadForm` dengan semua state, belum mengirim. Review: 1 tinggi, 3 sedang, 4 rendah. Halaman melebar saat layanan terpilih, persetujuan yang tampak kosong tetapi terkirim, dan isian yang hilang tanpa JavaScript diperbaiki. Dua rendah diteruskan ke P4-3. Perbaikannya belum direview ulang · check, build, 392 e2e, screenshot dilihat
 - 2026-12-26 · P3-3 · indeks studi kasus dengan filter industri dan 12 halaman detail. Review: 2 sedang, 5 rendah. Pilihan filter sebelum hidrasi dan pengumuman hasil diperbaiki, 3 rendah dicatat di atas. Perbaikannya belum direview ulang, dan belum diuji dengan pembaca layar sungguhan · check, build, e2e, test filter diulang 5 kali tanpa gagal
 - 2026-12-26 · P3-2 · indeks layanan, empat model kerja sama, dan 12 halaman detail. Review: 1 sedang, 3 rendah. Semua diperbaiki · check, build, e2e termasuk teks 200%, screenshot dilihat

@@ -67,6 +67,14 @@ describe("renderProse", () => {
     );
   });
 
+  it("connects footnotes with their references", () => {
+    const { html } = render("Text[^1]\n\n[^1]: Note");
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    const targets = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(targets).toHaveLength(2);
+    expect(ids).toEqual(expect.arrayContaining(targets));
+  });
+
   it("keeps internal links in the tab and marks external ones", () => {
     const { html } = render("[in](/id/contact) [out](https://example.com) [here](#a)");
     expect(html).toContain('href="/id/contact">in</a>');
