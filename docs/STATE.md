@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W8
-**Task berikutnya:** jalankan unit test dan e2e di `wave/8`, lalu PR W8. User menjeda test pada 2026-12-26
+**Wave aktif:** W9
+**Task berikutnya:** P4-3, P5-2, P6-2. User menjeda test pada 2026-12-26 dan meminta W9 dimulai sebelum W8 masuk `main`. Sebelum PR W8 dan W9, jalankan unit test dan e2e
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `bf7dd7e`, branch `wave/8`
+**Base review:** `fbdd8b1`, branch `wave/9` di atas `wave/8`. Base W8 `bf7dd7e`
 
 ## Progres
 
@@ -35,7 +35,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W6 | Selesai |
 | W7 | Selesai |
 | W8 | Menunggu test |
-| W9 | Belum |
+| W9 | Berjalan |
 | W10 | Belum |
 | W11 | Belum |
 | W12 | Belum |
