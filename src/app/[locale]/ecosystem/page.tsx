@@ -40,7 +40,7 @@ function Ecosystem({ products }: { products: Product[] }) {
   const header = (status: "planned" | "future") => (
     <>
       <h2 className="text-heading">{t(`status.${status}`)}</h2>
-      <p className="mt-4 max-w-[65ch] text-lead">{t(`unavailable.${status}`)}</p>
+      <p className="mt-4 max-w-[65ch] text-lead wrap-anywhere">{t(`unavailable.${status}`)}</p>
     </>
   );
 

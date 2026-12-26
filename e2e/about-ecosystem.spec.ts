@@ -104,6 +104,13 @@ test("about and ecosystem fit a phone with 200% text", async ({ page }) => {
     await open(page, path);
     await page.addStyleTag({ content: "html { font-size: 200% }" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+    // A long word can leave its paragraph and still fit on the page.
+    const wide = await page
+      .locator("main p")
+      .evaluateAll((items) =>
+        items.filter((p) => p.scrollWidth > p.clientWidth).map((p) => p.textContent),
+      );
+    expect(wide, path).toEqual([]);
   }
 });
 
