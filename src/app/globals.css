@@ -1,1 +1,219 @@
-@import "tailwindcss";
+/* Scan src only. By default class names mentioned in docs/ and .claude/ end up in the bundle. */
+@import "tailwindcss" source("..");
+
+/* Values and names come from DESIGN.md. Change them there first. */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #f5f8ff;
+  --foreground: #2b2b2b;
+  --muted-foreground: #5c6270;
+  --primary: #005fff;
+  --primary-foreground: #ffffff;
+  --primary-hover: #0050d6;
+  --link: #005fff;
+  --brand-tint: #99bfff;
+  --accent: #e8f0ff; /* "hover" in DESIGN.md */
+  --border: #e3e8f2;
+  --input: #7d8594; /* "input-border" in DESIGN.md */
+  --destructive: #c62828;
+  --radius: 0.5rem;
+
+  /* shadcn names that share a token above */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --accent-foreground: var(--foreground);
+  --ring: var(--link);
+}
+
+/* Tokens missing here are the same in both themes. */
+.dark {
+  color-scheme: dark;
+
+  --background: #2b2b2b;
+  --surface: #363636;
+  --foreground: #ffffff;
+  --muted-foreground: #b8bdc7;
+  --link: #669fff;
+  --accent: #454545;
+  --border: #4a4a4a;
+  --input: #8f96a3;
+  --destructive: #ff9a93;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-link: var(--link);
+  --color-brand-tint: var(--brand-tint);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-space-mono);
+
+  --radius-lg: var(--radius);
+}
+
+@theme {
+  --radius-2xl: 1rem;
+
+  --container-page: 75rem;
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* "body" and "small" in DESIGN.md */
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+
+  --transition-duration-press: 120ms;
+  --transition-duration-fast: 160ms;
+  --transition-duration-base: 220ms;
+  --transition-duration-sheet: 350ms;
+  --transition-duration-story: 700ms;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* What a bare `transition-colors` uses */
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+/* Utilities, not --text-* tokens, because they also set the font family. */
+@utility text-display {
+  font-family: var(--font-syne);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@utility text-heading {
+  font-family: var(--font-syne);
+  font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@utility text-title {
+  font-family: var(--font-syne);
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+@utility text-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+}
+
+@layer base {
+  /* The outline color is set up front so `transition-colors` never fades the focus ring in. */
+  *,
+  ::before,
+  ::after,
+  ::file-selector-button {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+
+  html {
+    accent-color: var(--link);
+    caret-color: var(--link);
+  }
+
+  body {
+    @apply bg-background text-base text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* DM Sans ships 400 and 500 only. The default `bolder` would be a synthesized bold. */
+  b,
+  strong {
+    @apply font-medium;
+  }
+
+  code,
+  pre {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Only visible on links that opt in with `underline`. */
+  a {
+    @apply decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* brand-tint is light in both themes, so its text is always the dark neutral. */
+  ::selection {
+    background-color: var(--brand-tint);
+    color: var(--foreground);
+  }
+
+  .dark ::selection {
+    color: var(--background);
+  }
+
+  /* Movement stops, color and opacity changes stay. 1ms still fires animationend. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      transition-property:
+        color, background-color, border-color, outline-color, fill, stroke, opacity !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
