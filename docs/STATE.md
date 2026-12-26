@@ -14,7 +14,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | --- | --- | --- |
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
 | P0 Fondasi repo | Selesai | PR #1 |
-| P1 Design system dan shell | Berjalan | P1-4 sudah di `wave/4`, review berjalan |
+| P1 Design system dan shell | Selesai | |
 | P2 Kontrak, mock, konten | Berjalan | P2-1 dan P2-2 selesai. Isi layanan dan diagram disetujui user |
 | P3 Halaman | Belum | |
 | P4 Form dan proteksi | Berjalan | P4-1 dan P4-2 selesai |
@@ -70,6 +70,11 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P4-3 | FAQ `xyn-erp-availability` mengarahkan waitlist ke email. Ubah setelah form waitlist aktif |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
+| P3 | `prefetchPages = false` di `src/config/site.ts` mematikan prefetch ke halaman yang belum ada. Hapus setelah semua halaman tujuan jadi |
+| P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
+| P3-1 | `proof` pada poin Mengapa XYN bersifat opsional, tiga poin tidak punya bukti |
+| P3-6 | `contact.intro` sudah memuat janji 24 jam, jadi halaman kontak tidak memakai `CtaBand` |
+| P5 | JS awal `/id` sekitar 185 KB gzip dari anggaran 200 KB, sebelum GSAP dan form. Putuskan cara memuat GSAP sebelum P5-1 |
 | P4-3 | Honeypot `website`: pasang `autocomplete="off"`, `tabindex="-1"`, `aria-hidden`, dan uji bahwa kiriman normal tidak mengisinya. Autofill yang mengisinya membuat lead hilang dengan jawaban sukses |
 | P4-3 | Reset Turnstile sebelum setiap kirim ulang, karena token lama dijawab `403` walau lead sudah tersimpan. Setiap `422` memakan jatah 5 request, jadi validasi di client dulu |
 | P4-3 | `action` widget Turnstile harus `leads` atau `waitlist` |
@@ -84,6 +89,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P1-4 · header, footer, menu mobile, `PageHeader`, `CtaBand`, 404, dan error. Review: 4 sedang dan 6 rendah. Semua diperbaiki kecuali dua batas 404 dari Next (D-29) · 92 e2e, axe light dan dark, detector tanpa temuan, screenshot dilihat
 - 2026-12-26 · P4-2 · endpoint leads, waitlist, dan health lewat satu handler `src/server/submit.ts`. Review Fable P4-1 dan P4-2: tidak ada temuan sedang ke atas, 2 rendah diperbaiki, ditambah koneksi putus yang tercatat sebagai 500 · 273 test, 5 mutasi tertangkap, `curl` ke build standalone, log tanpa data pribadi
 - 2026-12-26 · P2-2 · 6 layanan, 6 studi kasus, 3 artikel, 30 FAQ, 9 brand ekosistem dalam ID dan EN · check, build, test kata terlarang, teks ID dibaca penuh terhadap sumber. Review: 5 kalimat dan celah test diperbaiki, 9 mutasi data tertangkap. User menyetujui isi layanan, diagram, dan tagline sub-brand
 - 2026-12-26 · P4-1 · guard form dan aturan env D-27. Review keamanan: 1 tinggi, 2 sedang, 3 rendah. Memori habis lewat chunk 1 byte, body yang berhenti, dan sumber IP yang salah diperbaiki. Batas perkiraan Upstash diterima di SECURITY, `Retry-After` backend diteruskan ke P4-2 · 200 test, 10 mutasi tertangkap, serangan diulang pada build standalone dengan heap 256 MB: 100 koneksi dijawab dan ditutup

@@ -50,6 +50,7 @@ test("the skip link is the first focus stop and moves the focus to the content",
   ).toBe("Langsung ke konten");
   await skip.focus();
   await expect(skip).toBeInViewport({ ratio: 1 });
+  expect((await skip.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
 });
@@ -105,6 +106,39 @@ test("the mobile menu closes on Escape, navigation and back", async ({ page }) =
   await expect(dialog).toHaveCount(0);
 });
 
+test("the open menu focuses a visible control and closes when it no longer applies", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto("/id");
+  const trigger = page.getByRole("button", { name: "Buka menu" });
+  const dialog = page.getByRole("dialog", { name: "Menu" });
+  await page.evaluate(() => {
+    window.location.hash = "main";
+  });
+
+  await trigger.press("Enter");
+  await expect(dialog.getByRole("button", { name: "Tutup menu" })).toBeFocused();
+  await finishAnimations(page);
+  await expect(dialog.locator(":focus")).toBeInViewport({ ratio: 1 });
+  await page.goBack();
+  await expect(page).toHaveURL(/\/id$/);
+  await expect(dialog).toHaveCount(0);
+
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await page.setViewportSize(desktop);
+  await expect(dialog).toHaveCount(0);
+});
+
+test("focus rings on the CTA band are white", async ({ page }) => {
+  await page.goto("/id");
+  const link = page.getByRole("main").getByRole("link", { name: "Chat WhatsApp" });
+  await link.focus();
+  await expect(link).toHaveCSS("outline-width", "2px");
+  await expect(link).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+});
+
 test("the language link keeps the path, query and hash", async ({ page }) => {
   await page.setViewportSize(desktop);
   await page.goto("/id/work/retail-pos?industri=retail#dampak");
@@ -115,6 +149,7 @@ test("the language link keeps the path, query and hash", async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/work\/retail-pos\?industri=retail#dampak$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page could not be found");
+  await expect(page).toHaveTitle("This page could not be found | XYN");
 });
 
 test("the theme follows the system until it is changed, and survives a reload", async ({
@@ -165,9 +200,19 @@ test("a 404 page never paints in the wrong theme", async ({ page }) => {
 
 test("the shell fits a phone with 200% text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/id");
-  await page.addStyleTag({ content: "html { font-size: 200% }" });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const width = () => page.evaluate(() => document.documentElement.scrollWidth);
+  const zoom = () => page.addStyleTag({ content: "html { font-size: 200% }" });
+  for (const path of ["/id", "/id/missing"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await zoom();
+    expect(await width()).toBe(320);
+  }
+  await page.goto("/id/dev/ui");
+  await page.getByRole("button", { name: "Picu error" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Konten gagal dimuat");
+  await zoom();
+  expect(await width()).toBe(320);
 });
 
 test("the header does not move when the theme loads or changes", async ({ page }) => {
@@ -179,9 +224,21 @@ test("the header does not move when the theme loads or changes", async ({ page }
       .locator("header :is(a, button):visible")
       .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
 
-  await page.goto("/id", { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready.then(() => {}));
+  // Holds the scripts back, to measure the page as it is before React runs.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/id", { waitUntil: "commit" });
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  // Not fonts.ready, which WebKit keeps pending until the held scripts have loaded.
+  await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
   const dark = await boxes();
+  release();
+  await page.waitForLoadState("networkidle");
+  expect(await boxes()).toEqual(dark);
   expect(dark.length).toBeGreaterThan(5);
   await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
   await expect(page.locator("html")).toHaveClass(/\blight\b/);

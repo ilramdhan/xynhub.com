@@ -198,7 +198,7 @@
   },
   "work": {
     "title": "Case Studies",
-    "intro": "Six projects from the XYN founder's background, each with his role, the problem, and the system he built.",
+    "intro": "Six projects from the XYN founder's background, each with the founder's role, the problem, and the system that was built.",
     "filter": {
       "title": "Filter by industry",
       "all": "All industries",
@@ -273,7 +273,7 @@
       "title": "Founder",
       "name": "Ilham Ramadhan",
       "role": "Founder & Lead Engineer",
-      "body": "Ilham's background is as a fullstack developer at a textile company, where he built an HR and finance semi-ERP and its DevOps infrastructure. He works in full-stack development, system architecture, DevOps, and IT consulting."
+      "body": "Ilham's background is as a fullstack developer at a textile company, building an HR and finance semi-ERP and DevOps infrastructure. Ilham works in full-stack development, system architecture, DevOps, and IT consulting."
     }
   },
   "ecosystem": {

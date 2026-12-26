@@ -17,7 +17,10 @@ export function PageHeader({
         <h1 className="max-w-4xl text-display">{title}</h1>
         {lead && <p className="mt-6 max-w-[65ch] text-lead text-muted-foreground">{lead}</p>}
         {children && (
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div>
+          // Long labels wrap instead of widening a phone with enlarged text.
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 *:h-auto *:min-h-11 *:max-w-full *:shrink *:py-2 *:whitespace-normal">
+            {children}
+          </div>
         )}
       </Container>
     </div>

@@ -34,7 +34,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <ThemeProvider attribute="class" enableColorScheme={false} disableTransitionOnChange>
             <a
               href="#main"
-              className="sr-only z-50 rounded-lg bg-background px-5 py-3 font-medium text-link underline focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+              className="sr-only z-50 rounded-lg bg-background font-medium text-link underline focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-5 focus:py-3"
             >
               {t("skipLink")}
             </a>

@@ -2,11 +2,11 @@
 
 import { MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { mainNav, prefetchPages } from "@/config/site";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { LanguageLink } from "./language-link";
 import { NavLink } from "./nav-link";
 import { ThemeToggle } from "./theme-toggle";
@@ -14,14 +14,22 @@ import { ThemeToggle } from "./theme-toggle";
 export function MobileMenu({ className }: { className?: string }) {
   const t = useTranslations("layout");
   const common = useTranslations("common");
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  // The browser's back button closes it too.
-  const [openedOn, setOpenedOn] = useState(pathname);
-  if (openedOn !== pathname) {
-    setOpenedOn(pathname);
-    setOpen(false);
-  }
+
+  // Links close it themselves. This covers the back button, a page that the browser restores from
+  // its cache, and a window that grows to the width where the header shows the links (`lg`).
+  useEffect(() => {
+    const close = () => setOpen(false);
+    const wide = window.matchMedia("(min-width: 64rem)");
+    window.addEventListener("popstate", close);
+    window.addEventListener("pagehide", close);
+    wide.addEventListener("change", close);
+    return () => {
+      window.removeEventListener("popstate", close);
+      window.removeEventListener("pagehide", close);
+      wide.removeEventListener("change", close);
+    };
+  }, []);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

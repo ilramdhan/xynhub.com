@@ -271,7 +271,7 @@
     "featured": false,
     "role": "Solo Developer (personal project)",
     "problem": "XYN's founder needed a tool to track income, expenses, and savings goals across several accounts. Existing apps were too complex, required a subscription, or did not support Indonesian Rupiah properly.",
-    "solution": "He built a personal finance web app that supports cash, bank, and e-wallet accounts. Transactions are grouped into custom categories, with a budget per category and monthly and yearly summaries.",
+    "solution": "The founder built a personal finance web app that supports cash, bank, and e-wallet accounts. Transactions are grouped into custom categories, with a budget per category and monthly and yearly summaries.",
     "features": [
       "Multiple accounts: cash, bank, and e-wallet",
       "Custom categories for income and expenses",
@@ -359,7 +359,7 @@
     "featured": false,
     "role": "Backend Architect & Developer (personal project)",
     "problem": "XYN's founder wanted to test and demonstrate the ability to build microservices with Golang, gRPC, and Domain-Driven Design. The platform is both a place to learn and a portfolio piece for prospective enterprise clients.",
-    "solution": "He built user, product, and order services as separate bounded contexts. The services communicate over gRPC with Protocol Buffers, and each has its own PostgreSQL database. Everything is deployed to Kubernetes through ArgoCD. The platform is still in active development.",
+    "solution": "The founder built user, product, and order services as separate bounded contexts. The services communicate over gRPC with Protocol Buffers, and each has its own PostgreSQL database. Everything is deployed to Kubernetes through ArgoCD. The platform is still in active development.",
     "features": [
       "Domain-Driven Design (DDD) architecture in each service",
       "Service-to-service communication over gRPC and Protocol Buffers",

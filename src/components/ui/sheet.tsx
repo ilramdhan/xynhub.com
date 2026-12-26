@@ -27,10 +27,7 @@ function SheetContent({
         )}
         {...props}
       >
-        {/* Scrolls on its own, so the close button stays in view. */}
-        <div className="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-6">
-          {children}
-        </div>
+        {/* First, so it gets the initial focus. Radix skips links, and a later button can be out of view. */}
         <SheetPrimitive.Close asChild>
           <Button
             variant="ghost"
@@ -41,6 +38,10 @@ function SheetContent({
             <XIcon aria-hidden />
           </Button>
         </SheetPrimitive.Close>
+        {/* Scrolls on its own, so the close button stays in view. */}
+        <div className="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-6">
+          {children}
+        </div>
       </SheetPrimitive.Content>
     </SheetPrimitive.Portal>
   );

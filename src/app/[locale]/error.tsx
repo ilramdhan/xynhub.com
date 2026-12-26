@@ -11,14 +11,17 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
   const common = useTranslations("common");
 
   return (
-    <PageHeader title={t("title")} lead={t("body")}>
-      <Button onClick={() => retry()}>{t("retry")}</Button>
-      <Button asChild variant="link">
-        <Link href="/">{common("backHome")}</Link>
-      </Button>
-      <Button asChild variant="link">
-        <a href={site.whatsapp.href}>{common("whatsapp")}</a>
-      </Button>
-    </PageHeader>
+    // Announced, because it replaces the content without a navigation.
+    <div role="alert">
+      <PageHeader title={t("title")} lead={t("body")}>
+        <Button onClick={() => retry()}>{t("retry")}</Button>
+        <Button asChild variant="link">
+          <Link href="/">{common("backHome")}</Link>
+        </Button>
+        <Button asChild variant="link">
+          <a href={site.whatsapp.href}>{common("whatsapp")}</a>
+        </Button>
+      </PageHeader>
+    </div>
   );
 }

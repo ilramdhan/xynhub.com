@@ -61,7 +61,7 @@ XYN agrees to keep all confidential information shared by the client strictly co
 
 ## 8. Warranties and Representations
 
-8.1 **XYN Warranty.** XYN warrants that all work will be performed with professional skill and in accordance with industry standards. XYN provides a [30/60/90]-day warranty period for bug fixes on delivered features after go-live.
+8.1 **XYN Warranty.** XYN warrants that all work will be performed with professional skill and in accordance with industry standards. XYN provides a warranty period of 30 to 90 days, as defined in the Project Agreement, for bug fixes on delivered features after go-live.
 
 8.2 **Client Representation.** Client represents that all information, materials, and requirements provided to XYN are accurate and that the client has the right to use any materials provided.
 
