@@ -6,12 +6,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { LeadForm, type LeadFormState } from "@/components/forms/lead-form";
 import { Section } from "@/components/layout/section";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -204,30 +198,6 @@ export function Showcase() {
             </CardHeader>
           </Card>
         </div>
-      </Group>
-
-      <Group title="Accordion">
-        <Accordion type="single" collapsible defaultValue="cost">
-          <AccordionItem value="cost">
-            <AccordionTrigger>Apakah discovery call berbayar?</AccordionTrigger>
-            <AccordionContent>
-              Tidak. Discovery call gratis selama 30 menit, dan proposal dikirim 48 jam setelahnya.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="contact">
-            <AccordionTrigger>
-              Dengan siapa saya berkomunikasi selama proyek berjalan?
-            </AccordionTrigger>
-            <AccordionContent>
-              Langsung dengan lead engineer, lewat WhatsApp, Slack, atau email. Update dikirim
-              setiap minggu.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="erp" disabled>
-            <AccordionTrigger>Kapan Xyn ERP tersedia? (tidak aktif)</AccordionTrigger>
-            <AccordionContent>Xyn ERP masih direncanakan.</AccordionContent>
-          </AccordionItem>
-        </Accordion>
       </Group>
 
       <Group title="Sheet dan DropdownMenu">

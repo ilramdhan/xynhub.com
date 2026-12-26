@@ -314,6 +314,8 @@
     "viewServices": "View XYN services"
   },
   "insights": {
+    "table": "Table",
+    "code": "Code",
     "title": "Insights",
     "intro": "Writing from XYN on startup infrastructure, choosing between Laravel and Golang, and picking an IT vendor.",
     "read": "Read the article {title}",
@@ -325,6 +327,7 @@
     "readingTime": "{minutes} min read"
   },
   "faq": {
+    "nav": "Question categories",
     "title": "FAQ",
     "intro": "Answers about XYN services, process, pricing, warranty, and code ownership.",
     "categories": {

@@ -314,6 +314,8 @@
     "viewServices": "Lihat layanan XYN"
   },
   "insights": {
+    "table": "Tabel",
+    "code": "Kode",
     "title": "Insight",
     "intro": "Tulisan XYN tentang infrastruktur startup, pilihan backend antara Laravel dan Golang, serta cara memilih vendor IT.",
     "read": "Baca artikel {title}",
@@ -325,6 +327,7 @@
     "readingTime": "{minutes} menit baca"
   },
   "faq": {
+    "nav": "Kategori pertanyaan",
     "title": "Tanya Jawab",
     "intro": "Jawaban tentang layanan, proses, biaya, garansi, dan kepemilikan kode di XYN.",
     "categories": {
