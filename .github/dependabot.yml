@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # Reasons are in docs/CICD.md.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=6.1"]
+      - dependency-name: eslint
+        versions: [">=10"]
+      - dependency-name: react
+        versions: [">=19.4"]
+      - dependency-name: react-dom
+        versions: [">=19.4"]
+      - dependency-name: "@types/node"
+        versions: [">=25"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

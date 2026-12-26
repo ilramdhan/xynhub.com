@@ -1,0 +1,14 @@
+.next/
+.claude/
+.design/
+.impeccable/
+tmp-dir/
+playwright-report/
+test-results/
+coverage/
+pnpm-lock.yaml
+next-env.d.ts
+
+# Prose and the hand-written contract keep their own layout.
+*.md
+docs/
