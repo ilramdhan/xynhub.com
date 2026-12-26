@@ -202,6 +202,26 @@
     color: var(--background);
   }
 
+  /* Opens at once where a browser cannot animate to `auto`. */
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height var(--transition-duration-fast) var(--ease-out),
+        content-visibility var(--transition-duration-fast) allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+      transition-duration: var(--transition-duration-base);
+    }
+  }
+
   /* Movement stops, color and opacity changes stay. 1ms still fires animationend. */
   @media (prefers-reduced-motion: reduce) {
     *,

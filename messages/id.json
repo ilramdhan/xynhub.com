@@ -224,6 +224,10 @@
     "solution": "Solusi",
     "features": "Fitur",
     "diagram": "Diagram sistem {title}",
+    "diagramText": "Isi diagram sebagai teks",
+    "diagramParts": "Bagian dari {system}:",
+    "diagramRelations": "Hubungan antarbagian:",
+    "diagramRelation": "{from} ke {to}",
     "technologies": "Teknologi",
     "outcomes": "Dampak",
     "next": "Proyek berikutnya"

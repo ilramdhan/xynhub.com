@@ -224,6 +224,10 @@
     "solution": "Solution",
     "features": "Features",
     "diagram": "System diagram of {title}",
+    "diagramText": "Diagram as text",
+    "diagramParts": "Part of {system}:",
+    "diagramRelations": "How the parts connect:",
+    "diagramRelation": "{from} to {to}",
     "technologies": "Technology",
     "outcomes": "Outcomes",
     "next": "Next project"
