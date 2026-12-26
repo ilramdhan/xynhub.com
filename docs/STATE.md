@@ -61,7 +61,9 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
-| W9 berjalan | Pekerjaan yang belum digabungkan ada di worktree `.claude/worktrees/`: P4-3 di `agent-a48e10db659d8777c`, P6-2 di `agent-a3a986afa1b515443`. Jangan hapus worktree itu. Isinya belum diperiksa orchestrator |
+| P6-2, uji ditunda | Belum dijalankan: container sehat, matikan satu replika saat ada request (`kill` dan `stop`), `POST` yang sedang berjalan saat dihentikan, revalidasi di filesystem read-only (lebih dari 1 jam), env tidak valid menjadi `unhealthy`, dan e2e terhadap container. Langkah menyalakannya ada di README, uji failover ada di job `docker` pada `ci.yml`. `playwright.config.ts` selalu menjalankan server sendiri, jadi e2e container butuh config sementara |
+| P6-5 | Jeda antar replika saat deploy bergilir harus lebih dari 10 detik (`fail_duration` di Caddyfile). Tunnel diarahkan ke `http://caddy:8080` |
+| W9 berjalan | Pekerjaan yang belum digabungkan ada di worktree `.claude/worktrees/`: P4-3 di `agent-a48e10db659d8777c`. Jangan hapus worktree itu. Isinya belum diperiksa orchestrator |
 | P4-3 | Tombol loading memakai `aria-disabled aria-busy`, jadi handler harus menolak kirim ganda. Validasi Select lewat `onOpenChange(false)`, bukan `onBlur`. Pesan gagal kirim harus menetap di form, karena toast hilang sendiri |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
@@ -93,8 +95,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Judul layanan dan proyek | Garis bawah link hanya muncul saat hover, jadi di layar sentuh tampak seperti judul biasa. Mengikuti prototipe yang disetujui. Tanyakan ke user bila ada umpan balik |
 | Diagram di ponsel | Label mengikuti lebar slide, jadi tidak ikut membesar pada teks 200%. Daftar teksnya ikut membesar |
 | Sesi baru | `pnpm check` dan `pnpm build` butuh env. Di checkout atau worktree baru jalankan `cp .env.example .env.local` dulu |
-| P6-2 | Env tidak valid tidak menghentikan server standalone, hanya menjawab 500. Healthcheck harus menangkapnya |
-| P6-2 | Tambahkan ekosistem `docker` ke `.github/dependabot.yml` bersama `Dockerfile` |
 | PR Dependabot pertama | Setelah squash merge, periksa CI `main`. Upload CodeQL bisa gagal bila run itu mendapat token read-only |
 | Pengaturan GitHub | Jangan aktifkan CodeQL default setup, karena berbenturan dengan CodeQL di `ci.yml`. Dependabot security updates masih nonaktif, menunggu keputusan user |
 
