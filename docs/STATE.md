@@ -3,7 +3,7 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 **Wave aktif:** W7
-**Task berikutnya:** P3-2, P3-3, dan P3-6
+**Task berikutnya:** P3-2 sudah di-merge ke `wave/7` dan sedang direview. P3-3 dan P3-6 sedang dikerjakan di worktree
 **Terakhir diperbarui:** 2026-12-26
 
 **Base review:** `280b668` (branch `wave/7`)
@@ -33,7 +33,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W4 | Selesai |
 | W5 | Selesai |
 | W6 | Selesai |
-| W7 | Belum |
+| W7 | Berjalan |
 | W8 | Belum |
 | W9 | Belum |
 | W10 | Belum |
