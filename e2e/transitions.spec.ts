@@ -55,7 +55,7 @@ function collectErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
+    if (["error", "warning"].includes(message.type())) errors.push(message.text());
   });
   return errors;
 }
@@ -70,7 +70,7 @@ const retail = (
   }[]
 ).find(({ slug }) => slug === "retail-pos")!.title;
 
-test("a card becomes the header of the case study, the header stays", async ({ page }) => {
+test("a card becomes the header of the case study", async ({ page }) => {
   const errors = collectErrors(page);
   await record(page);
   await page.goto("/id/work");
@@ -83,7 +83,6 @@ test("a card becomes the header of the case study, the header stays", async ({ p
   expect(all.filter(({ keys }) => keys.includes("opacity")).length).toBeGreaterThanOrEqual(2);
   // React ends what it does not need in no time.
   expect(new Set(all.map(({ duration }) => duration).filter(Boolean))).toEqual(new Set([200]));
-  expect(all.filter(({ pseudo }) => pseudo.includes("site-header"))).toEqual([]);
 
   // The next project: its title moves to the H1, and two slugs on one page do not collide.
   await page.evaluate(() => ((window as unknown as Log).transitions.length = 0));
@@ -107,15 +106,73 @@ test("a title on the home page moves to the case study", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("the transition overlay does not take clicks", async ({ page }) => {
+/** Holds every view transition at its start until `resume()` is called in the page. */
+const freeze = (page: Page) =>
+  page.addInitScript(() => {
+    const native = document.startViewTransition?.bind(document);
+    if (!native) return;
+    document.startViewTransition = (options) => {
+      const transition = native(options);
+      transition.ready.then(
+        () => {
+          const animations = document.getAnimations().filter((animation) => {
+            const { pseudoElement } = animation.effect as KeyframeEffect;
+            return pseudoElement?.startsWith("::view-transition");
+          });
+          animations.forEach((animation) => animation.pause());
+          document.documentElement.dataset.frozen = "";
+          Object.assign(window, { resume: () => animations.forEach((item) => item.finish()) });
+        },
+        () => {},
+      );
+      return transition;
+    };
+  });
+
+test("the header stays visible and takes clicks during a transition", async ({ page }) => {
+  await freeze(page);
   await page.goto("/id/work");
+  const home = page.getByRole("banner").getByRole("link").first();
+  const box = (await home.boundingBox())!;
+  // The page scrolls under the header, so its snapshots reach up there.
+  await projectLink(page, retail).evaluate((link) => link.scrollIntoView({ block: "center" }));
+  const header = () =>
+    page.screenshot({ clip: { ...box, x: box.x - 2, width: box.width + 4 }, animations: "allow" });
   await projectLink(page, retail).click();
-  await expect(h1(page)).toHaveText(retail);
-  expect(
-    await page.evaluate(
-      () => getComputedStyle(document.documentElement, "::view-transition").pointerEvents,
-    ),
-  ).toBe("none");
+  await expect(page.locator("html")).toHaveAttribute("data-frozen");
+  const during = await header();
+  // The content below it is painted, by the snapshots only.
+  const content = () =>
+    page.screenshot({ clip: { x: 0, y: 64, width: 320, height: 500 }, animations: "allow" });
+  const painted = await content();
+  const hide = await page.addStyleTag({ content: "::view-transition { opacity: 0 !important }" });
+  expect(painted.equals(await content())).toBe(false);
+  await hide.evaluate((style) => (style as HTMLStyleElement).remove());
+  await page.evaluate(() =>
+    addEventListener("click", ({ target }) => {
+      document.documentElement.dataset.clicked = (target as Element).closest("header a")
+        ? "header"
+        : "elsewhere";
+    }),
+  );
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.locator("html")).toHaveAttribute("data-clicked", "header");
+  await page.evaluate(() => (window as unknown as { resume(): void }).resume());
+  await expect(page).toHaveURL(/\/id$/);
+  await page.evaluate(() => scrollTo(0, 0));
+  expect(during.equals(await header())).toBe(true);
+});
+
+test("the closing menu is not covered by the pages below it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await record(page);
+  await page.goto("/id");
+  await page.getByRole("banner").getByRole("button").last().click();
+  await page.getByRole("dialog").getByRole("link", { name: "Tentang" }).click();
+  await expect(page).toHaveURL(/\/id\/about$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  // React ends what it does not need in no time.
+  expect((await animated(page)).filter(({ duration }) => duration)).toEqual([]);
 });
 
 test("choosing an industry does not crossfade the page", async ({ page }) => {
@@ -170,6 +227,24 @@ test("the back button keeps the scroll position", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
 });
 
+test("the back button keeps the scroll position below the stack", async ({ page }) => {
+  // Here the cards differ in height, so stacking them makes the page longer.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/en/ecosystem");
+  await expect(cards(page).first()).toHaveCSS("position", "sticky");
+  await page.locator("#waitlist").evaluate((section) => section.scrollIntoView());
+  const before = await page.evaluate(() => scrollY);
+  for (let round = 0; round < 3; round++) {
+    await page.locator("footer a[href='/en/about']").evaluate((a) => (a as HTMLElement).click());
+    await expect(page).toHaveURL(/\/en\/about$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/ecosystem$/);
+    await expect(cards(page).first()).toHaveCSS("position", "sticky");
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+  }
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   for (const path of ["/id/about", detail, "/id/ecosystem", article]) {
@@ -209,6 +284,7 @@ for (const path of ["/id/about", detail]) {
       }).observe(document, { attributeFilter: ["style"], subtree: true });
     });
     // Scrolling before GSAP is there would leave the lines as they are, on purpose.
+    const errors = collectErrors(page);
     await page.goto(path, { waitUntil: "networkidle" });
     const diagram = page.locator("main [role=img]");
     await diagram.evaluate((element) => element.scrollIntoView({ block: "center" }));
@@ -218,6 +294,7 @@ for (const path of ["/id/about", detail]) {
       await expect(line).toHaveCSS("stroke-dasharray", "none");
     }
     await expect(page.locator("html")).not.toHaveAttribute("data-early");
+    expect(errors).toEqual([]);
     if (path === detail)
       expect(await diagram.locator("path[data-head]:visible").count()).toBeGreaterThan(0);
   });

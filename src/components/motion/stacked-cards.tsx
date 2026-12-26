@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useEffect, useRef, useState } from "react";
+import { Children, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,10 +15,10 @@ import { cn } from "@/lib/utils";
  */
 export function StackedCards({ children }: { children: React.ReactNode }) {
   const [flat, setFlat] = useState(false);
-  const [fits, setFits] = useState(false);
   const list = useRef<HTMLUListElement>(null);
 
-  useEffect(() => {
+  // Before the browser restores the scroll position, which counts on the final height.
+  useLayoutEffect(() => {
     const items = [...list.current!.children] as HTMLElement[];
     const measure = () => {
       items.forEach((item) => (item.style.minHeight = ""));
@@ -29,8 +29,9 @@ export function StackedCards({ children }: { children: React.ReactNode }) {
       const top = parseFloat(getComputedStyle(items.at(-1)!).top);
       const stacks = top + tallest <= document.documentElement.clientHeight;
       if (stacks) items.forEach((item) => (item.style.minHeight = `${tallest}px`));
-      setFits(stacks);
+      list.current!.toggleAttribute("data-fits", stacks);
     };
+    measure();
     // The contents, not the cards: a pinned height would hide that they got smaller.
     const observer = new ResizeObserver(measure);
     for (const item of items) {
@@ -55,7 +56,7 @@ export function StackedCards({ children }: { children: React.ReactNode }) {
           className={cn(
             "grid",
             // The focus variant acts before React does, and without it.
-            fits && !flat && "motion-safe:group-not-has-focus-visible/stack:sticky",
+            !flat && "motion-safe:group-not-has-focus-visible/stack:group-data-fits/stack:sticky",
           )}
           // Header, 16px of air, and a 16px edge of every card below.
           style={{ top: `${5 + index}rem` }}

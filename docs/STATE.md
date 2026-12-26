@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W10
-**Task berikutnya:** P5-4
+**Wave aktif:** W11
+**Task berikutnya:** P3-7 dan P6-4
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `122b951` (branch `wave/10`)
+**Base review:** diisi saat branch `wave/11` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -18,7 +18,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
 | P3 Halaman | Berjalan | P3-7 belum. Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1, P4-2, dan P4-3 selesai |
-| P5 Motion | Berjalan | P5-1 dan P5-2 selesai. P5-3 dibatalkan (D-34) |
+| P5 Motion | Selesai | P5-3 dibatalkan (D-34) |
 | P6 Hardening dan deploy | Berjalan | P6-1 dan P6-2 selesai, kecuali uji revalidasi |
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Selesai | Keputusan untuk sesi backend ada di akhir `docs/BACKEND_HANDOFF.md` |
@@ -36,7 +36,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W7 | Selesai |
 | W8 | Selesai |
 | W9 | Selesai |
-| W10 | Belum |
+| W10 | Selesai |
 | W11 | Belum |
 | W12 | Belum |
 | W13 | Belum |
@@ -75,7 +75,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Halaman dev | `/en/dev/ui` sengaja hanya berbahasa Indonesia, karena alat internal |
 | Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
-| P5-4 | Progres baca, garis diagram Tentang, dan kartu bertumpuk Ekosistem belum dipasang |
 | P3-7 | Test noindex dokumen hukum belum bermakna, karena layout memberi noindex ke semua halaman. Setelah default layout diubah, pastikan test itu gagal bila `robots` di `legal/[doc]` dihapus |
 | Artikel | Gambar Markdown hanya menampilkan `alt`. Judul catatan kaki GFM masih "Footnotes" di ID. Indeks membaca halaman pertama API saja |
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
@@ -86,9 +85,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P6-3 | Upstash dan Turnstile baru diuji dengan jawaban tiruan. Uji dengan akun asli. Preview dengan secret asli butuh `SITE_URL` yang sama dengan host preview |
 | P3-1 | "Diperbarui paling cepat tiap 1 jam" di `docs/BACKEND_HANDOFF.md` mengikuti rencana di ARCHITECTURE. Cocokkan setelah `revalidate` dipasang |
 | P3-1 | `next.config.ts` belum mengizinkan host gambar luar, padahal kontrak membolehkan URL https untuk `cover`. Baru perlu saat gambar pertama ada |
-| P5-4 | Tombol magnetik di `CtaBand` belum punya task pemilik. Tetapkan sebelum W10 |
-| P5-4 | `DrawLines` hanya menggambar `path` di dalam `role="img"`. Kepala panah `SystemDiagram` satu path dengan garisnya, jadi muncul sebelum garisnya sampai. Pisahkan menjadi path sendiri sebelum dianimasikan |
-| P5-2, P5-4 | Judul tidak bergerak bila GSAP tiba lebih dari 300ms setelah halaman terlihat. Angka itu belum diuji di perangkat nyata atau CPU lambat |
+| P7-2 | Judul tidak bergerak bila GSAP tiba lebih dari 300ms setelah halaman terlihat. Angka itu belum diuji di perangkat nyata atau CPU lambat |
 | P3-7 | `favicon.ico` belum ada. `metadataBase` lebih tepat di layout |
 | Judul layanan dan proyek | Garis bawah link hanya muncul saat hover, jadi di layar sentuh tampak seperti judul biasa. Mengikuti prototipe yang disetujui. Tanyakan ke user bila ada umpan balik |
 | Diagram di ponsel | Label mengikuti lebar slide, jadi tidak ikut membesar pada teks 200%. Daftar teksnya ikut membesar |
@@ -96,9 +93,11 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | PR Dependabot pertama | Setelah squash merge, periksa CI `main`. Upload CodeQL bisa gagal bila run itu mendapat token read-only |
 | Pengaturan GitHub | Jangan aktifkan CodeQL default setup, karena berbenturan dengan CodeQL di `ci.yml`. Dependabot security updates masih nonaktif, menunggu keputusan user |
 
-| P5-4 | `PageHeader` memberi gaya tombol ke anak langsungnya. Bungkus isi selain tombol dengan `<div>` |
+| Halaman baru | `PageHeader` memberi gaya tombol ke anak langsungnya. Bungkus isi selain tombol dengan `<div>` |
 | Halaman baru | Pakai `pageMetadata`, `Breadcrumb`, `TitleLink`, dan `CaseStudyDiagram`. Uji juga teks 200% di 320px. Grid butuh `grid-cols-1` agar isi panjang tidak melebarkan halaman |
 | P7-1 | Pada teks 200% di 390px, kata panjang di H1 dan `CtaBand` terpotong. Bila hanya teks yang diperbesar 200% lewat CSS, header melebarkan halaman 1440px. Tidak terjadi lewat pengaturan ukuran font browser |
+| P7-1, P7-2 | Selama transisi halaman (200ms), isi halaman tidak menerima klik karena batasan browser. Header dan footer tetap bisa diklik. `::view-transition` dipotong 4rem dari atas, jadi ikuti bila tinggi header berubah |
+| P7-2 | Tombol magnetik membuat pengguna mouse mengunduh GSAP di semua halaman ber-`CtaBand`. Ponsel tidak terkena. Bila perlu dihemat, lepas `Magnetic` dari `CtaBand` |
 | P7-1 | Filter `/work` tetap tampil tetapi mati bila file JS gagal dimuat. Semua proyek tetap terbaca |
 | `/work` | Indeks membaca halaman pertama API saja, 12 proyek. Ikuti `meta.nextCursor` bila lebih |
 | Disk | Tiap worktree butuh sekitar 800 MB. Satu run e2e di W7 gagal karena `ENOSPC` saat disk hampir penuh. Periksa `df -h` sebelum mengirim implementer paralel |
@@ -108,6 +107,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P5-4 · crossfade halaman, judul studi kasus berpindah ke detailnya, garis diagram, progres artikel, kartu bertumpuk, dan tombol magnetik. Review: 3 sedang, 2 rendah. Klik header yang hilang, halaman yang menimpa menu mobile, posisi scroll yang bergeser, peringatan GSAP, dan test yang tidak menjaga header diperbaiki. Perbaikannya belum direview ulang · check, build, 709 e2e lulus dan 5 dilewati, test baru gagal pada kode yang salah, screenshot dilihat
 - 2026-12-26 · P6-1 · seluruh header dan CSP yang menegakkan, tanpa `includeSubDomains`. Review keamanan: 3 rendah. `SITE_URL` http kini ditolak di produksi, cabang https punya unit test, dan pengecualian respons dicatat di SECURITY. Perbaikannya belum direview ulang · check, build, 27 e2e keamanan di tiga browser dengan Turnstile asli, 4 mutasi CSP tertangkap
 - 2026-12-26 · W8 dan W9 · test pertama pada kode gabungan. 7 test gagal: 2 bug kode (penanda langkah mengabaikan tinggi header, klik kedua memindahkan fokus dari tombol kirim), 5 masalah test atau halaman dev. Semua diperbaiki · 364 unit test, 625 e2e lulus dan 5 dilewati, screenshot form dan "Cara kerja" dilihat. Container: 160 request saat replika dimatikan bergantian tanpa gagal, `POST` berjalan selesai saat dihentikan, body besar tidak mematikan replika, user 1000, tanpa IP di log Caddy
 - 2026-12-26 · P4-3 · form kontak dan waitlist mengirim, dengan Turnstile, idempotency key, dan pesan tiap kegagalan. Review tanpa browser: 4 sedang, 5 rendah. Diperbaiki, kecuali autofill honeypot yang butuh uji manual. Perbaikannya belum direview ulang · lint, typecheck, build. **Unit test dan e2e belum dijalankan, form belum pernah dicoba di browser**

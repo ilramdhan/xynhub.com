@@ -108,7 +108,7 @@ function Ecosystem({
                 <Card
                   key={product.slug}
                   variant="outline"
-                  className="min-h-64 wrap-anywhere md:grid md:grid-cols-12 md:content-start md:p-10"
+                  className="wrap-anywhere md:grid md:grid-cols-12 md:content-start md:p-10"
                 >
                   <div className="md:col-span-5">{name(product, "text-title")}</div>
                   <div className="md:col-span-7">

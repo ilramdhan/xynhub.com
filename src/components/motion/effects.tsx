@@ -85,10 +85,12 @@ export function DrawLinesEffect({ target, late }: EffectProps) {
               stagger: 0.06,
               // Whole lines again, whatever the size of the window becomes.
               clearProps: "strokeDasharray,strokeDashoffset",
-              onComplete: () =>
+              onComplete: () => {
+                if (!heads.length) return;
                 context.add(() => {
                   gsap.to(heads, { opacity: 1, duration: duration.base, clearProps: "opacity" });
-                }),
+                });
+              },
             },
           );
         };

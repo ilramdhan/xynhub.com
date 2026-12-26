@@ -318,7 +318,7 @@ Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tia
 - **Selesai jika:** tiap pembungkus menerima children dari Server Component dan tidak mengubah layout.
 - **Verifikasi:** e2e dengan JavaScript mati dan reduced motion memastikan semua teks terlihat. CLS tetap di bawah 0.1.
 
-### P5-2. Gerak beranda · berat
+### P5-2. Gerak beranda · berat · selesai
 
 - **Bergantung:** P5-1 · **Skill:** `animate`, `choreograph`, `gsap-scrolltrigger`
 - **File:** `src/components/sections/{hero,process}.tsx`
@@ -330,7 +330,7 @@ Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tia
 
 Bentuk chevron dihapus atas permintaan user, lihat D-34.
 
-### P5-4. Transisi dan gerak halaman lain
+### P5-4. Transisi dan gerak halaman lain · selesai
 
 - **Skill:** `vercel-react-view-transitions`, `choreograph`
 - **File:** `src/app/[locale]/layout.tsx`, halaman work, about, ecosystem, insights
