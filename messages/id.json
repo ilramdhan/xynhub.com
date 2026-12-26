@@ -3,7 +3,9 @@
     "startProject": "Mulai Proyek Anda",
     "viewWork": "Lihat Portofolio",
     "whatsapp": "Chat WhatsApp",
-    "backHome": "Kembali ke Beranda"
+    "backHome": "Kembali ke Beranda",
+    "breadcrumb": "Breadcrumb",
+    "home": "Beranda"
   },
   "layout": {
     "skipLink": "Langsung ke konten",
@@ -43,19 +45,20 @@
       "retry": "Coba Lagi"
     },
     "codes": {
-      "validation_failed": "Ada isian yang belum sesuai. Periksa kolom yang ditandai, lalu kirim lagi.",
+      "validation_failed": "Ada isian yang belum sesuai. Periksa lagi, lalu kirim ulang. Bila masih gagal, hubungi kami lewat WhatsApp.",
       "unauthorized": "Situs kami gagal terhubung ke layanan penerima. Hubungi kami lewat WhatsApp atau email.",
-      "not_found": "Data yang diminta tidak ditemukan. Muat ulang halaman, lalu coba lagi.",
-      "idempotency_conflict": "Isian berubah setelah percobaan sebelumnya. Muat ulang halaman, lalu kirim sekali lagi.",
+      "not_found": "Situs kami tidak bisa memproses kiriman ini. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang.",
+      "idempotency_conflict": "Kiriman sebelumnya mungkin sudah kami terima. Untuk mengirim isian yang sudah diubah, kirim lagi. Isian Anda tidak hilang.",
       "payload_too_large": "Kiriman Anda terlalu besar. Persingkat pesan, lalu kirim lagi.",
-      "rate_limited": "Terlalu banyak percobaan dalam waktu singkat. Tunggu sebentar, lalu coba lagi.",
+      "rate_limited": "Terlalu banyak percobaan. Coba lagi dalam {minutes, plural, other {# menit}}. Isian Anda tidak hilang.",
       "internal_error": "Ada kesalahan di situs kami. Coba lagi, atau hubungi kami lewat WhatsApp.",
       "unavailable": "Form sedang tidak bisa menerima pesan. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang.",
       "bot_check_failed": "Pemeriksaan keamanan gagal. Ulangi pemeriksaan, lalu kirim lagi.",
-      "origin_not_allowed": "Kiriman ditolak karena berasal dari alamat lain. Buka form ini di xynhub.com, lalu coba lagi.",
-      "unsupported_media_type": "Format kiriman tidak dikenali. Muat ulang halaman, lalu coba lagi."
+      "origin_not_allowed": "Situs kami tidak bisa memproses kiriman ini. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang.",
+      "unsupported_media_type": "Situs kami tidak bisa memproses kiriman ini. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang."
     },
-    "offline": "Perangkat Anda sedang offline. Sambungkan internet, lalu kirim lagi. Isian Anda tidak hilang."
+    "offline": "Perangkat Anda sedang offline. Sambungkan internet, lalu kirim lagi. Isian Anda tidak hilang.",
+    "connection": "Koneksi ke situs kami terputus. Kirim lagi. Isian Anda tidak hilang."
   },
   "home": {
     "title": "Perluas Batas Digital Anda.",
@@ -65,7 +68,7 @@
       "all": "Lihat semua layanan"
     },
     "work": {
-      "title": "Sistem yang pernah kami bangun",
+      "title": "Sistem yang pernah dibangun founder kami",
       "body": "Tiga proyek dari pengalaman founder XYN, lengkap dengan diagram sistemnya.",
       "all": "Lihat semua studi kasus",
       "previous": "Lihat proyek sebelumnya",
@@ -119,7 +122,7 @@
         },
         "local": {
           "title": "Berbasis di Surakarta",
-          "body": "Kami bekerja remote dalam bahasa Indonesia dan Inggris, dengan invoice dalam IDR atau USD."
+          "body": "Kami bekerja remote dalam bahasa Indonesia dan Inggris. Invoice dalam IDR, atau USD untuk klien internasional."
         },
         "stack": {
           "title": "Teknologi yang teruji",
@@ -169,18 +172,18 @@
       "bestFor": "Cocok untuk",
       "project": {
         "title": "Per proyek",
-        "fit": "Proyek sekali jadi dan MVP",
-        "body": "Ruang lingkup, jadwal, dan harga ditetapkan di awal. Pembayaran 30%, 30%, 30%, lalu 10% saat penyerahan."
+        "fit": "Proyek satu kali dan MVP",
+        "body": "Ruang lingkup, jadwal, dan harga ditetapkan di awal. Struktur pembayaran standarnya uang muka 30%, dua milestone masing-masing 30%, dan 10% saat penyerahan akhir."
       },
       "retainer": {
         "title": "Retainer bulanan",
         "fit": "Pengembangan yang terus berjalan",
-        "body": "Jam kerja khusus setiap bulan dengan dukungan prioritas, dikerjakan bertahap."
+        "body": "Jam kerja yang dialokasikan untuk Anda setiap bulan, dengan dukungan prioritas dan pengerjaan bertahap."
       },
       "augmentation": {
         "title": "Augmentasi tim",
         "fit": "Menambah kapasitas tim Anda",
-        "body": "Developer dari XYN bergabung ke tim Anda dan bekerja dengan tools serta proses Anda."
+        "body": "Developer yang kami sediakan bergabung ke tim Anda dan bekerja dengan tools serta proses Anda."
       },
       "consultation": {
         "title": "Konsultasi saja",
@@ -213,7 +216,7 @@
     "view": "Baca studi kasus {title}"
   },
   "workDetail": {
-    "client": "Klien",
+    "client": "Konteks",
     "industry": "Industri",
     "role": "Peran founder",
     "period": "Periode",
@@ -236,7 +239,8 @@
       "title": "Arti nama XYN",
       "extended": "Extended berarti melampaui batas dan bisa diperluas sesuai kebutuhan.",
       "synaptic": "Synaptic berasal dari sinaps, titik sambung antar neuron. XYN menyambungkan bisnis, teknologi, dan manusia dengan cara serupa.",
-      "combined": "Gabungannya, jaringan koneksi yang diperluas untuk mengubah ide menjadi kenyataan."
+      "combined": "Gabungan keduanya berarti jaringan koneksi yang diperluas untuk mengubah ide menjadi kenyataan.",
+      "diagram": "Diagram arti nama XYN: bisnis dan teknologi tersambung melewati celah sinaps"
     },
     "vision": {
       "title": "Visi",
@@ -278,7 +282,7 @@
   },
   "ecosystem": {
     "title": "Xyn Hub",
-    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami siapkan. Setiap nama di bawah ditandai aktif, direncanakan, atau masa depan.",
+    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami rencanakan. Setiap nama di bawah ditandai aktif, direncanakan, atau masa depan.",
     "status": {
       "active": "Aktif",
       "planned": "Direncanakan",
@@ -297,7 +301,8 @@
     "published": "Terbit {date}",
     "updated": "Diperbarui {date}",
     "contents": "Daftar isi",
-    "more": "Artikel lain"
+    "more": "Artikel lain",
+    "readingTime": "{minutes} menit baca"
   },
   "faq": {
     "title": "Tanya Jawab",
@@ -409,13 +414,14 @@
           "xyn-pos": "Xyn POS"
         }
       },
-      "consent": "Saya setuju XYN memakai email ini untuk mengabari saya tentang {product}, sesuai <privacy>Kebijakan Privasi</privacy>.",
+      "consent": "Saya setuju XYN memakai email ini untuk mengabari saya tentang produk yang saya pilih, sesuai <privacy>Kebijakan Privasi</privacy>.",
       "submit": "Gabung Waitlist",
       "sending": "Mendaftarkan email",
       "successTitle": "Anda masuk waitlist {product}",
       "successBody": "Kami akan mengabari lewat email bila ada perkembangan.",
       "failureTitle": "Email belum terdaftar"
-    }
+    },
+    "botCheckFailed": "Pemeriksaan keamanan gagal dimuat. Kirim lewat WhatsApp atau email. Isian Anda tidak hilang."
   },
   "meta": {
     "siteName": "XYN",

@@ -3,7 +3,9 @@
     "startProject": "Start Your Project",
     "viewWork": "View Our Work",
     "whatsapp": "Chat on WhatsApp",
-    "backHome": "Back to Home"
+    "backHome": "Back to Home",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home"
   },
   "layout": {
     "skipLink": "Skip to content",
@@ -43,19 +45,20 @@
       "retry": "Try Again"
     },
     "codes": {
-      "validation_failed": "Some details are not valid. Check the marked fields, then send again.",
+      "validation_failed": "Some details are not valid. Check them and send again. If it still fails, message us on WhatsApp.",
       "unauthorized": "Our site could not connect to the receiving service. Contact us by WhatsApp or email.",
-      "not_found": "What you asked for was not found. Reload the page and try again.",
-      "idempotency_conflict": "The details changed after an earlier attempt. Reload the page and send once more.",
+      "not_found": "Our site could not process this submission. Use WhatsApp or email. What you typed is still here.",
+      "idempotency_conflict": "We may already have your earlier submission. To send the changed details, send again. What you typed is still here.",
       "payload_too_large": "Your submission is too large. Shorten the message and send again.",
-      "rate_limited": "Too many attempts in a short time. Wait a moment, then try again.",
+      "rate_limited": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}. What you typed is still here.",
       "internal_error": "Something went wrong on our site. Try again, or message us on WhatsApp.",
       "unavailable": "The form cannot accept messages right now. Use WhatsApp or email. What you typed is still here.",
       "bot_check_failed": "The security check failed. Run it again, then send.",
-      "origin_not_allowed": "The submission was refused because it came from another address. Open this form on xynhub.com and try again.",
-      "unsupported_media_type": "The submission format was not recognised. Reload the page and try again."
+      "origin_not_allowed": "Our site could not process this submission. Use WhatsApp or email. What you typed is still here.",
+      "unsupported_media_type": "Our site could not process this submission. Use WhatsApp or email. What you typed is still here."
     },
-    "offline": "Your device is offline. Reconnect to the internet, then send again. What you typed is still here."
+    "offline": "Your device is offline. Reconnect to the internet, then send again. What you typed is still here.",
+    "connection": "The connection to our site was lost. Send again. What you typed is still here."
   },
   "home": {
     "title": "Extend Your Digital Limits.",
@@ -65,7 +68,7 @@
       "all": "See all services"
     },
     "work": {
-      "title": "Systems we have built",
+      "title": "Systems our founder has built",
       "body": "Three projects from the XYN founder's own experience, each with its system diagram.",
       "all": "See all case studies",
       "previous": "See previous project",
@@ -119,7 +122,7 @@
         },
         "local": {
           "title": "Based in Surakarta",
-          "body": "We work remotely in Indonesian and English, and invoice in IDR or USD."
+          "body": "We work remotely in Indonesian and English. Invoices are in IDR, or USD for international clients."
         },
         "stack": {
           "title": "Proven technology",
@@ -170,7 +173,7 @@
       "project": {
         "title": "Project based",
         "fit": "One-time builds and MVPs",
-        "body": "Scope, timeline, and price are fixed up front. You pay 30%, 30%, 30%, then 10% on delivery."
+        "body": "Scope, timeline, and price are fixed up front. The standard payment structure is 30% down, 30% at each of two milestones, and 10% at final delivery."
       },
       "retainer": {
         "title": "Monthly retainer",
@@ -180,7 +183,7 @@
       "augmentation": {
         "title": "Team augmentation",
         "fit": "Adding capacity to your team",
-        "body": "XYN developers join your team and work with your tools and processes."
+        "body": "Developers we provide join your team and work with your tools and processes."
       },
       "consultation": {
         "title": "Consultation only",
@@ -213,7 +216,7 @@
     "view": "Read the {title} case study"
   },
   "workDetail": {
-    "client": "Client",
+    "client": "Context",
     "industry": "Industry",
     "role": "Founder's role",
     "period": "Period",
@@ -236,7 +239,8 @@
       "title": "What the name means",
       "extended": "Extended means going beyond limits, and being extensible by design.",
       "synaptic": "Synaptic comes from synapse, the connection point between neurons. XYN connects businesses, technology, and people in the same way.",
-      "combined": "Together they mean an extended network of connections that turns ideas into reality."
+      "combined": "Together they mean an extended network of connections that turns ideas into reality.",
+      "diagram": "Diagram of the XYN name: business and technology connected across a synapse gap"
     },
     "vision": {
       "title": "Vision",
@@ -278,7 +282,7 @@
   },
   "ecosystem": {
     "title": "Xyn Hub",
-    "intro": "Xyn Hub is the parent brand for XYN and the products we are preparing. Each name below is marked active, planned, or future.",
+    "intro": "Xyn Hub is the parent brand for XYN and the products we plan. Each name below is marked active, planned, or future.",
     "status": {
       "active": "Active",
       "planned": "Planned",
@@ -290,14 +294,15 @@
     }
   },
   "insights": {
-    "title": "Insight",
+    "title": "Insights",
     "intro": "Writing from XYN on startup infrastructure, choosing between Laravel and Golang, and picking an IT vendor.",
     "read": "Read the article {title}",
     "author": "Written by {name}",
     "published": "Published {date}",
     "updated": "Updated {date}",
     "contents": "Contents",
-    "more": "More articles"
+    "more": "More articles",
+    "readingTime": "{minutes} min read"
   },
   "faq": {
     "title": "FAQ",
@@ -360,7 +365,7 @@
       "options": {
         "custom-software": "Custom software development",
         "it-consulting": "IT consulting and technology strategy",
-        "developer-talent": "Developer talent sourcing",
+        "developer-talent": "Developer talent acquisition",
         "cloud-infrastructure": "Kubernetes and cloud infrastructure",
         "product-design": "UI/UX and product design",
         "maintenance-support": "Maintenance and support",
@@ -409,13 +414,14 @@
           "xyn-pos": "Xyn POS"
         }
       },
-      "consent": "I agree that XYN may use this email to send me news about {product}, as described in the <privacy>Privacy Policy</privacy>.",
+      "consent": "I agree that XYN may use this email to send me news about the product I chose, as described in the <privacy>Privacy Policy</privacy>.",
       "submit": "Join the Waitlist",
       "sending": "Adding your email",
       "successTitle": "You are on the {product} waitlist",
       "successBody": "We will email you when there is news.",
       "failureTitle": "Your email was not added"
-    }
+    },
+    "botCheckFailed": "The security check did not load. Use WhatsApp or email. What you typed is still here."
   },
   "meta": {
     "siteName": "XYN",
@@ -434,7 +440,7 @@
     },
     "about": {
       "title": "About XYN",
-      "description": "The story of XYN (Extended Synaptic), what the name means, its vision, mission, values, and founder Ilham Ramadhan. Founded in 2025."
+      "description": "The story of XYN (Extended Synaptic), what the name means, its vision, mission, values, and founder Ilham Ramadhan. Founded in Surakarta in 2025."
     },
     "ecosystem": {
       "title": "The Xyn Hub ecosystem",

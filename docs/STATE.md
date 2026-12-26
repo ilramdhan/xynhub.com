@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W4
-**Task berikutnya:** P1-4 → P2-3, bersamaan dengan P4-2
+**Wave aktif:** W5
+**Task berikutnya:** P3-0 dan P8-1
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `72d333b` (branch `wave/4`)
+**Base review:** diisi saat branch `wave/5` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -15,7 +15,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | Persiapan dokumen | Selesai | Belum ada kode aplikasi |
 | P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Selesai | |
-| P2 Kontrak, mock, konten | Berjalan | P2-1 dan P2-2 selesai. Isi layanan dan diagram disetujui user |
+| P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
 | P3 Halaman | Belum | |
 | P4 Form dan proteksi | Berjalan | P4-1 dan P4-2 selesai |
 | P5 Motion dan 3D | Belum | |
@@ -30,7 +30,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W1 | Selesai |
 | W2 | Selesai |
 | W3 | Selesai |
-| W4 | Berjalan |
+| W4 | Selesai |
 | W5 | Belum |
 | W6 | Belum |
 | W7 | Belum |
@@ -73,8 +73,12 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P3 | `prefetchPages = false` di `src/config/site.ts` mematikan prefetch ke halaman yang belum ada. Hapus setelah semua halaman tujuan jadi |
 | P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
 | P3-1 | `proof` pada poin Mengapa XYN bersifat opsional, tiga poin tidak punya bukti |
+| P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
+| P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
+| P3-5 | H1 Privacy ID adalah "Privasi", karena "Kebijakan" terpotong di 320px |
 | P3-6 | `contact.intro` sudah memuat janji 24 jam, jadi halaman kontak tidak memakai `CtaBand` |
 | P5 | JS awal `/id` sekitar 185 KB gzip dari anggaran 200 KB, sebelum GSAP dan form. Putuskan cara memuat GSAP sebelum P5-1 |
+| P4-3 | Setelah `409`, buat idempotency key baru. `errors.codes.rate_limited` butuh `minutes` dari `Retry-After`. Pakai `errors.connection` bila request gagal saat perangkat online, dan `forms.botCheckFailed` bila Turnstile gagal dimuat |
 | P4-3 | Honeypot `website`: pasang `autocomplete="off"`, `tabindex="-1"`, `aria-hidden`, dan uji bahwa kiriman normal tidak mengisinya. Autofill yang mengisinya membuat lead hilang dengan jawaban sukses |
 | P4-3 | Reset Turnstile sebelum setiap kirim ulang, karena token lama dijawab `403` walau lead sudah tersimpan. Setiap `422` memakan jatah 5 request, jadi validasi di client dulu |
 | P4-3 | `action` widget Turnstile harus `leads` atau `waitlist` |
@@ -89,6 +93,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P2-3 · copy semua halaman, form, error, meta, dan dokumen hukum. Review: 2 tinggi, 9 sedang, dan 10 rendah. Semua diperbaiki kecuali isi hukum yang menunggu U4 · test render ICU, panjang isian terhadap kontrak, dan kelengkapan dokumen hukum
 - 2026-12-26 · P1-4 · header, footer, menu mobile, `PageHeader`, `CtaBand`, 404, dan error. Review: 4 sedang dan 6 rendah. Semua diperbaiki kecuali dua batas 404 dari Next (D-29) · 92 e2e, axe light dan dark, detector tanpa temuan, screenshot dilihat
 - 2026-12-26 · P4-2 · endpoint leads, waitlist, dan health lewat satu handler `src/server/submit.ts`. Review Fable P4-1 dan P4-2: tidak ada temuan sedang ke atas, 2 rendah diperbaiki, ditambah koneksi putus yang tercatat sebagai 500 · 273 test, 5 mutasi tertangkap, `curl` ke build standalone, log tanpa data pribadi
 - 2026-12-26 · P2-2 · 6 layanan, 6 studi kasus, 3 artikel, 30 FAQ, 9 brand ekosistem dalam ID dan EN · check, build, test kata terlarang, teks ID dibaca penuh terhadap sumber. Review: 5 kalimat dan celah test diperbaiki, 9 mutasi data tertangkap. User menyetujui isi layanan, diagram, dan tagline sub-brand

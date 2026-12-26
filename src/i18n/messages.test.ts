@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { createTranslator } from "next-intl";
 import { expect, test } from "vitest";
 import {
   zFaq,
@@ -53,6 +54,53 @@ test("ICU arguments and rich text tags match in both locales", () => {
   expect(marks(en)).toEqual(marks(id));
 });
 
+test.each([
+  ["id", id],
+  ["en", en],
+] as const)("every %s message renders", (locale, messages) => {
+  const t = createTranslator({
+    locale,
+    messages: messages as Record<string, unknown>,
+    onError: (error) => {
+      throw error;
+    },
+  });
+  const values = {
+    ...{ name: "x", title: "x", date: "x", question: "x", product: "x", message: "x" },
+    ...{ count: 2, minutes: 2, privacy: (chunks: unknown) => chunks as string },
+  };
+  for (const [path, text] of entries(messages)) {
+    const rendered = String(t.rich(path.slice(1) as never, values as never));
+    expect(rendered, path).toMatch(/\S/);
+    expect(rendered, `${path}: ${text}`).not.toMatch(/[{}<>]/);
+  }
+});
+
+test("the lengths in the form messages are those of the contract", () => {
+  const { name, email, company, message } = zLeadInput.shape;
+  for (const { forms } of [id, en]) {
+    expect(forms.name.tooShort).toContain(` ${name.minLength} `);
+    expect(forms.name.tooLong).toContain(` ${name.maxLength} `);
+    expect(forms.email.tooLong).toContain(` ${email.maxLength} `);
+    expect(forms.company.tooLong).toContain(` ${company.unwrap().maxLength} `);
+    expect(forms.message.help).toContain(` ${message.minLength} `);
+    expect(forms.message.tooShort).toContain(` ${message.minLength} `);
+    expect(forms.message.tooLong).toContain(` ${message.maxLength} `);
+  }
+});
+
+// The Indonesian documents are shorter in the source too, see U4 in docs/STATE.md.
+test.each([
+  ["privacy.id", 5],
+  ["privacy.en", 11],
+  ["terms.id", 9],
+  ["terms.en", 13],
+])("%s.md has its %i sections and no template placeholder", (file, sections) => {
+  const text = readFileSync(`content/legal/${file}.md`, "utf8");
+  expect(text.match(/^## \d+\. .+\n+\S/gm)).toHaveLength(sections);
+  expect(text).not.toMatch(/\[[^\]]*\](?!\()/);
+});
+
 test("copy and legal text avoid what docs/CONTENT.md and DESIGN.md ban", () => {
   const legal = readdirSync("content/legal").map((file) =>
     readFileSync(`content/legal/${file}`, "utf8"),
@@ -66,5 +114,8 @@ test("copy and legal text avoid what docs/CONTENT.md and DESIGN.md ban", () => {
     ...["—", "!", "→", "·"],
   ];
   expect(banned.filter((word) => text.includes(word))).toEqual([]);
-  expect(JSON.stringify([id, en, legal])).not.toMatch(/\b(PT|CV)\b\.? ?[A-Z]/);
+  // Not the JSON: its "\\n" would hide a word at the start of a line.
+  expect([...entries([id, en]).map(([, value]) => value), ...legal].join("\n")).not.toMatch(
+    /\b(PT|CV)\b\.? ?[A-Z]/,
+  );
 });
