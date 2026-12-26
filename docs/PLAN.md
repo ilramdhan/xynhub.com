@@ -107,7 +107,7 @@ File bersama punya satu pemilik per wave:
 
 ## P1. Design system dan shell
 
-### P1-1. Token dan font · berat
+### P1-1. Token dan font · berat · selesai
 
 - **Baca:** DESIGN (warna, tipografi, layout) · **Skill:** `tailwind-4-docs`, `emil-design-eng`
 - **File:** `src/app/globals.css`, `src/app/fonts.ts`
@@ -121,7 +121,7 @@ File bersama punya satu pemilik per wave:
 - **Selesai jika:** setiap token di DESIGN ada tepat sekali di CSS.
 - **Verifikasi:** `pnpm check && pnpm build`. Test kecil menghitung kontras semua pasangan di DESIGN dari nilai di `globals.css`. Hapus `--passWithNoTests`.
 
-### P1-2. Internasionalisasi · langsung
+### P1-2. Internasionalisasi · langsung · selesai
 
 - **Baca:** CONTENT (peta halaman), dokumentasi next-intl untuk Next 16
 - **File:** `src/proxy.ts`, `src/i18n/{routing,request,navigation}.ts`, `src/app/[locale]/layout.tsx`, `messages/*.json`, `next.config.ts`
@@ -161,7 +161,7 @@ File bersama punya satu pemilik per wave:
 
 P2-1 lebih dulu. P2-3 menunggu P1-4 karena keduanya mengubah `messages/`.
 
-### P2-1. Generator dan klien API · berat, keamanan
+### P2-1. Generator dan klien API · berat, keamanan · selesai
 
 - **Baca:** API, `openapi.yaml`, ARCHITECTURE (ketahanan, environment)
 - **File:** `openapi-ts.config.ts`, `src/server/api/*`, `src/server/mock/handler.ts`, `src/config/env.ts`, `.env.example`

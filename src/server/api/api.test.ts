@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { createServer, type RequestListener, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+import type { AddressInfo, Socket } from "node:net";
+import { inspect } from "node:util";
+import { gzipSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { Article, CaseStudy, LeadInput, Service } from "./generated";
 
@@ -225,6 +227,7 @@ describe.each([
     const receipt = await api.createLead(body, key);
     const later = { ...body, consentedAt: new Date(Date.now() + 5000).toISOString() };
     expect(await api.createLead(later, key)).toEqual(receipt);
+    expect(await api.createLead(later, key.toUpperCase())).toEqual(receipt);
     expect(await api.createLead(body, randomUUID())).not.toEqual(receipt);
     await expect(api.createLead({ ...body, name: "Other" }, key)).rejects.toMatchObject({
       status: 409,
@@ -235,7 +238,13 @@ describe.each([
   test("the waitlist accepts entries", async () => {
     const { email, locale, consentedAt } = lead();
     const body = { email, locale, consentedAt, product: "xyn-erp" } as const;
-    expect(await api.createWaitlistEntry(body, randomUUID())).toHaveProperty("id");
+    const key = randomUUID();
+    expect(await api.createWaitlistEntry(body, key)).toHaveProperty("id");
+    // The same key on another endpoint is not a replay.
+    expect(await api.createLead(lead(), key)).toHaveProperty("id");
+    await expect(
+      api.createWaitlistEntry({ ...body, extra: true } as typeof body, randomUUID()),
+    ).rejects.toMatchObject({ status: 422, errors: [{ field: "extra" }] });
   });
 
   test("invalid submissions are 422", async () => {
@@ -287,6 +296,22 @@ describe("mock storage", () => {
     expect(await createLead(body, oldest)).not.toEqual(first);
   });
 
+  test("odd query values and slugs are 422 with the field", async () => {
+    const { handleMock } = await load();
+    const minusOne = Buffer.from("-1").toString("base64url");
+    for (const [path, field] of [
+      ["articles?locale=id&limit=0x10", "limit"],
+      ["articles?locale=id&limit=1e1", "limit"],
+      ["articles?locale=id&limit=", "limit"],
+      [`articles?locale=id&cursor=${minusOne}`, "cursor"],
+      ["services/UPPER?locale=id", "slug"],
+    ] as const) {
+      const response = await handleMock(new Request(`http://localhost/v1/${path}`));
+      expect(response.status, path).toBe(422);
+      expect((await response.json()).errors[0].field, path).toBe(field);
+    }
+  });
+
   test("malformed JSON is 422 as a problem document", async () => {
     const { handleMock, zProblem } = await load();
     const response = await handleMock(
@@ -306,10 +331,12 @@ describe("mock storage", () => {
 describe("network resilience", () => {
   /** The backend answers each request with the next reply and repeats the last one. */
   async function backend(...replies: ("hang" | "drop" | number | [number, unknown])[]) {
-    const seen: { method?: string; headers: Record<string, unknown> }[] = [];
+    const seen: { headers: Record<string, unknown>; socket: Socket }[] = [];
     const url = await listen((req, res) => {
       const reply = replies[Math.min(seen.length, replies.length - 1)]!;
-      seen.push({ method: req.method, headers: req.headers });
+      seen.push({ headers: req.headers, socket: req.socket });
+      // An unread body would hide that the client closed the connection.
+      req.resume();
       if (reply === "hang") return;
       if (reply === "drop") return void req.socket.destroy();
       const [status, body] = Array.isArray(reply) ? reply : [reply, undefined];
@@ -398,6 +425,63 @@ describe("network resilience", () => {
     await expect(api.createLead(lead(), randomUUID())).rejects.toMatchObject(unavailable);
     expect(delays.filter((ms) => ms === 5000)).toHaveLength(2);
     expect(seen).toHaveLength(5);
+    // Without the signal the abandoned requests would stay open.
+    await vi.waitFor(() => expect(seen.every(({ socket }) => socket.destroyed)).toBe(true));
+  });
+
+  test("dropped connections open the breaker", async () => {
+    shortenTimers();
+    const { api, seen } = await backend("drop");
+    for (let i = 0; i < 3; i++) {
+      await expect(api.getServices("id")).rejects.toMatchObject(unavailable);
+    }
+    expect(seen).toHaveLength(5);
+  });
+
+  test("an invalid idempotency key never reaches the network or the breaker", async () => {
+    const { api, seen } = await backend(ok);
+    for (let i = 0; i < 6; i++) {
+      await expect(api.createLead(lead(), "a\nb")).rejects.toMatchObject({ status: 422 });
+    }
+    expect(await api.getServices("id")).toEqual([]);
+    expect(seen).toHaveLength(1);
+  });
+
+  test("a compressed response that expands past the limit is rejected", async () => {
+    const url = await listen((_, res) => {
+      res.writeHead(200, { "Content-Encoding": "gzip" });
+      res.end(gzipSync(Buffer.alloc(6 * 1024 * 1024, " ")));
+    });
+    const api = await load({ API_BASE_URL: url, API_TOKEN: TOKEN });
+    const error = await api.getServices("id").catch((cause: unknown) => cause);
+    expect(error).toBeInstanceOf(api.ApiError);
+    expect(String(error)).toContain("too large");
+  });
+
+  test("a malformed HTTP response does not leak into the error", async () => {
+    shortenTimers();
+    const url = await listen((req) => {
+      req.socket.end("HTTP/1.1 200 OK\r\nBad Header secret-value\r\n\r\nsecret-value");
+    });
+    const api = await load({ API_BASE_URL: url, API_TOKEN: TOKEN });
+    const error = await api.getServices("id").catch((cause: unknown) => cause);
+    expect(error).toMatchObject(unavailable);
+    expect(inspect(error, { depth: 9, showHidden: true })).not.toContain("secret-value");
+  });
+
+  test("only a real 404 problem means that the content is missing", async () => {
+    const problem = { type: "t", title: "t", code: "not_found", requestId: "r" };
+    const missing = await backend([404, { ...problem, status: 404 }]);
+    expect(await missing.api.getService("id", "svc-a")).toBeNull();
+    for (const [status, body] of [
+      [404, "<html>"],
+      [404, { ...problem, status: 404, code: "unavailable" }],
+      [401, { ...problem, status: 401 }],
+      [500, { ...problem, status: 500 }],
+    ] as const) {
+      const { api } = await backend([status, body]);
+      await expect(api.getService("id", "svc-a")).rejects.toMatchObject({ status });
+    }
   });
 
   test("the breaker opens after 5 failures and recovers after 30 seconds", async () => {
@@ -450,16 +534,22 @@ describe("network resilience", () => {
       errors: [
         { field: "email", code: "invalid_format" },
         { field: "secret value", code: "x" },
+        { field: "Budi", code: "invalid_format" },
+        { field: "name", code: "sk-live-abc123" },
       ],
     };
     const { api } = await backend([422, problem]);
-    const error = await api.getServices("id").catch((cause: unknown) => cause);
-    expect(error).toMatchObject({ errors: [{ field: "email", code: "invalid_format" }] });
+    const error = await api.createLead(lead(), randomUUID()).catch((cause: unknown) => cause);
+    expect(error).toMatchObject({ status: 422 });
+    expect((error as { errors: unknown }).errors).toEqual([
+      { field: "email", code: "invalid_format" },
+    ]);
     expect(JSON.stringify(error) + String(error)).not.toContain("secret value");
   });
 
   test.each<[number, unknown, string]>([
-    [404, "<html>", "not_found"],
+    [404, "<html>", "internal_error"],
+    [413, "<html>", "payload_too_large"],
     [418, { code: "made_up" }, "internal_error"],
     [
       500,

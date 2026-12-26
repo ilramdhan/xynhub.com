@@ -63,7 +63,7 @@ Sukses: `{ "data": ... }`, ditambah `meta.nextCursor` pada daftar berhalaman. Ga
 | 500 | `internal_error` | Kesalahan tak terduga, tanpa detail internal |
 | 503 | `unavailable` | Dependensi mati atau circuit terbuka |
 
-UI menerjemahkan `code`. `title` dan `detail` tidak pernah ditampilkan ke pengunjung.
+`code` harus cocok dengan status di tabel. Next mengabaikan problem yang tidak cocok, dan `404` tanpa problem yang sah dianggap error, bukan konten yang hilang, agar halaman terakhir tetap tampil. Respons lebih dari 5 MB ditolak. Untuk `GET` yang di-cache, Next sudah membaca seluruh isinya sebelum batas itu diperiksa. UI menerjemahkan `code`. `title` dan `detail` tidak pernah ditampilkan ke pengunjung.
 
 ## Endpoint publik Next
 

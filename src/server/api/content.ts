@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { z } from "zod";
 import { ApiError, apiFetch } from "./client";
 import type { ListArticlesData, ListCaseStudiesData, Locale } from "./generated";
@@ -13,6 +14,8 @@ import {
   zListServicesResponse,
   zSlug,
 } from "./generated/zod.gen";
+
+// cache() shares one request between generateMetadata and the page.
 
 /** Resolves to null when the slug does not exist in this locale. */
 async function getBySlug<T>(
@@ -31,30 +34,39 @@ async function getBySlug<T>(
   }
 }
 
-export const getServices = async (locale: Locale) =>
-  (await apiFetch("/services", zListServicesResponse, { query: { locale } })).data;
+export const getServices = cache(
+  async (locale: Locale) =>
+    (await apiFetch("/services", zListServicesResponse, { query: { locale } })).data,
+);
 
-export const getService = (locale: Locale, slug: string) =>
-  getBySlug("services", zGetServiceResponse, locale, slug);
+export const getService = cache((locale: Locale, slug: string) =>
+  getBySlug("services", zGetServiceResponse, locale, slug),
+);
 
 export const getCaseStudies = (
   locale: Locale,
   query: Omit<ListCaseStudiesData["query"], "locale"> = {},
 ) => apiFetch("/case-studies", zListCaseStudiesResponse, { query: { ...query, locale } });
 
-export const getCaseStudy = (locale: Locale, slug: string) =>
-  getBySlug("case-studies", zGetCaseStudyResponse, locale, slug);
+export const getCaseStudy = cache((locale: Locale, slug: string) =>
+  getBySlug("case-studies", zGetCaseStudyResponse, locale, slug),
+);
 
 export const getArticles = (
   locale: Locale,
   query: Omit<ListArticlesData["query"], "locale"> = {},
 ) => apiFetch("/articles", zListArticlesResponse, { query: { ...query, locale } });
 
-export const getArticle = (locale: Locale, slug: string) =>
-  getBySlug("articles", zGetArticleResponse, locale, slug);
+export const getArticle = cache((locale: Locale, slug: string) =>
+  getBySlug("articles", zGetArticleResponse, locale, slug),
+);
 
-export const getFaqs = async (locale: Locale) =>
-  (await apiFetch("/faqs", zListFaqsResponse, { query: { locale } })).data;
+export const getFaqs = cache(
+  async (locale: Locale) =>
+    (await apiFetch("/faqs", zListFaqsResponse, { query: { locale } })).data,
+);
 
-export const getProducts = async (locale: Locale) =>
-  (await apiFetch("/products", zListProductsResponse, { query: { locale } })).data;
+export const getProducts = cache(
+  async (locale: Locale) =>
+    (await apiFetch("/products", zListProductsResponse, { query: { locale } })).data,
+);

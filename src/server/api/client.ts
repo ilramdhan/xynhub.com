@@ -15,7 +15,7 @@ import type { z } from "zod";
 import { env } from "@/config/env";
 import { handleMock } from "@/server/mock/handler";
 import type { LeadInput, Problem, WaitlistInput } from "./generated";
-import { zProblem } from "./generated/zod.gen";
+import { zIdempotencyKey, zProblem } from "./generated/zod.gen";
 
 type Code = Problem["code"];
 type FieldError = NonNullable<Problem["errors"]>[number];
@@ -29,16 +29,14 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: Code,
     readonly requestId: string,
-    options: { cause?: unknown; reason?: string; errors?: FieldError[] } = {},
+    options: { reason?: string; errors?: FieldError[] } = {},
   ) {
-    super(
-      `API request failed: ${status} ${code}${options.reason ? `, ${options.reason}` : ""}`,
-      "cause" in options ? { cause: options.cause } : undefined,
-    );
+    super(`API request failed: ${status} ${code}${options.reason ? `, ${options.reason}` : ""}`);
     this.errors = options.errors ?? [];
   }
 }
 
+// The status decides the code, as in the table in docs/API.md.
 const CODE_BY_STATUS: Record<number, Code> = {
   400: "validation_failed",
   401: "unauthorized",
@@ -52,8 +50,7 @@ const CODE_BY_STATUS: Record<number, Code> = {
   504: "unavailable",
 };
 
-// Anything else could be an echoed value, which must not reach logs or the UI.
-const IDENTIFIER = /^[a-z][\w.-]{0,63}$/i;
+const MAX_BODY_BYTES = 5 * 1024 * 1024;
 
 type Reply = { status: number; body: string };
 
@@ -62,6 +59,13 @@ const isNetworkError = (error: unknown) =>
   error instanceof TypeError ||
   error instanceof TaskCancelledError ||
   (error instanceof Error && error.name === "AbortError");
+
+/** Names the failure. The error object itself can hold raw bytes of the response. */
+function describe(error: unknown) {
+  const { name, cause } = error as Error;
+  const code = (cause as { code?: unknown } | undefined)?.code;
+  return typeof code === "string" ? `${name} ${code}` : name;
+}
 
 const breaker = circuitBreaker(
   handleWhen(isNetworkError).orWhenResult((reply) => (reply as Reply).status >= 500),
@@ -94,6 +98,12 @@ export async function apiFetch<T>(
   { query = {}, post }: Options = {},
 ): Promise<T> {
   const requestId = crypto.randomUUID();
+  // fetch throws a TypeError on an invalid header, which would count as a network failure.
+  if (post && !zIdempotencyKey.safeParse(post.idempotencyKey).success) {
+    throw new ApiError(422, "validation_failed", requestId, {
+      errors: [{ field: "Idempotency-Key", code: "invalid_format" }],
+    });
+  }
   const url = new URL((env.API_BASE_URL ?? "http://mock.invalid/v1") + path);
   for (const [name, value] of Object.entries(query)) {
     if (value !== undefined) url.searchParams.set(name, String(value));
@@ -118,11 +128,11 @@ export async function apiFetch<T>(
         // Not fetch(request): Next drops the signal of a Request when it deduplicates GETs during
         // a render, so a retry would get the first failure back.
         const response = await fetch(url, { ...init, signal });
-        return { status: response.status, body: await response.text() };
+        return { status: response.status, body: await readBody(response, requestId) };
       });
     } catch (cause) {
       if (cause instanceof BrokenCircuitError || isNetworkError(cause)) {
-        throw new ApiError(503, "unavailable", requestId, { cause });
+        throw new ApiError(503, "unavailable", requestId, { reason: describe(cause) });
       }
       throw cause;
     }
@@ -136,15 +146,19 @@ export async function apiFetch<T>(
 
   if (status >= 400) {
     const problem = zProblem.safeParse(body).data;
+    const code = CODE_BY_STATUS[status] ?? "internal_error";
     // A problem that contradicts the HTTP status is as unreliable as a malformed one.
-    const trusted = problem?.status === status ? problem : undefined;
+    const trusted = problem?.status === status && problem.code === code ? problem : undefined;
+    // Only names we sent: anything else could be an echoed value, which must not reach logs or the UI.
+    const sent = new Set([...Object.keys(query), ...Object.keys(post?.body ?? {})]);
     throw new ApiError(
       status,
-      trusted?.code ?? CODE_BY_STATUS[status] ?? "internal_error",
+      // A 404 from a misrouted proxy does not mean that the content is gone.
+      status === 404 && !trusted ? "internal_error" : code,
       requestId,
       {
         errors: trusted?.errors?.filter(
-          ({ field, code }) => IDENTIFIER.test(field) && IDENTIFIER.test(code),
+          ({ field, code }) => sent.has(field) && /^[a-z_]{1,40}$/.test(code),
         ),
       },
     );
@@ -160,6 +174,24 @@ export async function apiFetch<T>(
     });
   }
   return result.data;
+}
+
+/**
+ * Counts decompressed bytes, so a small compressed response cannot expand without limit.
+ * ponytail: Next buffers a GET that it caches before this runs. Cap the size at the backend's
+ * proxy if the backend is ever less trusted than this server.
+ */
+async function readBody(response: Response, requestId: string) {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of response.body ?? []) {
+    size += chunk.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      throw new ApiError(500, "internal_error", requestId, { reason: "response is too large" });
+    }
+    chunks.push(chunk);
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks));
 }
 
 function parseJson(text: string): unknown {

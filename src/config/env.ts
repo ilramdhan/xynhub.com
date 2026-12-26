@@ -17,8 +17,9 @@ const schema = z
     API_BASE_URL: httpUrl
       .refine(
         (value) => {
-          const { username, password, search, hash } = new URL(value);
-          return !(username || password || search || hash);
+          const { username, password } = new URL(value);
+          // URL.search and URL.hash are empty for a bare trailing "?" or "#".
+          return !(username || password || /[?#]/.test(value));
         },
         { message: "Must not contain credentials, a query or a fragment" },
       )

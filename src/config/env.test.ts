@@ -45,14 +45,16 @@ test.each([
   ["API_TOKEN", { ...example, API_BASE_URL: "https://api.test/v1", API_TOKEN: "a\nb" }],
   ["API_BASE_URL", { ...example, API_BASE_URL: "ftp://api.test", API_TOKEN: "t" }],
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://u:p@api.test", API_TOKEN: "t" }],
+  ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1?", API_TOKEN: "t" }],
+  ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1#", API_TOKEN: "t" }],
   ["SITE_URL", { ...example, SITE_URL: "https://xynhub.com/" }],
   ["UPSTASH_REDIS_REST_URL", { ...example, UPSTASH_REDIS_REST_TOKEN: "t" }],
   ["ALLOW_MOCK_WRITES", { ...production, ALLOW_MOCK_WRITES: "true" }],
   ["TURNSTILE_SECRET_KEY", { ...production, TURNSTILE_SECRET_KEY: example.TURNSTILE_SECRET_KEY }],
-  [
+  ...["2x", "3x"].map((prefix): [string, Record<string, string>] => [
     "TURNSTILE_SECRET_KEY",
-    { ...production, TURNSTILE_SECRET_KEY: "2x0000000000000000000000000000000AA" },
-  ],
+    { ...production, TURNSTILE_SECRET_KEY: `${prefix}0000000000000000000000000000000AA` },
+  ]),
   ["APP_ENV", { ...example, VERCEL_ENV: "production" }],
 ])("rejects a bad %s", (name, source) => {
   expect(() => parseEnv(source)).toThrow(`- ${name}: `);

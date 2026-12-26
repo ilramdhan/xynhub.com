@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash, randomUUID } from "node:crypto";
-import type { z } from "zod";
+import { z } from "zod";
 import { env } from "@/config/env";
 import type { Problem, Receipt } from "@/server/api/generated";
 import {
@@ -66,11 +66,14 @@ function paginate<T>(items: T[], { cursor, limit }: { cursor?: string; limit: nu
 function read(resource: string | undefined, slug: string | undefined, params: URLSearchParams) {
   const query = {
     ...Object.fromEntries(params),
-    ...(params.has("limit") && { limit: Number(params.get("limit")) }),
+    ...(params.has("limit") && {
+      // Number() alone accepts "0x10" and "1e1".
+      limit: /^\d+$/.test(params.get("limit")!) ? Number(params.get("limit")) : NaN,
+    }),
   };
   const content = () => fixtures[validate(zListServicesQuery, query).locale];
   const find = <T extends { slug: string }>(items: T[]) => {
-    const wanted = validate(zSlug, slug);
+    const { slug: wanted } = validate(z.object({ slug: zSlug }), { slug });
     const data = items.find((item) => item.slug === wanted);
     if (!data) throw new MockProblem(404, "not_found");
     return { data };
