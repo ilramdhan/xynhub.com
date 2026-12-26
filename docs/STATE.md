@@ -83,7 +83,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P6-3 | Upstash dan Turnstile baru diuji dengan jawaban tiruan. Uji dengan akun asli. Preview dengan secret asli butuh `SITE_URL` yang sama dengan host preview |
 | P3-1 | "Diperbarui paling cepat tiap 1 jam" di `docs/BACKEND_HANDOFF.md` mengikuti rencana di ARCHITECTURE. Cocokkan setelah `revalidate` dipasang |
 | P3-1 | `next.config.ts` belum mengizinkan host gambar luar, padahal kontrak membolehkan URL https untuk `cover`. Baru perlu saat gambar pertama ada |
-| P5-2 | Hero hanya teks (D-34), jadi geraknya cukup judul per baris. Kolom kiri "Cara kerja" baru berisi judul, daftar langkah sticky ditambahkan di sana. Efek langkah aktif masuk `effects.tsx` agar tetap satu chunk |
 | P5-4 | Tombol magnetik di `CtaBand` belum punya task pemilik. Tetapkan sebelum W10 |
 | P5-4 | `DrawLines` hanya menggambar `path` di dalam `role="img"`. Kepala panah `SystemDiagram` satu path dengan garisnya, jadi muncul sebelum garisnya sampai. Pisahkan menjadi path sendiri sebelum dianimasikan |
 | P5-2, P5-4 | Judul tidak bergerak bila GSAP tiba lebih dari 300ms setelah halaman terlihat. Angka itu belum diuji di perangkat nyata atau CPU lambat |
@@ -106,6 +105,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P6-2 · image Docker, compose dua replika di belakang Caddy dan `cloudflared`, job `docker` di CI. Review keamanan: 1 tinggi, 1 sedang, 1 rendah. Semua diperbaiki, perbaikannya belum direview ulang · lint, typecheck, build, `docker build`, `caddy validate`, `actionlint`. **Container belum pernah dijalankan, jadi kriteria failover belum terbukti**
+- 2026-12-26 · P5-2 · judul beranda per baris dan penanda langkah "Cara kerja". Review tanpa browser: 4 rendah, 3 diperbaiki, 1 dicatat untuk P7-1 · lint, typecheck, build. **Unit test dan e2e belum dijalankan, screenshot belum dilihat**
 - 2026-12-26 · P3-5 · indeks dan detail insight, FAQ dengan anchor, dokumen hukum, dan `renderProse`. Accordion Radix dihapus. Review tanpa browser: 1 sedang, 4 rendah. Diperbaiki, kecuali test noindex (catatan P3-7). Perbaikannya belum direview ulang · lint, typecheck, build. **Unit test dan e2e belum dijalankan pada kode gabungan karena dijeda user**
 - 2026-12-26 · P3-4 · Tentang dengan diagram arti nama, dan Ekosistem menurut status. Review: 1 sedang, 1 rendah, keduanya diperbaiki. Deskripsi Xyn Hub tidak lagi menyebut komunitas yang masih direncanakan · 328 unit test dan 431 e2e sebelum perbaikan, screenshot dilihat. **Test setelah perbaikan belum dijalankan**
 - 2026-12-26 · P3-6 · halaman kontak dan `LeadForm` dengan semua state, belum mengirim. Review: 1 tinggi, 3 sedang, 4 rendah. Halaman melebar saat layanan terpilih, persetujuan yang tampak kosong tetapi terkirim, dan isian yang hilang tanpa JavaScript diperbaiki. Dua rendah diteruskan ke P4-3. Perbaikannya belum direview ulang · check, build, 392 e2e, screenshot dilihat
