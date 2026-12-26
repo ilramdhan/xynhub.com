@@ -219,7 +219,7 @@ Dasarnya Kebijakan Privasi situs, yang mengacu ke UU PDP (UU 27/2022). Tanggal e
 
 ### Permintaan pemilik data
 
-Kebijakan Privasi memberi hak akses, koreksi, penghapusan, pembatasan, portabilitas, dan keberatan. Permintaan masuk lewat hello@xynhub.com. API ini tidak punya endpoint untuk itu, jadi sediakan perintah internal atau fitur admin.
+Kebijakan Privasi memberi hak akses, koreksi, penghapusan, pembatasan, portabilitas, dan keberatan. Permintaan masuk lewat info@xynhub.com. API ini tidak punya endpoint untuk itu, jadi sediakan perintah internal atau fitur admin.
 
 **[Saran]** Urutan penghapusan:
 
