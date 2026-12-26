@@ -68,6 +68,26 @@ test("the buttons move one project at a time and stop at the ends", async ({ pag
   await expect.poll(() => slideLeft(page, 1)).toBeGreaterThanOrEqual(0);
 });
 
+test("the buttons know about scrolling that happened before the scripts ran", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/id", { waitUntil: "commit" });
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  await page
+    .locator("#work-track")
+    .evaluate((track) => track.scrollTo({ left: track.scrollWidth, behavior: "instant" }));
+  await expect.poll(() => slideLeft(page, 2)).toBeLessThanOrEqual(5);
+  release();
+  const previous = page.getByRole("button", { name: "Lihat proyek sebelumnya" });
+  await expect(previous).toHaveAttribute("aria-disabled", "false");
+  await previous.press("Enter");
+  await expect.poll(() => slideLeft(page, 1)).toBeLessThanOrEqual(5);
+});
+
 test("keyboard focus brings its project into view", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari skips links by default");
   await page.goto("/id");

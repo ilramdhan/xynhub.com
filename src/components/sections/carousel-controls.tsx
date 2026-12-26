@@ -33,9 +33,13 @@ export function CarouselControls({
       const slide = [...track.children].findIndex((child) => child.contains(target));
       if (slide >= 0) track.scrollTo({ left: slide * slideWidth(track) });
     };
+    // Also reports once on observe: the visitor may have scrolled before this code loaded.
+    const resize = new ResizeObserver(sync);
+    resize.observe(track);
     track.addEventListener("scroll", sync, { passive: true });
     track.addEventListener("focusin", reveal);
     return () => {
+      resize.disconnect();
       track.removeEventListener("scroll", sync);
       track.removeEventListener("focusin", reveal);
     };

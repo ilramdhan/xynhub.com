@@ -99,9 +99,11 @@ export function layoutDiagram({ nodes, edges: given }: Diagram) {
 
 /**
  * SVG text does not wrap. Two lines at most, the text list has the full label.
- * ponytail: counts characters, so a label of only wide capitals could still touch the edge.
+ * ponytail: counts characters, capitals as 1.4. Measure the text if a label still touches the edge.
  */
-export function wrapLabel(label: string, max: number) {
+export function wrapLabel(label: string, room: number) {
+  const capitals = label.match(/\p{Lu}/gu)?.length ?? 0;
+  const max = Math.floor(room / (1 + (0.4 * capitals) / Math.max(1, label.length)));
   const lines: string[] = [];
   for (const word of label.trim().split(/\s+/)) {
     const joined = `${lines.at(-1)} ${word}`;

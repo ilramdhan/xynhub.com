@@ -11,8 +11,8 @@ const fits = (width: number) => Math.floor((width - 28) / 7.4);
 const rem = (units: number) => `${units / 16}rem`;
 
 /**
- * Modules on the left, the system on the right, or stacked in a narrow container. Sizes are in rem
- * so that the drawing grows with the text.
+ * Modules on the left, the system on the right, or stacked in a narrow container. Sizes are in rem,
+ * so the wide drawing grows with the text. The stacked one is limited by the width of its container.
  */
 export function SystemDiagram({
   diagram,

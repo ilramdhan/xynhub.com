@@ -74,6 +74,7 @@ test("labels take two lines at most", () => {
     "Laporan biaya",
     "perawatan…",
   ]);
+  expect(wrapLabel("LAPORAN PAJAK BULANAN", 21)).toEqual(["LAPORAN PAJAK", "BULANAN"]);
   for (const line of wrapLabel("Pertanggungjawaban keberlanjutan perusahaan", 14))
     expect(line.length).toBeLessThanOrEqual(14);
 });
