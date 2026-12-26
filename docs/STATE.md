@@ -3,7 +3,7 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 **Wave aktif:** W10
-**Task berikutnya:** P5-4 dan P6-1
+**Task berikutnya:** P5-4
 **Terakhir diperbarui:** 2026-12-26
 
 **Base review:** `122b951` (branch `wave/10`)
@@ -19,7 +19,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P3 Halaman | Berjalan | P3-7 belum. Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1, P4-2, dan P4-3 selesai |
 | P5 Motion | Berjalan | P5-1 dan P5-2 selesai. P5-3 dibatalkan (D-34) |
-| P6 Hardening dan deploy | Berjalan | P6-2 selesai, kecuali uji revalidasi |
+| P6 Hardening dan deploy | Berjalan | P6-1 dan P6-2 selesai, kecuali uji revalidasi |
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Selesai | Keputusan untuk sesi backend ada di akhir `docs/BACKEND_HANDOFF.md` |
 
@@ -67,6 +67,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Form, P7-2 | Uji manual autofill Chrome, Safari, dan Bitwarden: bila honeypot `website` ikut terisi, lead dibuang tetapi pengunjung melihat pesan sukses |
 | Form | Bila script Turnstile gagal dimuat, tidak ada tombol muat ulang. Pengunjung diarahkan ke WhatsApp dan email |
 | P6-2 | Belum diuji: revalidasi di filesystem read-only setelah lebih dari 1 jam, env tidak valid menjadi `unhealthy`, dan e2e terhadap container. `playwright.config.ts` selalu menjalankan server sendiri, jadi e2e container butuh config sementara |
+| P6-3, P6-5 | Header mengikuti `SITE_URL` saat build, jadi image produksi dibuild dengan domain aslinya. HSTS dan `upgrade-insecure-requests` belum diuji di browser lewat https. Fitur Cloudflare yang menyisipkan script kemungkinan diblokir CSP |
+| P6-4 | Tambahkan domain Google Analytics ke CSP di `next.config.ts` dan konstanta `CSP` di `e2e/security.spec.ts` |
 | P6-5 | Jeda antar replika saat deploy bergilir minimal 5 detik setelah replika sehat, agar Caddy ikut menandainya sehat. Tolak image dengan `APP_ENV` selain `production`. Tunnel diarahkan ke `http://caddy:8080` |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
@@ -106,6 +108,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P6-1 · seluruh header dan CSP yang menegakkan, tanpa `includeSubDomains`. Review keamanan: 3 rendah. `SITE_URL` http kini ditolak di produksi, cabang https punya unit test, dan pengecualian respons dicatat di SECURITY. Perbaikannya belum direview ulang · check, build, 27 e2e keamanan di tiga browser dengan Turnstile asli, 4 mutasi CSP tertangkap
 - 2026-12-26 · W8 dan W9 · test pertama pada kode gabungan. 7 test gagal: 2 bug kode (penanda langkah mengabaikan tinggi header, klik kedua memindahkan fokus dari tombol kirim), 5 masalah test atau halaman dev. Semua diperbaiki · 364 unit test, 625 e2e lulus dan 5 dilewati, screenshot form dan "Cara kerja" dilihat. Container: 160 request saat replika dimatikan bergantian tanpa gagal, `POST` berjalan selesai saat dihentikan, body besar tidak mematikan replika, user 1000, tanpa IP di log Caddy
 - 2026-12-26 · P4-3 · form kontak dan waitlist mengirim, dengan Turnstile, idempotency key, dan pesan tiap kegagalan. Review tanpa browser: 4 sedang, 5 rendah. Diperbaiki, kecuali autofill honeypot yang butuh uji manual. Perbaikannya belum direview ulang · lint, typecheck, build. **Unit test dan e2e belum dijalankan, form belum pernah dicoba di browser**
 - 2026-12-26 · P6-2 · image Docker, compose dua replika di belakang Caddy dan `cloudflared`, job `docker` di CI. Review keamanan: 1 tinggi, 1 sedang, 1 rendah. Semua diperbaiki, perbaikannya belum direview ulang · lint, typecheck, build, `docker build`, `caddy validate`, `actionlint`. **Container belum pernah dijalankan, jadi kriteria failover belum terbukti**

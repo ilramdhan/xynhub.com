@@ -342,7 +342,7 @@ Bentuk chevron dihapus atas permintaan user, lihat D-34.
 
 ## P6. Hardening dan deployment
 
-### P6-1. Header dan CSP · keamanan
+### P6-1. Header dan CSP · keamanan · selesai
 
 - **Baca:** SECURITY (header) · **File:** `next.config.ts`, `e2e/security.spec.ts`
 - **Langkah:** pasang seluruh header. Mulai dari `Report-Only`, telusuri semua halaman, lalu aktifkan penuh.

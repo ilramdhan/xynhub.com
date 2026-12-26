@@ -56,6 +56,7 @@ test.each([
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1?", API_TOKEN: "t" }],
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1#", API_TOKEN: "t" }],
   ["SITE_URL", { ...example, SITE_URL: "https://xynhub.com/" }],
+  ["SITE_URL", { ...production, SITE_URL: "http://xynhub.com" }],
   ["UPSTASH_REDIS_REST_URL", { ...example, UPSTASH_REDIS_REST_TOKEN: "t" }],
   ["UPSTASH_REDIS_REST_URL", { ...vercel, UPSTASH_REDIS_REST_TOKEN: "" }],
   [
@@ -89,6 +90,22 @@ test("allows the in-memory rate limiter outside production on Vercel", () => {
   ]) {
     expect(parseEnv(source).UPSTASH_REDIS_REST_URL).toBeUndefined();
   }
+});
+
+test("https adds HSTS and upgrades requests, only next dev allows eval", async () => {
+  vi.stubEnv("SITE_URL", "https://xynhub.com");
+  vi.resetModules();
+  const { default: config } = await import("../../next.config");
+  const headers = async (phase: string) => {
+    const [rule] = await config(phase).headers!();
+    return Object.fromEntries(rule!.headers.map(({ key, value }) => [key, value]));
+  };
+  const built = await headers("phase-production-build");
+  expect(built["Strict-Transport-Security"]).toBe("max-age=63072000");
+  expect(built["Content-Security-Policy"]).toMatch(/; upgrade-insecure-requests$/);
+  expect(built["Content-Security-Policy"]).not.toContain("unsafe-eval");
+  const dev = await headers("phase-development-server");
+  expect(dev["Content-Security-Policy"]).toContain("'unsafe-eval'");
 });
 
 test("never prints a value", () => {

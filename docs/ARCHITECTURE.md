@@ -101,7 +101,7 @@ Divalidasi Zod di `src/config/env.ts` saat start. Contoh ada di `.env.example`.
 | Variabel | Wajib | Isi |
 | --- | --- | --- |
 | `APP_ENV` | Ya | `local`, `test`, `preview`, atau `production`. Berlaku saat build dan runtime |
-| `SITE_URL` | Ya | `https://xynhub.com`. Di lokal dan test `http://localhost:3000` |
+| `SITE_URL` | Ya | `https://xynhub.com`. Di lokal dan test `http://localhost:3000`. Wajib `https` bila `APP_ENV=production`. Nilai saat build menentukan HSTS |
 | `API_BASE_URL` | Tidak | Kosong berarti mock |
 | `API_TOKEN` | Bila `API_BASE_URL` terisi | Token server ke server |
 | `ALLOW_MOCK_WRITES` | Tidak | `true` untuk menerima form tanpa backend. Ditolak bila `APP_ENV=production` |

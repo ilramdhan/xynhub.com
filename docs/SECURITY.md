@@ -55,7 +55,7 @@ IP di-hash dengan HMAC sebelum menjadi key Redis, memakai `TURNSTILE_SECRET_KEY`
 
 ## Header
 
-Dipasang di `next.config.ts` untuk semua route. Pengecualian: redirect 308 bawaan Next untuk trailing slash dijawab sebelum `headers()`, jadi tidak membawa header ini.
+Dipasang di `next.config.ts` untuk semua route. Pengecualian: yang dijawab Next sebelum `headers()` tidak membawa header ini, yaitu redirect 308 untuk trailing slash dan garis miring ganda, serta 500 untuk URL dengan encoding rusak atau method `TRACE`. Isinya bukan halaman, jadi diterima.
 
 ```text
 Content-Security-Policy:
