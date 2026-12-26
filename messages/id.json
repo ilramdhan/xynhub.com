@@ -213,6 +213,7 @@
       }
     },
     "count": "{count, plural, =0 {Tidak ada proyek} other {# proyek}}",
+    "countIn": "{count, plural, other {# proyek}} di industri {industry}",
     "view": "Baca studi kasus {title}"
   },
   "workDetail": {

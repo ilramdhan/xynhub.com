@@ -213,6 +213,7 @@
       }
     },
     "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+    "countIn": "{count, plural, one {# project} other {# projects}} in {industry}",
     "view": "Read the {title} case study"
   },
   "workDetail": {

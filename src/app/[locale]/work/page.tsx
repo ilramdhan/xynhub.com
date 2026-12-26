@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/sections/page-header";
 import { TitleLink } from "@/components/sections/title-link";
 import { pageMetadata } from "@/lib/metadata";
 import { getCaseStudies, getCaseStudy } from "@/server/api/content";
-import type { CaseStudy, CaseStudySummary } from "@/server/api/generated";
+import type { CaseStudy } from "@/server/api/generated";
 import { IndustryFilter } from "./industry-filter";
 
 export const revalidate = 3600;
@@ -28,7 +28,6 @@ export default async function WorkPage() {
   const projects = (await Promise.all(data.map(({ slug }) => getCaseStudy(locale, slug)))).filter(
     (project) => project !== null,
   );
-  const count = (matches: CaseStudySummary[]) => t("count", { count: matches.length });
   const industries = [...new Set(projects.map(({ industry }) => industry))];
 
   return (
@@ -37,11 +36,15 @@ export default async function WorkPage() {
       <Section>
         <IndustryFilter
           legend={t("filter.title")}
-          all={{ label: t("filter.all"), count: count(projects) }}
+          all={{ label: t("filter.all"), count: t("count", { count: projects.length }) }}
           options={industries.map((value) => ({
             value,
             label: t(`filter.industries.${value}`),
-            count: count(projects.filter(({ industry }) => industry === value)),
+            // Names the industry, because an unchanged sentence would not be announced.
+            count: t("countIn", {
+              count: projects.filter(({ industry }) => industry === value).length,
+              industry: t(`filter.industries.${value}`),
+            }),
           }))}
           items={projects.map((project) => ({
             key: project.slug,

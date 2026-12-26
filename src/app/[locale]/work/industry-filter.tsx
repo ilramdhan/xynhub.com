@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
 
 type Props = {
   legend: string;
@@ -12,46 +12,37 @@ type Props = {
   items: { key: string; industry: string; node: React.ReactNode }[];
 };
 
-/** Narrows the list to the industry in the URL. */
-export function IndustryFilter(props: Props) {
-  return (
-    // The static HTML holds the fallback, so it lists everything.
-    <Suspense fallback={<View {...props} />}>
-      <FromUrl {...props} />
-    </Suspense>
-  );
-}
-
-function FromUrl(props: Props) {
-  const industry = useSearchParams().get("industry");
-  const selected = props.options.find(({ value }) => value === industry)?.value;
+/** Narrows the list to the industry in the URL. The static HTML lists everything. */
+export function IndustryFilter({ legend, all, options, items }: Props) {
+  const [industry, setIndustry] = useState("");
+  const fieldset = useRef<HTMLFieldSetElement>(null);
+  const choices = [{ value: "", ...all }, ...options];
+  const current = choices.find(({ value }) => value === industry) ?? choices[0]!;
 
   // Not the router: the page is the same, only the visible items change.
   const select = (value: string) => {
+    setIndustry(value);
     const url = new URL(window.location.href);
     if (value) url.searchParams.set("industry", value);
     else url.searchParams.delete("industry");
     window.history.replaceState(null, "", url);
   };
 
-  return <View {...props} selected={selected} onSelect={select} />;
-}
-
-function View({
-  legend,
-  all,
-  options,
-  items,
-  selected,
-  onSelect,
-}: Props & { selected?: string; onSelect?: (value: string) => void }) {
-  const choices = [{ value: "", ...all }, ...options];
-  const current = choices.find(({ value }) => value === (selected ?? ""))!;
+  // A choice made before the scripts ran wins over the URL.
+  const start = (fromUrl: string) => {
+    const checked = fieldset.current?.querySelector<HTMLInputElement>(":checked")?.value;
+    if (checked) select(checked);
+    else setIndustry(fromUrl);
+  };
 
   return (
     <>
+      {/* Alone in its boundary: useSearchParams makes React discard the static HTML around it. */}
+      <Suspense>
+        <UrlIndustry onStart={start} onChange={setIndustry} />
+      </Suspense>
       {/* Does nothing without JavaScript. */}
-      <fieldset className="noscript:hidden">
+      <fieldset ref={fieldset} className="noscript:hidden">
         <legend className="mb-3 font-medium">{legend}</legend>
         <div className="flex flex-wrap gap-2">
           {choices.map(({ value, label }) => (
@@ -64,7 +55,7 @@ function View({
                 name="industry"
                 value={value}
                 checked={current.value === value}
-                onChange={() => onSelect?.(value)}
+                onChange={() => select(value)}
                 className="size-4 shrink-0"
               />
               {label}
@@ -77,7 +68,7 @@ function View({
       </p>
       <ul className="mt-6">
         {items
-          .filter(({ industry }) => !selected || industry === selected)
+          .filter((item) => !current.value || item.industry === current.value)
           .map(({ key, node }) => (
             <li key={key} className="border-t py-10 last:pb-0 lg:py-12">
               {node}
@@ -86,4 +77,23 @@ function View({
       </ul>
     </>
   );
+}
+
+/** Reports the industry in the URL, also after the back button or a link to the same page. */
+function UrlIndustry({
+  onStart,
+  onChange,
+}: {
+  onStart: (industry: string) => void;
+  onChange: (industry: string) => void;
+}) {
+  const industry = useSearchParams().get("industry") ?? "";
+  const started = useRef(false);
+  const report = useEffectEvent((value: string) => {
+    if (started.current) onChange(value);
+    else onStart(value);
+    started.current = true;
+  });
+  useEffect(() => report(industry), [industry]);
+  return null;
 }

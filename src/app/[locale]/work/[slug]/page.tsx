@@ -75,7 +75,7 @@ function Header({ project }: { project: CaseStudy }) {
     >
       {/* PageHeader styles its direct children as actions. */}
       <div className="w-full">
-        <dl className="grid grid-cols-2 gap-6 border-t pt-6 wrap-anywhere lg:grid-cols-4">
+        <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-6 border-t pt-6 wrap-anywhere">
           {facts.map(([term, value]) => (
             <div key={term}>
               <dt className="text-sm text-muted-foreground">{term}</dt>

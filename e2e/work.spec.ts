@@ -22,7 +22,7 @@ test("the filter works with the mouse and keeps other query parts", async ({ pag
   await page.getByText("Manufaktur", { exact: true }).first().click();
   await expect(page).toHaveURL(/\/id\/work\?utm_source=x&industry=manufacturing#main$/);
   await expect(projects(page)).toHaveCount(3);
-  await expect(page.getByRole("status")).toHaveText("3 proyek");
+  await expect(page.getByRole("status")).toHaveText("3 proyek di industri Manufaktur");
 
   await page.getByRole("group").getByText("Semua industri").click();
   await expect(page).toHaveURL(/\/id\/work\?utm_source=x#main$/);
@@ -36,11 +36,44 @@ test("the filter works with the keyboard", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(radio(page, "Manufacturing")).toBeChecked();
   await expect(radio(page, "Manufacturing")).toBeFocused();
-  await expect(page.getByRole("status")).toHaveText("3 projects");
+  await expect(page.getByRole("status")).toHaveText("3 projects in Manufacturing");
   await page.keyboard.press("ArrowRight");
   await expect(radio(page, "Retail")).toBeChecked();
   await expect(page).toHaveURL(/industry=retail$/);
-  await expect(page.getByRole("status")).toHaveText("1 project");
+  await expect(page.getByRole("status")).toHaveText("1 project in Retail");
+  // The same number again has to change the text, or nothing is announced.
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("status")).toHaveText("1 project in Finance");
+});
+
+test("a choice made before the scripts ran is kept, with its focus", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/id/work", { waitUntil: "commit" });
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  await radio(page, "Ritel").check();
+  await radio(page, "Ritel").focus();
+  release();
+  await expect(page).toHaveURL(/industry=retail$/);
+  await expect(projects(page)).toHaveCount(1);
+  await expect(radio(page, "Ritel")).toBeChecked();
+  await expect(radio(page, "Ritel")).toBeFocused();
+  await radio(page, "Semua industri").check();
+  await expect(projects(page)).toHaveCount(6);
+});
+
+test("the filter follows a link to the page without it", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/id/work?industry=retail");
+  await expect(projects(page)).toHaveCount(1);
+  await page.getByRole("banner").getByRole("link", { name: "Portofolio" }).click();
+  await expect(page).toHaveURL(/\/id\/work$/);
+  await expect(projects(page)).toHaveCount(6);
+  await expect(radio(page, "Semua industri")).toBeChecked();
 });
 
 test("the filter survives a reload and a language change", async ({ page }) => {
