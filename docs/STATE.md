@@ -35,7 +35,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W6 | Selesai |
 | W7 | Selesai |
 | W8 | Menunggu test |
-| W9 | Berjalan |
+| W9 | Dijeda user |
 | W10 | Belum |
 | W11 | Belum |
 | W12 | Belum |
@@ -61,6 +61,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
+| W9 dijeda | Pekerjaan setengah jadi belum di-commit, ada di worktree `.claude/worktrees/`: P4-3 di `agent-a48e10db659d8777c`, P5-2 di `agent-a296bf891b4bc53a9`, P6-2 di `agent-a3a986afa1b515443`. Jangan hapus worktree itu. Isinya belum diperiksa orchestrator |
 | P4-3 | Tombol loading memakai `aria-disabled aria-busy`, jadi handler harus menolak kirim ganda. Validasi Select lewat `onOpenChange(false)`, bukan `onBlur`. Pesan gagal kirim harus menetap di form, karena toast hilang sendiri |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
