@@ -142,7 +142,7 @@ jobs:
           get /api/health
           get /id
           for replica in web-a web-b; do
-            test "$(docker compose exec -T "$replica" id -u)" != 0
+            test "$(docker compose exec -T "$replica" id -u)" = 1000
           done
       - name: Stop each replica under load
         run: |
@@ -158,7 +158,7 @@ jobs:
             docker compose stop "$replica"
             wait "$load"
             docker compose up -d --wait "$replica"
-            sleep 12 # Longer than fail_duration in the Caddyfile
+            sleep 5 # Longer than health_interval and health_timeout in the Caddyfile
           done
       - name: Container logs
         if: failure()
