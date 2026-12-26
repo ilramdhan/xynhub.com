@@ -55,7 +55,7 @@ IP di-hash dengan HMAC sebelum menjadi key Redis, memakai `TURNSTILE_SECRET_KEY`
 
 ## Header
 
-Dipasang di `next.config.ts` untuk semua route:
+Dipasang di `next.config.ts` untuk semua route. Pengecualian: redirect 308 bawaan Next untuk trailing slash dijawab sebelum `headers()`, jadi tidak membawa header ini.
 
 ```text
 Content-Security-Policy:
@@ -69,7 +69,7 @@ Content-Security-Policy:
   worker-src 'self' blob:;
   object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
   upgrade-insecure-requests
-Strict-Transport-Security: max-age=63072000; includeSubDomains
+Strict-Transport-Security: max-age=63072000
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -78,7 +78,7 @@ Cross-Origin-Opener-Policy: same-origin
 
 `'unsafe-inline'` pada script adalah kompromi sadar. Next menyisipkan script inline, dan nonce mengharuskan setiap halaman dirender per request sehingga cache CDN hilang. Risikonya diterima karena tidak ada login dan tidak ada konten buatan pengunjung yang dirender. Pindah ke nonce jika salah satunya berubah.
 
-`upgrade-insecure-requests` dan HSTS hanya dipasang bila `SITE_URL` memakai `https`, agar aset di `http://localhost` tidak dinaikkan ke HTTPS saat e2e. Verifikasi keduanya di URL preview.
+`upgrade-insecure-requests` dan HSTS hanya dipasang bila `SITE_URL` memakai `https`, agar aset di `http://localhost` tidak dinaikkan ke HTTPS saat e2e. `headers()` dievaluasi saat build, jadi yang berlaku adalah `SITE_URL` saat build. Image harus dibuild dengan `SITE_URL` tempat ia dijalankan. Verifikasi keduanya di URL preview.
 
 `unsafe-eval` hanya untuk `next dev`. Domain Google Analytics ditambahkan hanya bila `NEXT_PUBLIC_GA_ID` terisi. `includeSubDomains` baru dipasang setelah semua subdomain dipastikan HTTPS. `preload` tidak dipasang.
 
