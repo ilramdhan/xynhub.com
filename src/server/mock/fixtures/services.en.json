@@ -1,1 +1,105 @@
-[]
+[
+  {
+    "slug": "custom-software",
+    "title": "Custom Software Development",
+    "summary": "Web, mobile, and enterprise applications built to your requirements, from an MVP to a large-scale platform.",
+    "featured": true,
+    "description": "We build web, mobile, and enterprise applications to your requirements. The scope runs from an MVP to a large-scale platform. We design the architecture for performance, scalability, and long-term maintenance.",
+    "activities": [
+      "Web applications",
+      "Mobile applications",
+      "Enterprise applications",
+      "MVPs",
+      "Large-scale platforms"
+    ],
+    "technologies": ["Laravel", "Golang", "Next.js", "React Native", "PostgreSQL"],
+    "relatedCaseStudySlugs": [
+      "semi-erp-manufacturing",
+      "retail-pos",
+      "industrial-cmms",
+      "personal-finance-app",
+      "golang-grpc-platform"
+    ],
+    "relatedFaqIds": ["mobile-app", "erp-system", "project-cost", "code-ownership"]
+  },
+  {
+    "slug": "it-consulting",
+    "title": "IT Consulting & Technology Strategy",
+    "summary": "Architecture reviews, tech stack evaluation, and feasibility studies before you commit to a technology decision.",
+    "featured": false,
+    "description": "We advise you on technology decisions. We review the architecture, evaluate the tech stack, study whether a plan is feasible, and draw up the technology roadmap.",
+    "activities": [
+      "Advice on technology decisions",
+      "Architecture reviews",
+      "Technology roadmaps",
+      "Tech stack evaluation",
+      "Feasibility studies"
+    ],
+    "technologies": [],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["existing-tech-stack", "start-project"]
+  },
+  {
+    "slug": "developer-talent",
+    "title": "Developer Talent Acquisition",
+    "summary": "We find and screen developers for you to hire, or to join your team through team augmentation.",
+    "featured": false,
+    "description": "We source, screen, and match developers to your technical requirements and working culture. You can choose full recruitment or team augmentation.",
+    "activities": [
+      "Candidate sourcing",
+      "Candidate screening",
+      "Technical and cultural matching",
+      "Full recruitment",
+      "Team augmentation"
+    ],
+    "technologies": [],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["team-augmentation"]
+  },
+  {
+    "slug": "cloud-infrastructure",
+    "title": "Kubernetes & Cloud Infrastructure",
+    "summary": "Kubernetes clusters, CI/CD pipelines, and monitoring with Grafana, Prometheus, and Loki.",
+    "featured": true,
+    "description": "We set up Kubernetes clusters, CI/CD pipelines with ArgoCD and GitHub Actions, and monitoring with Grafana, Prometheus, and Loki. We also optimize cloud costs and manage your infrastructure.",
+    "activities": [
+      "Kubernetes cluster setup",
+      "CI/CD pipelines",
+      "Monitoring stacks",
+      "Cloud cost optimization",
+      "Managed infrastructure"
+    ],
+    "technologies": ["Kubernetes", "ArgoCD", "GitHub Actions", "Grafana", "Prometheus", "Loki"],
+    "relatedCaseStudySlugs": ["kubernetes-monitoring", "golang-grpc-platform"],
+    "relatedFaqIds": ["technologies-used", "existing-tech-stack"]
+  },
+  {
+    "slug": "product-design",
+    "title": "UI/UX & Product Design",
+    "summary": "Interface design from wireframes to high-fidelity Figma prototypes, including the design system.",
+    "featured": false,
+    "description": "We design interfaces around their users, from wireframes to high-fidelity Figma prototypes. We also create design systems and component libraries, audit UX, and design interfaces that prioritize conversion.",
+    "activities": [
+      "Wireframes",
+      "High-fidelity Figma prototypes",
+      "Design systems",
+      "Component libraries",
+      "UX audits",
+      "Conversion-focused interfaces"
+    ],
+    "technologies": ["Figma"],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["design-only"]
+  },
+  {
+    "slug": "maintenance-support",
+    "title": "Maintenance & Ongoing Support",
+    "summary": "Monthly retainers for bug fixes, security updates, and performance optimization.",
+    "featured": false,
+    "description": "We maintain your application through a monthly retainer. It covers bug fixes, security updates, performance optimization, and priority support.",
+    "activities": ["Bug fixes", "Security updates", "Performance optimization", "Priority support"],
+    "technologies": [],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["after-delivery", "long-term-maintenance", "warranty"]
+  }
+]

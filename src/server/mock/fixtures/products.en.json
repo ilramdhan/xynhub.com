@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "slug": "xyn-hub",
+    "name": "Xyn Hub",
+    "tagline": "One Hub. Infinite Possibilities.",
+    "description": "The parent brand for all XYN products, services, and community.",
+    "status": "active",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn",
+    "name": "XYN",
+    "tagline": "Extend Your Limits.",
+    "description": "Our core business: IT consulting, custom software development, developer talent acquisition, and server and infrastructure management.",
+    "status": "active",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-dev",
+    "name": "Xyn Dev",
+    "tagline": "Build Together. Grow Together.",
+    "description": "A developer community and education platform, with open source projects, coding courses, and bootcamps.",
+    "status": "planned",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-erp",
+    "name": "Xyn ERP",
+    "tagline": "Your Business, Systemized.",
+    "description": "A modular ERP for Indonesian businesses, covering HR, finance, inventory, operations, and procurement in one platform.",
+    "status": "planned",
+    "waitlistOpen": true
+  },
+  {
+    "slug": "xyn-pos",
+    "name": "Xyn POS",
+    "tagline": "Sell More. Manage Less.",
+    "description": "A point of sale system for Indonesian SMEs, retail stores, and F&B, with optional Xyn ERP integration.",
+    "status": "planned",
+    "waitlistOpen": true
+  },
+  {
+    "slug": "xyn-design",
+    "name": "Xyn Design",
+    "tagline": "Design That Works. Design That Lasts.",
+    "description": "A design studio for UI/UX, brand identity, graphic design, digital products, and motion design.",
+    "status": "planned",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-academy",
+    "name": "Xyn Academy",
+    "tagline": "Learn. Build. Launch.",
+    "description": "Formal tech education: structured developer bootcamps, corporate training, and professional certifications.",
+    "status": "future",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-cloud",
+    "name": "Xyn Cloud",
+    "tagline": "Infrastructure, Simplified.",
+    "description": "Managed cloud and hosting: VPS, Kubernetes hosting, managed PostgreSQL, and CDN.",
+    "status": "future",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-architect",
+    "name": "Xyn Architect",
+    "tagline": null,
+    "description": "Architecture and spatial design for the property, construction, and urban planning sectors. Still a long-term exploration.",
+    "status": "future",
+    "waitlistOpen": false
+  }
+]

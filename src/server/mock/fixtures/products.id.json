@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "slug": "xyn-hub",
+    "name": "Xyn Hub",
+    "tagline": "Satu Hub. Kemungkinan Tak Terbatas.",
+    "description": "Brand induk yang menaungi semua produk, layanan, dan komunitas XYN.",
+    "status": "active",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn",
+    "name": "XYN",
+    "tagline": "Perluas Batas Anda.",
+    "description": "Bisnis inti kami: konsultasi IT, pengembangan software custom, pencarian talenta developer, serta pengelolaan server dan infrastruktur.",
+    "status": "active",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-dev",
+    "name": "Xyn Dev",
+    "tagline": "Bangun Bersama. Tumbuh Bersama.",
+    "description": "Komunitas dan platform edukasi developer, dengan proyek open source, kursus coding, dan bootcamp.",
+    "status": "planned",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-erp",
+    "name": "Xyn ERP",
+    "tagline": "Bisnis Anda, Tersistemasi.",
+    "description": "ERP modular untuk bisnis Indonesia yang mencakup HR, keuangan, inventaris, operasional, dan pengadaan dalam satu platform.",
+    "status": "planned",
+    "waitlistOpen": true
+  },
+  {
+    "slug": "xyn-pos",
+    "name": "Xyn POS",
+    "tagline": "Jual Lebih Banyak. Kelola Lebih Sedikit.",
+    "description": "Sistem point of sale untuk UKM, toko ritel, dan F&B di Indonesia, dengan integrasi opsional ke Xyn ERP.",
+    "status": "planned",
+    "waitlistOpen": true
+  },
+  {
+    "slug": "xyn-design",
+    "name": "Xyn Design",
+    "tagline": "Desain yang Bekerja. Desain yang Bertahan.",
+    "description": "Studio desain untuk UI/UX, identitas merek, desain grafis, produk digital, dan motion design.",
+    "status": "planned",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-academy",
+    "name": "Xyn Academy",
+    "tagline": "Belajar. Bangun. Luncurkan.",
+    "description": "Pendidikan teknologi formal: bootcamp developer terstruktur, pelatihan perusahaan, dan sertifikasi profesional.",
+    "status": "future",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-cloud",
+    "name": "Xyn Cloud",
+    "tagline": "Infrastruktur yang Disederhanakan.",
+    "description": "Cloud dan hosting terkelola: VPS, hosting Kubernetes, PostgreSQL terkelola, dan CDN.",
+    "status": "future",
+    "waitlistOpen": false
+  },
+  {
+    "slug": "xyn-architect",
+    "name": "Xyn Architect",
+    "tagline": null,
+    "description": "Desain arsitektur dan tata ruang untuk sektor properti, konstruksi, dan perencanaan kota. Masih berupa penjajakan jangka panjang.",
+    "status": "future",
+    "waitlistOpen": false
+  }
+]

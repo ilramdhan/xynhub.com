@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "slug": "custom-software",
+    "title": "Pengembangan Software Custom",
+    "summary": "Aplikasi web, mobile, dan enterprise yang dibangun sesuai kebutuhan Anda, dari MVP sampai platform berskala besar.",
+    "featured": true,
+    "description": "Kami membangun aplikasi web, mobile, dan enterprise sesuai kebutuhan Anda. Cakupannya mulai dari MVP sampai platform berskala besar. Arsitekturnya kami rancang dengan memperhatikan performa, skalabilitas, dan kemudahan pemeliharaan jangka panjang.",
+    "activities": [
+      "Aplikasi web",
+      "Aplikasi mobile",
+      "Aplikasi enterprise",
+      "MVP",
+      "Platform berskala besar"
+    ],
+    "technologies": ["Laravel", "Golang", "Next.js", "React Native", "PostgreSQL"],
+    "relatedCaseStudySlugs": [
+      "semi-erp-manufacturing",
+      "retail-pos",
+      "industrial-cmms",
+      "personal-finance-app",
+      "golang-grpc-platform"
+    ],
+    "relatedFaqIds": ["mobile-app", "erp-system", "project-cost", "code-ownership"]
+  },
+  {
+    "slug": "it-consulting",
+    "title": "Konsultasi IT & Strategi Teknologi",
+    "summary": "Tinjauan arsitektur, evaluasi tech stack, dan studi kelayakan sebelum Anda mengambil keputusan teknologi.",
+    "featured": false,
+    "description": "Kami mendampingi Anda saat mengambil keputusan teknologi. Kami meninjau arsitektur, mengevaluasi tech stack, menguji kelayakan rencana, dan menyusun roadmap teknologinya.",
+    "activities": [
+      "Pendampingan keputusan teknologi",
+      "Tinjauan arsitektur",
+      "Roadmap teknologi",
+      "Evaluasi tech stack",
+      "Studi kelayakan"
+    ],
+    "technologies": [],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["existing-tech-stack", "start-project"]
+  },
+  {
+    "slug": "developer-talent",
+    "title": "Pencarian Talenta Developer",
+    "summary": "Kami mencari dan menyeleksi developer untuk Anda rekrut, atau untuk bergabung ke tim Anda lewat augmentasi tim.",
+    "featured": false,
+    "description": "Kami mencari, menyeleksi, dan mencocokkan developer dengan kebutuhan teknis serta budaya kerja Anda. Anda bisa memilih rekrutmen penuh atau augmentasi tim.",
+    "activities": [
+      "Pencarian kandidat",
+      "Seleksi kandidat",
+      "Pencocokan teknis dan budaya kerja",
+      "Rekrutmen penuh",
+      "Augmentasi tim"
+    ],
+    "technologies": [],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["team-augmentation"]
+  },
+  {
+    "slug": "cloud-infrastructure",
+    "title": "Kubernetes & Infrastruktur Cloud",
+    "summary": "Cluster Kubernetes, pipeline CI/CD, dan monitoring dengan Grafana, Prometheus, dan Loki.",
+    "featured": true,
+    "description": "Kami menyiapkan cluster Kubernetes, pipeline CI/CD dengan ArgoCD dan GitHub Actions, serta monitoring dengan Grafana, Prometheus, dan Loki. Kami juga mengoptimalkan biaya cloud dan mengelola infrastruktur Anda.",
+    "activities": [
+      "Setup cluster Kubernetes",
+      "Pipeline CI/CD",
+      "Monitoring stack",
+      "Optimasi biaya cloud",
+      "Pengelolaan infrastruktur"
+    ],
+    "technologies": ["Kubernetes", "ArgoCD", "GitHub Actions", "Grafana", "Prometheus", "Loki"],
+    "relatedCaseStudySlugs": ["kubernetes-monitoring", "golang-grpc-platform"],
+    "relatedFaqIds": ["technologies-used", "existing-tech-stack"]
+  },
+  {
+    "slug": "product-design",
+    "title": "Desain UI/UX & Produk",
+    "summary": "Desain antarmuka dari wireframe sampai prototipe Figma high-fidelity, lengkap dengan design system.",
+    "featured": false,
+    "description": "Kami merancang antarmuka yang berpusat pada pengguna, dari wireframe sampai prototipe Figma high-fidelity. Kami juga menyusun design system dan component library, mengaudit UX, dan merancang antarmuka yang mengutamakan konversi.",
+    "activities": [
+      "Wireframe",
+      "Prototipe Figma high-fidelity",
+      "Design system",
+      "Component library",
+      "Audit UX",
+      "Antarmuka untuk konversi"
+    ],
+    "technologies": ["Figma"],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["design-only"]
+  },
+  {
+    "slug": "maintenance-support",
+    "title": "Pemeliharaan & Dukungan",
+    "summary": "Retainer bulanan untuk perbaikan bug, pembaruan keamanan, dan optimasi performa.",
+    "featured": false,
+    "description": "Kami memelihara aplikasi Anda lewat paket retainer bulanan. Paketnya mencakup perbaikan bug, pembaruan keamanan, optimasi performa, dan dukungan prioritas.",
+    "activities": [
+      "Perbaikan bug",
+      "Pembaruan keamanan",
+      "Optimasi performa",
+      "Dukungan prioritas"
+    ],
+    "technologies": [],
+    "relatedCaseStudySlugs": [],
+    "relatedFaqIds": ["after-delivery", "long-term-maintenance", "warranty"]
+  }
+]
