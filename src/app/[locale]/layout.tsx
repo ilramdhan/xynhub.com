@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
+import { fontVariables } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -18,7 +19,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={fontVariables}>
       <body>{children}</body>
     </html>
   );

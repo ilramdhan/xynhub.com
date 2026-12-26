@@ -6,7 +6,7 @@ export default function HomePage() {
 
   return (
     <main>
-      <h1>{t("title")}</h1>
+      <h1 className="text-display">{t("title")}</h1>
     </main>
   );
 }
