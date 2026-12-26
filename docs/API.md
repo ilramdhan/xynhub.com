@@ -20,9 +20,9 @@ Semua panggilan lewat satu fungsi `apiFetch` di `src/server/api/client.ts`.
 | `API_BASE_URL` | Perilaku |
 | --- | --- |
 | Kosong | `Request` diteruskan ke `handleMock(request)`, yang mengembalikan `Response` dari fixture |
-| Terisi | `Request` yang sama dikirim lewat `fetch` dengan timeout, retry, dan circuit breaker |
+| Terisi | Permintaan yang sama dikirim lewat `fetch` dengan timeout, retry, dan circuit breaker |
 
-Kedua jalur memakai `Request` dan `Response` standar, serta validasi Zod yang sama. Mengganti mock dengan backend asli cukup lewat env, tanpa mengubah halaman.
+Kedua jalur memakai URL, header, body, dan validasi Zod yang sama. Jalur jaringan memanggil `fetch(url, init)`, bukan `fetch(request)`, karena Next men-dedupe `GET` saat render dan retry akan menerima kegagalan pertama lagi. Mengganti mock dengan backend asli cukup lewat env, tanpa mengubah halaman.
 
 Mode asli tidak pernah diam-diam kembali ke mock. Jika backend gagal saat revalidasi, Next tetap menyajikan halaman terakhir yang berhasil. Jika gagal saat build, build ikut gagal.
 
@@ -63,7 +63,7 @@ Sukses: `{ "data": ... }`, ditambah `meta.nextCursor` pada daftar berhalaman. Ga
 | 500 | `internal_error` | Kesalahan tak terduga, tanpa detail internal |
 | 503 | `unavailable` | Dependensi mati atau circuit terbuka |
 
-UI menerjemahkan `code`. `title` dan `detail` tidak pernah ditampilkan ke pengunjung.
+`code` harus cocok dengan status di tabel. Next mengabaikan problem yang tidak cocok, dan `404` tanpa problem yang sah dianggap error, bukan konten yang hilang, agar halaman terakhir tetap tampil. Respons lebih dari 5 MB ditolak. Untuk `GET` yang di-cache, Next sudah membaca seluruh isinya sebelum batas itu diperiksa. UI menerjemahkan `code`. `title` dan `detail` tidak pernah ditampilkan ke pengunjung.
 
 ## Endpoint publik Next
 

@@ -1,0 +1,75 @@
+import { z } from "zod";
+
+// next.config.ts imports this file by relative path, so no `server-only` and no `@/` alias here.
+
+// https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+const TURNSTILE_TEST_SECRET = /^[123]x0+AA$/;
+
+// Without `abort` the refinements below would run on an invalid URL and throw an error that holds it.
+const httpUrl = z.url({ protocol: /^https?$/, abort: true });
+
+const schema = z
+  .object({
+    APP_ENV: z.enum(["local", "test", "preview", "production"]),
+    SITE_URL: httpUrl.refine((value) => new URL(value).origin === value, {
+      message: "Must be an origin without a path or trailing slash",
+    }),
+    API_BASE_URL: httpUrl
+      .refine(
+        (value) => {
+          const { username, password } = new URL(value);
+          // URL.search and URL.hash are empty for a bare trailing "?" or "#".
+          return !(username || password || /[?#]/.test(value));
+        },
+        { message: "Must not contain credentials, a query or a fragment" },
+      )
+      .transform((value) => value.replace(/\/+$/, ""))
+      .optional(),
+    // An invalid header value would make fetch throw an error that quotes the token.
+    API_TOKEN: z
+      .string()
+      .regex(/^[\x21-\x7e]+$/, { message: "Must be printable ASCII without spaces" })
+      .optional(),
+    ALLOW_MOCK_WRITES: z
+      .enum(["true", "false"])
+      .optional()
+      .transform((value) => value === "true"),
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string(),
+    TURNSTILE_SECRET_KEY: z.string(),
+    UPSTASH_REDIS_REST_URL: httpUrl.optional(),
+    UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+    CLIENT_IP_SOURCE: z.enum(["vercel", "cloudflare", "none"]),
+    NEXT_PUBLIC_GA_ID: z.string().optional(),
+    VERCEL_ENV: z.string().optional(),
+  })
+  .superRefine((env, ctx) => {
+    const reject = (name: keyof typeof env, message: string) =>
+      ctx.addIssue({ code: "custom", path: [name], message });
+
+    if (env.API_BASE_URL && !env.API_TOKEN) {
+      reject("API_TOKEN", "Required when API_BASE_URL is set");
+    }
+    if (!env.UPSTASH_REDIS_REST_URL !== !env.UPSTASH_REDIS_REST_TOKEN) {
+      reject("UPSTASH_REDIS_REST_URL", "Set together with UPSTASH_REDIS_REST_TOKEN");
+    }
+    if (env.APP_ENV === "production") {
+      if (env.ALLOW_MOCK_WRITES) reject("ALLOW_MOCK_WRITES", "Not allowed in production");
+      if (TURNSTILE_TEST_SECRET.test(env.TURNSTILE_SECRET_KEY)) {
+        reject("TURNSTILE_SECRET_KEY", "Test secrets are not allowed in production");
+      }
+    } else if (env.VERCEL_ENV === "production") {
+      reject("APP_ENV", "Must be production when VERCEL_ENV is production");
+    }
+  });
+
+/** Errors name the variables, never their values. */
+export function parseEnv(source: Record<string, string | undefined>) {
+  const result = schema.safeParse(
+    Object.fromEntries(Object.entries(source).filter(([, value]) => value !== "")),
+  );
+  if (result.success) return result.data;
+  const lines = result.error.issues.map((issue) => `- ${issue.path.join(".")}: ${issue.message}`);
+  throw new Error(`Invalid environment variables\n${lines.join("\n")}`);
+}
+
+export const env = parseEnv(process.env);
