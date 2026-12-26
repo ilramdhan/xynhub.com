@@ -245,7 +245,15 @@
       "extended": "Extended berarti melampaui batas dan bisa diperluas sesuai kebutuhan.",
       "synaptic": "Synaptic berasal dari sinaps, titik sambung antar neuron. XYN menyambungkan bisnis, teknologi, dan manusia dengan cara serupa.",
       "combined": "Gabungan keduanya berarti jaringan koneksi yang diperluas untuk mengubah ide menjadi kenyataan.",
-      "diagram": "Diagram arti nama XYN: bisnis dan teknologi tersambung melewati celah sinaps"
+      "diagram": "Diagram arti nama XYN: bisnis, teknologi, dan manusia tersambung ke XYN",
+      "diagramText": "Lihat diagram sebagai teks",
+      "diagramParts": "Yang disambungkan {system}:",
+      "nodes": {
+        "business": "Bisnis",
+        "technology": "Teknologi",
+        "people": "Manusia",
+        "xyn": "XYN"
+      }
     },
     "vision": {
       "title": "Visi",
@@ -287,7 +295,7 @@
   },
   "ecosystem": {
     "title": "Xyn Hub",
-    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami rencanakan. Setiap nama di bawah ditandai aktif, direncanakan, atau masa depan.",
+    "intro": "Xyn Hub adalah induk untuk XYN dan produk yang kami rencanakan.",
     "status": {
       "active": "Aktif",
       "planned": "Direncanakan",
@@ -295,8 +303,15 @@
     },
     "waitlist": {
       "title": "Waitlist Xyn ERP dan Xyn POS",
-      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Tinggalkan email bila Anda ingin dikabari."
-    }
+      "body": "Keduanya masih direncanakan dan belum punya tanggal rilis atau harga. Kirim email kepada kami bila Anda ingin dikabari.",
+      "action": "Kirim Email Minat",
+      "subject": "Waitlist Xyn ERP dan Xyn POS"
+    },
+    "unavailable": {
+      "planned": "Produk di kelompok ini belum tersedia. Kami masih merencanakannya.",
+      "future": "Produk di kelompok ini belum tersedia. Kami menempatkannya untuk masa depan."
+    },
+    "viewServices": "Lihat layanan XYN"
   },
   "insights": {
     "title": "Insight",

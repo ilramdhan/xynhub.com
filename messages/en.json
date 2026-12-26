@@ -245,7 +245,15 @@
       "extended": "Extended means going beyond limits, and being extensible by design.",
       "synaptic": "Synaptic comes from synapse, the connection point between neurons. XYN connects businesses, technology, and people in the same way.",
       "combined": "Together they mean an extended network of connections that turns ideas into reality.",
-      "diagram": "Diagram of the XYN name: business and technology connected across a synapse gap"
+      "diagram": "Diagram of the XYN name: business, technology, and people connected to XYN",
+      "diagramText": "View the diagram as text",
+      "diagramParts": "Connected by {system}:",
+      "nodes": {
+        "business": "Business",
+        "technology": "Technology",
+        "people": "People",
+        "xyn": "XYN"
+      }
     },
     "vision": {
       "title": "Vision",
@@ -287,7 +295,7 @@
   },
   "ecosystem": {
     "title": "Xyn Hub",
-    "intro": "Xyn Hub is the parent brand for XYN and the products we plan. Each name below is marked active, planned, or future.",
+    "intro": "Xyn Hub is the parent brand for XYN and the products we plan.",
     "status": {
       "active": "Active",
       "planned": "Planned",
@@ -295,8 +303,15 @@
     },
     "waitlist": {
       "title": "Xyn ERP and Xyn POS waitlist",
-      "body": "Both are still planned, with no release date or price yet. Leave your email if you want to hear from us."
-    }
+      "body": "Both are still planned, with no release date or price yet. Send us an email if you want to hear from us.",
+      "action": "Email Us Your Interest",
+      "subject": "Xyn ERP and Xyn POS waitlist"
+    },
+    "unavailable": {
+      "planned": "The products in this group are not available yet. We are still planning them.",
+      "future": "The products in this group are not available yet. We have set them for the future."
+    },
+    "viewServices": "View XYN services"
   },
   "insights": {
     "title": "Insights",
