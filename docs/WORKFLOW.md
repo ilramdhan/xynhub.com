@@ -29,14 +29,28 @@ User sudah mengizinkan Fable untuk task yang ditandai. Orchestrator langsung mem
 
 ## Urutan satu sesi
 
-1. **Orientasi.** Baca `docs/STATE.md`, bagian fase aktif di `docs/PLAN.md`, dan `git status`. Jika ada perubahan yang belum di-commit dan tidak dijelaskan STATE, tanya user. Catat base untuk review di STATE: hash `HEAD`, atau hash tree kosong `4b825dc642cb6eb9a060e54bf8d69288fbee4904` bila repo belum punya commit.
+1. **Orientasi.** Baca `docs/STATE.md`, tabel wave dan task wave aktif di `docs/PLAN.md`, dan `git status`. Jika ada perubahan yang belum di-commit dan tidak dijelaskan STATE, tanya user. Buat branch `wave/<nomor>` dari `main` terbaru dan catat hash awalnya di STATE sebagai base review.
 2. **Baseline.** Jalankan `pnpm check` (setelah P0). Jika merah sebelum Anda mulai, itu yang diperbaiki dulu.
-3. **Kerjakan.** Kirim satu implementer per task. Paralel hanya jika kolom "File" pada kedua task tidak beririsan.
+3. **Kerjakan.** Kirim satu implementer per task, paralel sesuai wave. Ikuti bagian "Menjalankan paralel".
 4. **Verifikasi.** Orchestrator menjalankan sendiri verifikasi pada task. Laporan sub-agent bukan bukti.
-5. **Review.** Satu reviewer untuk setiap task yang mengubah tampilan dan setiap task bertanda **keamanan**. Task lain direview bersama, sekali per fase. Jalankan `git add -N .` dulu agar file baru terlihat di diff. Beri reviewer diff dan teks task, bukan pendapat Anda.
+5. **Review.** Satu reviewer untuk setiap task yang mengubah tampilan dan setiap task bertanda **keamanan**. Task lain direview bersama, sekali per wave. Jalankan `git add -N .` dulu agar file baru terlihat di diff. Beri reviewer diff dan teks task, bukan pendapat Anda.
 6. **Perbaiki** temuan yang terbukti, lalu verifikasi ulang.
 7. **Catat.** Perbarui `docs/STATE.md` setiap task selesai, bukan di akhir sesi. Keputusan baru masuk `docs/DECISIONS.md`.
-8. **Berhenti di akhir fase.** Laporkan hasil dan tunggu user. Satu fase per sesi adalah ukuran normal.
+8. **Tutup wave.** Bila user mengizinkan push, buka satu pull request per wave dan merge setelah `ci-ok` hijau. Laporkan hasil, lalu berhenti.
+
+## Menjalankan paralel
+
+Satu terminal per wave. Paralel terjadi lewat sub-agent, bukan lewat beberapa sesi Claude di folder yang sama.
+
+1. Orchestrator memasang dependency satu wave, lalu commit di branch wave. Hash commit itu menjadi `<base>`.
+2. Kirim implementer dalam satu pesan, masing-masing dengan `isolation: "worktree"`. Maksimal tiga sekaligus.
+3. Tambahkan ke brief: "Pastikan `git rev-parse HEAD` sama dengan `<base>`. Bila berbeda, jalankan `git reset --hard <base>` di worktree ini saja. Jalankan `pnpm install --frozen-lockfile`. Pakai port `<port>`. Commit hasil di branch worktree dan laporkan nama branch serta hash-nya."
+4. Beri port berbeda untuk setiap implementer, misalnya 3101, 3102, 3103.
+5. `tmp-dir/` tidak ada di worktree. Beri path absolut dari checkout utama.
+6. Orchestrator merge satu per satu ke branch wave dan menjalankan verifikasi setelah setiap merge. Konflik diselesaikan orchestrator.
+7. Hapus worktree setelah hasilnya masuk. Hapus hanya worktree yang dibuat sesi ini.
+
+Task tunggal atau berurutan dikerjakan langsung di branch wave tanpa worktree.
 
 ## Template brief implementer
 
@@ -48,7 +62,7 @@ Skill yang dipakai: <nama>. Jika skill bertentangan dengan DESIGN.md, ikuti DESI
 
 Keadaan sekarang: <file relevan yang sudah ada dan keputusan yang belum tertulis di dokumen>
 Boleh diubah: <daftar file dari task>
-Jangan: menambah dependency, mengubah kontrak API, commit, atau mengerjakan task lain.
+Jangan: menambah dependency, mengubah kontrak API, mengubah docs/STATE.md, push, atau mengerjakan task lain. Commit hanya bila Anda bekerja di worktree.
 
 Selesai jika: <kriteria dari task>
 Verifikasi yang harus dijalankan: <perintah dari task>

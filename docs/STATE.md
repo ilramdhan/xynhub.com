@@ -2,7 +2,7 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Fase aktif:** P0
+**Wave aktif:** W1
 **Task berikutnya:** P0-1
 **Terakhir diperbarui:** 2026-12-26
 
@@ -23,6 +23,24 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Belum | |
 
+## Wave
+
+| Wave | Status |
+| --- | --- |
+| W1 | Belum |
+| W2 | Belum |
+| W3 | Belum |
+| W4 | Belum |
+| W5 | Belum |
+| W6 | Belum |
+| W7 | Belum |
+| W8 | Belum |
+| W9 | Belum |
+| W10 | Belum |
+| W11 | Belum |
+| W12 | Belum |
+| W13 | Belum |
+
 ## Menunggu user
 
 Tidak menghalangi P0 sampai P5, kecuali disebutkan.
@@ -39,12 +57,12 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | U8 | Screenshot proyek yang boleh dipublikasikan | P7 | Diagram modul sistem |
 | U9 | ID Google Analytics 4 | P6 | Analitik mati, tanpa banner |
 | U11 | Menyetujui isi layanan dan diagram studi kasus | Akhir P2-2 | Tidak ada, P3-0 menunggu |
-| U10 | URL repo GitHub, publik atau privat, dan paketnya | P0-4 | CI ditulis dan diuji lokal saja |
 
 ## Log
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · persiapan · 34 task disusun menjadi 13 wave. User memilih repo tetap publik dan mengizinkan push `main` pertama
 - 2026-12-26 · persiapan · commit awal di `main`, belum di-push
 - 2026-12-26 · persiapan · 15 temuan audit dokumen dan 3 catatan ringan diperbaiki · lint OpenAPI dan pemeriksaan silang dokumen
 - 2026-12-26 · persiapan · DESIGN direvisi dengan skill desain, 10 skill ditambahkan ke repo · belum ada UI yang bisa diuji

@@ -1,6 +1,6 @@
 # Rencana
 
-Kerjakan berurutan menurut fase. Satu fase satu sesi. Cara menjalankannya ada di `docs/WORKFLOW.md`.
+Kerjakan menurut wave di bawah, satu wave satu sesi. Cara menjalankannya ada di `docs/WORKFLOW.md`.
 
 Tanda task: **langsung** dikerjakan orchestrator, **berat** memakai model sesi, **keamanan** mendapat review khusus, **fable** dikerjakan sub-agent Fable, **review fable** diperiksa sub-agent Fable. Parameter persisnya ada di WORKFLOW. Task tanpa tanda dikerjakan sub-agent `sonnet`.
 
@@ -10,13 +10,47 @@ Tanda task: **langsung** dikerjakan orchestrator, **berat** memakai model sesi, 
 | P1 | Token, komponen dasar, header dan footer, dua bahasa | P0 |
 | P2 | Kontrak, mock, dan seluruh konten | P0 |
 | P3 | Semua halaman lengkap tanpa animasi besar | P1, P2 |
-| P4 | Form dan seluruh proteksinya | P2, P3-6 |
-| P5 | Motion dan hero 3D | P3 |
+| P4 | Form dan seluruh proteksinya | P2. P4-3 juga butuh P3-4 dan P3-6 |
+| P5 | Motion dan hero 3D | P1 dan halaman yang dianimasikan |
 | P6 | Header keamanan, Docker, CD, analitik | P4 |
 | P7 | QA menyeluruh dan rilis | P5, P6 |
 | P8 | Paket serah terima untuk sesi backend | P4 |
 
-Animasi sengaja setelah halaman selesai. Dengan begitu konten terbukti utuh tanpa gerak, dan biaya performa animasi bisa diukur.
+Animasi sebuah halaman sengaja dikerjakan setelah halaman itu selesai. Dengan begitu konten terbukti utuh tanpa gerak, dan biaya performa animasi bisa diukur.
+
+## Wave dan prioritas
+
+Fase mengelompokkan isi, wave menentukan urutan kerja. Satu wave satu sesi. Task dalam satu wave berjalan paralel, kecuali dihubungkan dengan →. Wave berikutnya dimulai setelah wave sebelumnya masuk `main`.
+
+| Wave | Task | Prioritas | Berhenti untuk user |
+| --- | --- | --- | --- |
+| W1 | P0-1 → P0-2 → P0-3 → P0-4 | Kritis | Izin mengubah pengaturan GitHub |
+| W2 | P1-1, P1-2, P2-1 | Kritis | - |
+| W3 | P1-3, P2-2, P4-1 | Kritis | Setujui isi layanan dan diagram |
+| W4 | P1-4 → P2-3, bersamaan dengan P4-2 | Kritis | - |
+| W5 | P3-0, P8-1 | P3-0 kritis, P8-1 rendah | Pilih arah visual |
+| W6 | P3-1, P5-1 | P3-1 kritis, P5-1 sedang | Nilai beranda |
+| W7 | P3-2, P3-3, P3-6 | Tinggi | - |
+| W8 | P3-4, P3-5, P5-3 | Tinggi | - |
+| W9 | P4-3, P5-2, P6-2 | P4-3 kritis, lainnya sedang | - |
+| W10 | P5-4, P6-1 | P6-1 kritis, P5-4 sedang | - |
+| W11 | P3-7, P6-4 | P3-7 tinggi, P6-4 rendah | ID GA4, boleh menyusul |
+| W12 | P6-3 | Kritis | Akses Vercel, Cloudflare, Upstash, Turnstile |
+| W13 | P7-1 → P7-2 → P7-3 | Kritis | Logo, izin nama klien, izin rilis |
+
+P6-5 di luar wave, hanya bila jalur server dipilih. Bila waktu terbatas, tunda yang rendah dulu, lalu yang sedang. Task kritis tidak boleh dilewati.
+
+File bersama punya satu pemilik per wave:
+
+| File | Aturan |
+| --- | --- |
+| `package.json`, `pnpm-lock.yaml` | Hanya orchestrator, sebelum dispatch. Pasang semua dependency dan script satu wave sekaligus |
+| `docs/*` | Hanya orchestrator, kecuali dokumen yang memang hasil task |
+| `src/app/[locale]/layout.tsx` | W2 milik P1-2. Font dari P1-1 dipasang orchestrator setelah merge |
+| `messages/*.json` | W4 berurutan. Mulai W7, tiap task hanya mengubah namespace halamannya |
+| `next.config.ts` | W2 P1-2, W9 P6-2, W10 P6-1, W11 P6-4 |
+| `.github/workflows/ci.yml` | W2 P2-1, W9 P6-2, W13 P7-2 |
+| `src/app/[locale]/dev/**` | W3 P1-3, W6 P5-1 (`dev/motion`, penjaga `APP_ENV` yang sama), W7 P3-6 |
 
 ---
 
@@ -63,11 +97,11 @@ Animasi sengaja setelah halaman selesai. Dengan begitu konten terbukti utuh tanp
 
 ### P0-4. Pengaturan GitHub · langsung
 
-- **Butuh user:** U10 · **Baca:** CICD (gerbang rilis)
+- **Butuh user:** izin mengubah pengaturan · **Baca:** CICD (gerbang rilis)
 - **File:** `docs/STATE.md`
-- **Langkah:** dengan izin eksplisit, hubungkan remote, push, lalu atur squash merge saja, hapus branch otomatis, izin token default read-only, secret scanning bila tersedia, dan ruleset `main` yang mewajibkan `ci-ok` bila paketnya mendukung.
+- **Langkah:** repo `ilramdhan/xynhub.com` publik dan sudah menjadi `origin`. Dengan izin eksplisit, merge W1, lalu atur squash merge saja, hapus branch otomatis, izin token default read-only, secret scanning bila tersedia, dan ruleset `main` yang mewajibkan `ci-ok` bila paketnya mendukung.
 - **Selesai jika:** push langsung ke `main` ditolak, atau keterbatasannya tercatat di STATE.
-- **Verifikasi:** `gh api` membaca kembali setiap pengaturan. Task ini tidak menghalangi P1.
+- **Verifikasi:** `gh api` membaca kembali setiap pengaturan. Mulai W2, semua perubahan masuk lewat pull request.
 
 ---
 
@@ -125,7 +159,7 @@ Animasi sengaja setelah halaman selesai. Dengan begitu konten terbukti utuh tanp
 
 ## P2. Kontrak, mock, dan konten
 
-P2-1 lebih dulu. P2-2 dan P2-3 boleh paralel.
+P2-1 lebih dulu. P2-3 menunggu P1-4 karena keduanya mengubah `messages/`.
 
 ### P2-1. Generator dan klien API · berat, keamanan
 
@@ -163,7 +197,7 @@ P2-1 lebih dulu. P2-2 dan P2-3 boleh paralel.
 
 ## P3. Halaman
 
-P3-0 dan P3-1 lebih dulu karena menetapkan pola visual. Setelah disetujui user, P3-2 sampai P3-6 boleh paralel. Komponen bersama baru dibuat oleh orchestrator, bukan oleh dua sub-agent sekaligus.
+P3-0 dan P3-1 lebih dulu karena menetapkan pola visual. Setelah disetujui user, sisanya mengikuti wave. Komponen bersama baru dibuat oleh orchestrator, bukan oleh dua sub-agent sekaligus.
 
 Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman detail, dan lolos pemeriksaan UI dan gerbang anti-slop di WORKFLOW, serta axe tanpa pelanggaran serius.
 
@@ -258,7 +292,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 
 ### P4-3. Form di client
 
-- **Bergantung:** P4-2, P3-6 · **Skill:** `emil-design-eng`, `shadcn`, `vercel-react-best-practices`
+- **Bergantung:** P4-2, P3-4, P3-6 · **Skill:** `emil-design-eng`, `shadcn`, `vercel-react-best-practices`
 - **File:** `src/components/forms/*`
 - **Langkah:**
   1. Validasi saat blur dan submit. Fokus pindah ke field pertama yang salah.
@@ -340,7 +374,7 @@ Semua task mengikuti bagian Gerak di DESIGN dan tahap 4 di WORKFLOW. Setelah tia
 
 ### P6-3. Vercel, Cloudflare, dan CD · langsung, keamanan
 
-- **Butuh user:** U5, U10 · **Baca:** CICD (Vercel, gerbang rilis), SECURITY
+- **Butuh user:** U5 · **Baca:** CICD (Vercel, gerbang rilis), SECURITY
 - **File:** `docs/DEPLOYMENT.md`, `.github/workflows/{smoke,scheduled}.yml`
 - **Langkah:**
   1. Runbook dua jalur: env per environment termasuk `APP_ENV` dan Corepack, DNS, firewall, rate limit, widget Turnstile, rollback, dan rotasi secret.

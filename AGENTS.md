@@ -8,7 +8,7 @@ Website marketing dwibahasa (ID/EN) untuk XYN (Extended Synaptic), software hous
 | --- | --- | --- |
 | 1 | `docs/STATE.md` | Selalu. Posisi terakhir dan task berikutnya |
 | 2 | `docs/WORKFLOW.md` | Selalu. Cara sesi berjalan |
-| 3 | Task terkait di `docs/PLAN.md` | Selalu. Hanya fase yang aktif |
+| 3 | Task terkait di `docs/PLAN.md` | Selalu. Tabel wave dan task wave aktif saja |
 | 4 | `DESIGN.md`, `PRODUCT.md`, dan jalur desain UI di `docs/WORKFLOW.md` | Setiap menyentuh UI atau animasi |
 | 5 | `docs/CONTENT.md` | Setiap menulis atau memindahkan copy |
 | 6 | `docs/ARCHITECTURE.md` | Setiap menambah file, dependency, atau alur data |

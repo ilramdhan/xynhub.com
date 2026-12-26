@@ -23,7 +23,7 @@ Website XYN (Extended Synaptic), software house dan konsultan IT di Surakarta, I
 
 ## Memulai dengan Claude Code
 
-Buka sesi baru di root repo, lalu ketik `/next-task`. Satu sesi mengerjakan satu fase.
+Buka sesi baru di root repo, lalu ketik `/next-task`. Satu sesi mengerjakan satu wave, urutannya di [docs/PLAN.md](docs/PLAN.md).
 
 Folder `tmp-dir/` berisi dokumen brand internal dan tidak masuk git. Simpan salinannya di tempat lain.
 
