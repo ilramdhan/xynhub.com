@@ -57,6 +57,10 @@ const schema = z
       if (TURNSTILE_TEST_SECRET.test(env.TURNSTILE_SECRET_KEY)) {
         reject("TURNSTILE_SECRET_KEY", "Test secrets are not allowed in production");
       }
+      // Serverless instances do not share memory, so the in-memory limit would not hold there.
+      if (env.CLIENT_IP_SOURCE === "vercel" && !env.UPSTASH_REDIS_REST_URL) {
+        reject("UPSTASH_REDIS_REST_URL", "Required in production on Vercel");
+      }
     } else if (env.VERCEL_ENV === "production") {
       reject("APP_ENV", "Must be production when VERCEL_ENV is production");
     }
