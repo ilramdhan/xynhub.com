@@ -21,6 +21,18 @@ Motif ini bukan logo. Saat logo asli tersedia (U1), cocokkan bentuknya dan minta
 
 Keberanian desain dihabiskan di hero dan di `CtaBand` berlatar biru penuh. Selebihnya sengaja tenang.
 
+### Komposisi beranda
+
+Arah "celah sebagai panggung", dipilih di P3-0 (D-31). Acuan untuk P3-1:
+
+| Bagian | Komposisi |
+| --- | --- |
+| Hero | Teks rata kiri di atas. Di bawahnya panggung selebar viewport berisi dua chevron yang terpotong tepi layar, celah di tengah, dan tiga butir sinyal. Teks dan bentuk tidak pernah berbagi ruang. H1 dan kedua CTA terlihat tanpa scroll di 1440x900 dan 390x844 |
+| Chevron | Lengannya memanjang melewati tepi layar, supaya ujung luarnya tidak terlihat saat celah menutup. Susunan sempit dipakai di bawah 1024px, karena susunan lebar terpotong menjadi dua segitiga di tablet |
+| Layanan | Dua layanan utama sebagai panel `surface` dengan lebar 7 banding 5, masing-masing dengan satu studi kasus dan peran founder. Daftar aktivitas hanya ada di halaman detail. Empat layanan lain berupa baris teks |
+| Studi kasus | Latar `surface`. Urutan slide: judul, konteks dan peran founder, ringkasan, diagram, lalu paling banyak dua kalimat dampak. Slide berikutnya mengintip |
+| Diagram | Modul di kiri, sistem di kanan, garis `link` mengipas melewati celah. Relasi antarmodul memakai garis `foreground` berpanah. Di layar sempit modul ditumpuk di atas sistem |
+
 ### Ciri AI slop yang dilarang
 
 Ditemukan oleh skill desain dan berlaku di semua halaman:
@@ -234,7 +246,7 @@ Sengaja tidak dipakai:
 
 - Dua chevron ekstrusi tebal bertepi halus, saling berhadapan pada ujungnya. Kiri warna `foreground`, kanan `primary`. Material matte, satu cahaya utama dan satu cahaya lembut, bayangan dihitung di shader sederhana atau tidak ada.
 - Keadaan awal: ada celah yang jelas. Paling banyak 200 butir sinyal (`InstancedMesh`) bergerak dari kiri dan sebagian menyeberang.
-- Scroll 0 sampai 100% hero: celah menutup hingga membentuk X, lalu satu pulsa melewatinya. Scroll balik mengembalikannya.
+- Celah menutup hingga membentuk X, lalu satu pulsa melewatinya. Keduanya selesai paling lambat pada 70% scroll hero, karena setelah itu titik tengah X lewat di bawah header. Scroll balik mengembalikannya.
 - Pointer menggeser kamera maks 3 derajat dengan peredaman.
 - Anggaran: DPR maks 1.75, 60fps di laptop, 30fps di ponsel menengah. Tanpa post-processing, tekstur, atau model eksternal.
 - Render berhenti saat canvas di luar viewport atau tab tersembunyi. Tombol pause tersedia.

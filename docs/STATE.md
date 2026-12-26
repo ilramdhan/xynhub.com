@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W5
-**Task berikutnya:** P3-0
+**Wave aktif:** W6
+**Task berikutnya:** P3-1 dan P5-1
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** `834b3d9` (branch `wave/5`)
+**Base review:** diisi saat branch `wave/6` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -16,7 +16,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Selesai | |
 | P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
-| P3 Halaman | Belum | |
+| P3 Halaman | Berjalan | P3-0 selesai, arah A |
 | P4 Form dan proteksi | Berjalan | P4-1 dan P4-2 selesai |
 | P5 Motion dan 3D | Belum | |
 | P6 Hardening dan deploy | Belum | |
@@ -31,7 +31,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W2 | Selesai |
 | W3 | Selesai |
 | W4 | Selesai |
-| W5 | Berjalan |
+| W5 | Selesai |
 | W6 | Belum |
 | W7 | Belum |
 | W8 | Belum |
@@ -72,6 +72,10 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
 | P3 | `prefetchPages = false` di `src/config/site.ts` mematikan prefetch ke halaman yang belum ada. Hapus setelah semua halaman tujuan jadi |
 | P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
+| P3-1 | Teks baru yang butuh kunci ID dan EN: "Isi diagram sebagai teks", "Bagian dari {sistem}:", "Hubungan antarbagian:", dan "{A} ke {B}" |
+| P3-1 | Link judul dan "Lihat semua" butuh area sentuh 44px. Focus ring di tepi track geser jangan terpotong. Fokus ke slide lain harus membawanya ke layar, karena Chromium tidak melakukannya sendiri |
+| P3-1 | Slide semi-ERP menyisakan ruang kosong di ponsel, karena tinggi mengikuti slide Kubernetes yang punya 8 modul. Kontak baru muncul lagi di `CtaBand`, jadi periksa jaraknya di 390 |
+| P3-1 | Istilah seperti CMMS, bare server, dan rolling update belum dijelaskan untuk pembaca non-teknis. Usulkan perubahan copy ke user |
 | P3-1 | `proof` pada poin Mengapa XYN bersifat opsional, tiga poin tidak punya bukti |
 | P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
 | P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
@@ -95,6 +99,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-26 · P3-0 · tiga prototipe oleh Fable, arah A dipilih (D-31), lalu diperbaiki sesuai temuan review. Reviewer pertama memberi B skor rubrik 2 poin lebih tinggi, tetapi keduanya menaruh A di urutan pertama · pemeriksaan otomatis A di 5 lebar tanpa masalah, screenshot dilihat. Versi EN dan perbaikan setelah review belum direview ulang
+- 2026-12-26 · tipografi · judul memakai DM Sans 600, Syne dilepas atas permintaan user (D-30) · check, build, 92 e2e, screenshot dilihat
 - 2026-12-26 · P8-1 · `docs/BACKEND_HANDOFF.md` dan suite kontrak HTTP. Uji pembaca menemukan 13 celah dokumen, review menemukan 2 sedang dan 5 rendah. Semua diperbaiki · check, 38 test lulus dan 1 dilewati terhadap mock, 39 lulus lewat `CONTRACT_BASE_URL` ke server sementara, 30 mutasi server tertangkap
 - 2026-12-26 · P2-3 · copy semua halaman, form, error, meta, dan dokumen hukum. Review: 2 tinggi, 9 sedang, dan 10 rendah. Semua diperbaiki kecuali isi hukum yang menunggu U4 · test render ICU, panjang isian terhadap kontrak, dan kelengkapan dokumen hukum
 - 2026-12-26 · P1-4 · header, footer, menu mobile, `PageHeader`, `CtaBand`, 404, dan error. Review: 4 sedang dan 6 rendah. Semua diperbaiki kecuali dua batas 404 dari Next (D-29) · 92 e2e, axe light dan dark, detector tanpa temuan, screenshot dilihat
