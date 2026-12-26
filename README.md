@@ -2,7 +2,7 @@
 
 Website XYN (Extended Synaptic), software house dan konsultan IT di Surakarta, Indonesia. Dwibahasa ID dan EN.
 
-**Status:** persiapan selesai, fondasi repo selesai, halaman belum dibangun. Posisi terbaru ada di [docs/STATE.md](docs/STATE.md).
+**Status:** semua halaman dan kedua form sudah ditulis, belum dirilis. Posisi terbaru ada di [docs/STATE.md](docs/STATE.md).
 
 ## Dokumen
 
