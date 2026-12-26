@@ -2,7 +2,7 @@
 
 Kerjakan menurut wave di bawah, satu wave satu sesi. Cara menjalankannya ada di `docs/WORKFLOW.md`.
 
-Tanda task: **langsung** dikerjakan orchestrator, **berat** memakai model sesi, **keamanan** mendapat review khusus, **fable** dikerjakan sub-agent Fable, **review fable** diperiksa sub-agent Fable. Parameter persisnya ada di WORKFLOW. Task tanpa tanda dikerjakan sub-agent `sonnet`.
+Tanda task: **selesai** sudah masuk `main`, **langsung** dikerjakan orchestrator, **berat** memakai model sesi, **keamanan** mendapat review khusus, **fable** dikerjakan sub-agent Fable, **review fable** diperiksa sub-agent Fable. Parameter persisnya ada di WORKFLOW. Task tanpa tanda dikerjakan sub-agent `sonnet`.
 
 | Fase | Hasil | Bergantung pada |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ File bersama punya satu pemilik per wave:
 
 ## P0. Fondasi repo
 
-### P0-1. Aplikasi Next.js kosong · langsung
+### P0-1. Aplikasi Next.js kosong · langsung · selesai
 
 - **Baca:** ARCHITECTURE (stack, struktur)
 - **File:** `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `.nvmrc`, `.gitignore`, `.env.example` (termasuk `APP_ENV`), `src/app/*`, hapus `src/index.ts`
@@ -70,7 +70,7 @@ File bersama punya satu pemilik per wave:
 - **Selesai jika:** halaman sementara tampil dan TypeScript lulus.
 - **Verifikasi:** hapus `.next` dan `next-env.d.ts`, jalankan `pnpm install --frozen-lockfile && pnpm typecheck && pnpm build`, lalu `git check-ignore tmp-dir .env.local`
 
-### P0-2. Lint, format, dan test · langsung
+### P0-2. Lint, format, dan test · langsung · selesai
 
 - **File:** `eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`, `playwright.config.ts`, `e2e/smoke.spec.ts`, `package.json`
 - **Langkah:**
@@ -82,7 +82,7 @@ File bersama punya satu pemilik per wave:
 - **Selesai jika:** `pnpm check` menjalankan lint, cek format, typecheck, dan test.
 - **Verifikasi:** `pnpm check && pnpm build && pnpm e2e`. Tambahkan import terlarang sementara dan pastikan lint gagal.
 
-### P0-3. CI dasar · berat, keamanan
+### P0-3. CI dasar · berat, keamanan · selesai
 
 - **Baca:** CICD (workflow, job, aturan keamanan, dependency) · **Skill:** `github-actions-hardening`
 - **File:** `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`, `pnpm-workspace.yaml`
@@ -95,7 +95,7 @@ File bersama punya satu pemilik per wave:
 - **Selesai jika:** semua aturan keamanan workflow terpenuhi dan pull request tidak butuh secret.
 - **Verifikasi:** `actionlint` dan `zizmor` lulus lokal (pasang dengan `brew install actionlint zizmor gitleaks`), dan setiap perintah di workflow lulus lokal. Setelah user mengizinkan push, buat satu pull request yang sengaja gagal dan pastikan `ci-ok` merah.
 
-### P0-4. Pengaturan GitHub · langsung
+### P0-4. Pengaturan GitHub · langsung · selesai
 
 - **Butuh user:** izin mengubah pengaturan · **Baca:** CICD (gerbang rilis)
 - **File:** `docs/STATE.md`

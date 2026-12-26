@@ -52,7 +52,7 @@ Analisis statis memakai CodeQL bila repo publik. Untuk repo privat, CodeQL memer
 
 ## Dependency
 
-`.github/dependabot.yml` mingguan untuk npm, GitHub Actions, dan Docker, dengan minor dan patch digabung dalam satu pull request. Tahan versi berikut sampai DECISIONS berubah:
+`.github/dependabot.yml` mingguan untuk npm, GitHub Actions, dan Docker, dengan minor dan patch digabung dalam satu pull request. Versi baru ditahan 7 hari (`cooldown`), kecuali update keamanan. Docker ditambahkan pada P6-2. Tahan versi berikut sampai DECISIONS berubah:
 
 | Paket | Batas | Alasan |
 | --- | --- | --- |
