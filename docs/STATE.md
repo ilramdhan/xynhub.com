@@ -62,17 +62,16 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Task | Catatan |
 | --- | --- |
 | P7-1 | Daftar langkah "Cara kerja" bisa terpotong di 1024x600 bila hanya teks yang diperbesar 200% lewat CSS. Daftar itu dekoratif, isi langkah tetap terbaca di kanan |
+| P7-2 | JS awal `/contact` sekitar 214 KiB gzip, melewati anggaran 200 KB. Sebelum P4-3 sudah 211 KiB, terutama karena Select Radix. Mengganti kedua Select dengan `<select>` bawaan seperti waitlist (D-37) adalah jalan terpendek |
+| Form, uji ditunda | Belum pernah dicoba di browser: Turnstile dengan test key, klik ganda, fokus ke field yang salah, kirim ulang, dan pengumuman pembaca layar. Test-nya ada di `e2e/forms.spec.ts`, `send.test.ts`, dan `lead-schema.test.ts` |
+| Form | Bila script Turnstile gagal dimuat, tidak ada tombol muat ulang. Pengunjung diarahkan ke WhatsApp dan email |
 | P6-2, uji ditunda | Belum dijalankan: container sehat, matikan satu replika saat ada request (`kill` dan `stop`), `POST` yang sedang berjalan saat dihentikan, revalidasi di filesystem read-only (lebih dari 1 jam), env tidak valid menjadi `unhealthy`, dan e2e terhadap container. Langkah menyalakannya ada di README, uji failover ada di job `docker` pada `ci.yml`. `playwright.config.ts` selalu menjalankan server sendiri, jadi e2e container butuh config sementara |
 | P6-5 | Jeda antar replika saat deploy bergilir harus lebih dari 10 detik (`fail_duration` di Caddyfile). Tunnel diarahkan ke `http://caddy:8080` |
-| W9 berjalan | Pekerjaan yang belum digabungkan ada di worktree `.claude/worktrees/`: P4-3 di `agent-a48e10db659d8777c`. Jangan hapus worktree itu. Isinya belum diperiksa orchestrator |
-| P4-3 | Tombol loading memakai `aria-disabled aria-busy`, jadi handler harus menolak kirim ganda. Validasi Select lewat `onOpenChange(false)`, bukan `onBlur`. Pesan gagal kirim harus menetap di form, karena toast hilang sendiri |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
 | Halaman dev | `/en/dev/ui` sengaja hanya berbahasa Indonesia, karena alat internal |
 | Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
-| P4-3 | FAQ `xyn-erp-availability` mengarahkan waitlist ke email. Ubah setelah form waitlist aktif |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
-| P4-3 | Form waitlist masuk ke `#waitlist` di `/ecosystem`, menggantikan tombol email. Kembalikan ajakan "waitlist" di `ecosystem.waitlist.body` dan `meta.ecosystem.description` |
 | P5-4 | Progres baca, garis diagram Tentang, dan kartu bertumpuk Ekosistem belum dipasang |
 | P3-7 | Test noindex dokumen hukum belum bermakna, karena layout memberi noindex ke semua halaman. Setelah default layout diubah, pastikan test itu gagal bila `robots` di `legal/[doc]` dihapus |
 | Artikel | Gambar Markdown hanya menampilkan `alt`. Judul catatan kaki GFM masih "Footnotes" di ID. Indeks membaca halaman pertama API saja |
@@ -81,10 +80,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
 | P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
 | U4 | H1 Privacy ID adalah "Privasi", karena "Kebijakan" terpotong di 320px |
-| P4-3 | Setelah `409`, buat idempotency key baru. `errors.codes.rate_limited` butuh `minutes` dari `Retry-After`. Pakai `errors.connection` bila request gagal saat perangkat online, dan `forms.botCheckFailed` bila Turnstile gagal dimuat |
-| P4-3 | Honeypot `website`: pasang `autocomplete="off"`, `tabindex="-1"`, `aria-hidden`, dan uji bahwa kiriman normal tidak mengisinya. Autofill yang mengisinya membuat lead hilang dengan jawaban sukses |
-| P4-3 | Reset Turnstile sebelum setiap kirim ulang, karena token lama dijawab `403` walau lead sudah tersimpan. Setiap `422` memakan jatah 5 request, jadi validasi di client dulu |
-| P4-3 | `action` widget Turnstile harus `leads` atau `waitlist` |
 | P6-3 | Upstash dan Turnstile baru diuji dengan jawaban tiruan. Uji dengan akun asli. Preview dengan secret asli butuh `SITE_URL` yang sama dengan host preview |
 | P3-1 | "Diperbarui paling cepat tiap 1 jam" di `docs/BACKEND_HANDOFF.md` mengikuti rencana di ARCHITECTURE. Cocokkan setelah `revalidate` dipasang |
 | P3-1 | `next.config.ts` belum mengizinkan host gambar luar, padahal kontrak membolehkan URL https untuk `cover`. Baru perlu saat gambar pertama ada |
@@ -99,8 +94,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | PR Dependabot pertama | Setelah squash merge, periksa CI `main`. Upload CodeQL bisa gagal bila run itu mendapat token read-only |
 | Pengaturan GitHub | Jangan aktifkan CodeQL default setup, karena berbenturan dengan CodeQL di `ci.yml`. Dependabot security updates masih nonaktif, menunggu keputusan user |
 
-| P4-3 | `LeadForm` menerima `state` dan `onSubmit(FormData)`. Tempat pengiriman ditandai di `contact-form.tsx`. `consent` berisi `"on"` atau tidak ada, ubah menjadi `true`. Telepon boleh sampai 24 karakter agar tempelan berspasi tidak terpotong, jadi normalkan sebelum validasi |
-| P4-3 | Kirim ulang harus melewati `sending`, agar pesan gagal yang sama diumumkan lagi. Uji itu. `FieldError` memakai `role="alert"`, jadi 7 field salah diumumkan sekaligus bersama ringkasannya. Pertimbangkan satu alert ringkasan saja |
 | P5-4 | `PageHeader` memberi gaya tombol ke anak langsungnya. Bungkus isi selain tombol dengan `<div>` |
 | Halaman baru | Pakai `pageMetadata`, `Breadcrumb`, `TitleLink`, dan `CaseStudyDiagram`. Uji juga teks 200% di 320px. Grid butuh `grid-cols-1` agar isi panjang tidak melebarkan halaman |
 | P7-1 | Pada teks 200% di 390px, kata panjang di H1 dan `CtaBand` terpotong. Bila hanya teks yang diperbesar 200% lewat CSS, header melebarkan halaman 1440px. Tidak terjadi lewat pengaturan ukuran font browser |

@@ -4,6 +4,7 @@ Tambahkan di atas. Jangan menghapus, tandai "diganti oleh D-xx". Format: keputus
 
 | ID | Keputusan | Alasan | Tinjau bila |
 | --- | --- | --- | --- |
+| D-37 | Pilihan produk di form waitlist memakai `<select>` bawaan browser. Form kontak tetap memakai Select shadcn | Hanya dua pilihan. Select Radix menaikkan JS awal `/ecosystem` dari sekitar 194 menjadi 213 KiB, melewati anggaran | Pilihannya bertambah banyak atau butuh pencarian |
 | D-36 | `@marsidev/react-turnstile` 1.7.0 dipasang untuk widget Turnstile di kedua form | Mengurus pemuatan script, reset, dan pembersihan saat pindah halaman. Sudah direncanakan di ARCHITECTURE | Cloudflare merilis komponen React resmi |
 | D-35 | `react-markdown` 10.1.0 dan `remark-gfm` 4.0.1 dipasang untuk artikel dan dokumen hukum. Dirender di server, tanpa HTML mentah | Isinya Markdown dengan tabel. Tanpa JS tambahan di browser, dan HTML mentah dari backend tidak pernah aktif | Artikel butuh komponen interaktif |
 | D-34 | Bentuk dua chevron di hero dihapus. Hero hanya teks dan CTA. Hero 3D (P5-3) dibatalkan dan three tidak dipasang | User menilai bentuknya sangat tidak relevan dengan isi. Scene 3D dibuat dari bentuk yang sama. Menggantikan D-19 dan bagian hero di D-31 | User meminta gambar atau 3D lain di hero |
