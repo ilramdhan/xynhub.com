@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/layout/section";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { Breadcrumb } from "@/components/sections/breadcrumb";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
@@ -46,19 +47,21 @@ export default async function ArticlePage(props: PageProps<"/[locale]/insights/[
 
   return (
     <>
-      {/* Long words in article titles are wider than a phone at the display size. */}
-      <div className="max-md:[&_h1]:text-heading">
-        <Header article={article} />
-        <Section>
-          {headings.length > 0 ? (
-            <TocLayout label={t("contents")} items={headings}>
-              {content}
-            </TocLayout>
-          ) : (
-            content
-          )}
-        </Section>
-      </div>
+      <ScrollProgress>
+        {/* Long words in article titles are wider than a phone at the display size. */}
+        <div className="max-md:[&_h1]:text-heading">
+          <Header article={article} />
+          <Section>
+            {headings.length > 0 ? (
+              <TocLayout label={t("contents")} items={headings}>
+                {content}
+              </TocLayout>
+            ) : (
+              content
+            )}
+          </Section>
+        </div>
+      </ScrollProgress>
       {others.length > 0 && (
         <Section tone="surface">
           <h2 className="mb-8 text-heading lg:mb-12">{t("more")}</h2>

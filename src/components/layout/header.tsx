@@ -14,7 +14,11 @@ export function Header() {
 
   return (
     // At the top only the page background is behind it, so it looks plain there without a listener.
-    <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-lg [@media(prefers-reduced-transparency:reduce)]:bg-background">
+    <header
+      // Its own layer, so that it stays put while the page below crossfades.
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-40 bg-background/85 backdrop-blur-lg [@media(prefers-reduced-transparency:reduce)]:bg-background"
+    >
       <Container className="@container">
         <div className="flex h-16 items-center gap-2">
           <Link

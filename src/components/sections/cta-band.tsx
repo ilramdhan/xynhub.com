@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
+import { Magnetic } from "@/components/motion/magnetic";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
@@ -22,18 +23,20 @@ export function CtaBand({ service }: { service?: string }) {
         <div className="mt-8 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-lead">{t("body")}</p>
           <div className="flex flex-col gap-4 sm:flex-row lg:shrink-0">
-            <Button
-              asChild
-              size="lg"
-              className={cn(
-                wrap,
-                "bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-primary-hover",
-              )}
-            >
-              <Link href={service ? { pathname: "/contact", query: { service } } : "/contact"}>
-                {common("startProject")}
-              </Link>
-            </Button>
+            <Magnetic>
+              <Button
+                asChild
+                size="lg"
+                className={cn(
+                  wrap,
+                  "bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-primary-hover",
+                )}
+              >
+                <Link href={service ? { pathname: "/contact", query: { service } } : "/contact"}>
+                  {common("startProject")}
+                </Link>
+              </Button>
+            </Magnetic>
             <Button
               asChild
               size="lg"

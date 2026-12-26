@@ -3,11 +3,12 @@ import { useTranslations } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/layout/section";
+import { DrawLines } from "@/components/motion/draw-lines";
 import { Breadcrumb } from "@/components/sections/breadcrumb";
 import { CaseStudyDiagram } from "@/components/sections/case-study-diagram";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
-import { TitleLink } from "@/components/sections/title-link";
+import { CaseStudyTitle, TitleLink } from "@/components/sections/title-link";
 import { pageMetadata } from "@/lib/metadata";
 import { getCaseStudies, getCaseStudy } from "@/server/api/content";
 import type { CaseStudy, CaseStudySummary, Locale } from "@/server/api/generated";
@@ -44,7 +45,9 @@ export default async function CaseStudyPage(props: PageProps<"/[locale]/work/[sl
     <>
       <Header project={project} />
       <Section tone="surface">
-        <CaseStudyDiagram project={project} />
+        <DrawLines>
+          <CaseStudyDiagram project={project} />
+        </DrawLines>
       </Section>
       <Story project={project} />
       <Scope project={project} />
@@ -67,7 +70,7 @@ function Header({ project }: { project: CaseStudy }) {
 
   return (
     <PageHeader
-      title={project.title}
+      title={<CaseStudyTitle slug={project.slug}>{project.title}</CaseStudyTitle>}
       lead={project.summary}
       breadcrumb={
         <Breadcrumb parent={{ href: "/work", label: work("title") }} current={project.title} />
@@ -165,7 +168,7 @@ function Next({ project }: { project: CaseStudySummary }) {
               href={`/work/${project.slug}`}
               label={work("view", { title: project.title })}
             >
-              {project.title}
+              <CaseStudyTitle slug={project.slug}>{project.title}</CaseStudyTitle>
             </TitleLink>
           </p>
           <p className="mt-2 max-w-[65ch] text-muted-foreground">{project.summary}</p>

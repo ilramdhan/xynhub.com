@@ -3,9 +3,11 @@ import { NextIntlClientProvider, useTranslations } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { WaitlistForm } from "@/components/forms/waitlist-form";
 import { Section } from "@/components/layout/section";
+import { StackedCards } from "@/components/motion/stacked-cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { PRODUCTS } from "@/lib/lead-schema-values";
@@ -100,15 +102,23 @@ function Ecosystem({
       {planned.length > 0 && (
         <Section tone="surface">
           {header("planned")}
-          <ul className="mt-8 grid grid-cols-1 gap-x-12 md:grid-cols-2 lg:mt-12">
-            {planned.map((product) => (
-              <li key={product.slug} className="border-t py-6 wrap-anywhere">
-                {name(product, "text-title")}
-                {product.tagline && <p className="mt-3 font-medium">{product.tagline}</p>}
-                <p className="mt-1 max-w-[65ch] text-muted-foreground">{product.description}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8 lg:mt-12">
+            <StackedCards>
+              {planned.map((product) => (
+                <Card
+                  key={product.slug}
+                  variant="outline"
+                  className="min-h-64 wrap-anywhere md:grid md:grid-cols-12 md:content-start md:p-10"
+                >
+                  <div className="md:col-span-5">{name(product, "text-title")}</div>
+                  <div className="md:col-span-7">
+                    {product.tagline && <p className="font-medium">{product.tagline}</p>}
+                    <p className="mt-1 max-w-[65ch] text-muted-foreground">{product.description}</p>
+                  </div>
+                </Card>
+              ))}
+            </StackedCards>
+          </div>
         </Section>
       )}
 

@@ -174,6 +174,7 @@ Setiap animasi harus bisa menjawab "kenapa ini bergerak?" dengan salah satu: ump
 | --- | --- | --- |
 | `duration-press` | 120ms | Tekan |
 | `duration-fast` | 160ms | Hover, tooltip, semua gerak keluar |
+| `duration-page` | 200ms | Crossfade halaman dan judul yang berpindah |
 | `duration-base` | 220ms | Dropdown, accordion, perubahan state |
 | `duration-sheet` | 350ms | Menu mobile |
 | `duration-story` | 700ms | Hanya momen terdaftar |
@@ -242,6 +243,9 @@ Sengaja tidak dipakai:
 - Animasi hanya `transform` dan `opacity`, kecuali `stroke-dashoffset` dan tinggi accordion.
 - State awal tersembunyi dipasang oleh JavaScript, bukan CSS atau HTML, agar konten muncul bila script gagal.
 - H1 dan elemen LCP tidak boleh menunggu JavaScript untuk terlihat. Split text beranda hanya menggeser baris, tidak menyembunyikannya.
+- Tumpukan kartu hanya bila kartu tertinggi muat di area pandang, dan semua kartu setinggi itu. Selain itu daftar biasa.
+- Kepala panah diagram muncul setelah garisnya selesai tergambar.
+- Transisi tidak berjalan pada tombol kembali, sehingga posisi scroll dipulihkan apa adanya.
 - Fokus keyboard ke elemen di area sticky atau horizontal harus membawanya ke layar.
 - Apa pun yang bergerak otomatis lebih dari 5 detik punya tombol pause.
 
