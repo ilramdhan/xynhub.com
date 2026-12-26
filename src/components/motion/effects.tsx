@@ -108,6 +108,50 @@ export function DrawLinesEffect({ target, late }: EffectProps) {
   return null;
 }
 
+/** Opening an answer or a late image moves the positions below it. Returns the cleanup. */
+function refreshOnResize() {
+  const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
+  const observer = new ResizeObserver(() => void refresh.restart(true));
+  observer.observe(document.body);
+  return () => observer.disconnect();
+}
+
+export function StepMarkerEffect({ target }: EffectProps) {
+  useGSAP(
+    () => {
+      const root = target.current!;
+      gsap.matchMedia().add(`(min-width: 64rem) and ${motionOk}`, () => {
+        const steps = gsap.utils.toArray<HTMLElement>("ol > li", root);
+        const names = gsap.utils.toArray<HTMLElement>("ul > li", root);
+        // The last step that has reached the middle of the screen, so there is no gap between
+        // steps. The first one counts before that, the last one stays.
+        const mark = () => {
+          const reached = steps.filter(
+            (step) => step.getBoundingClientRect().top <= innerHeight / 2,
+          );
+          const active = Math.max(0, reached.length - 1);
+          names.forEach((name, index) => name.toggleAttribute("data-active", index === active));
+        };
+        ScrollTrigger.create({
+          trigger: steps[0]!.parentElement,
+          start: "top center",
+          end: "bottom center",
+          onUpdate: mark,
+          onRefresh: mark,
+        });
+        mark();
+        const stop = refreshOnResize();
+        return () => {
+          stop();
+          names.forEach((name) => name.removeAttribute("data-active"));
+        };
+      });
+    },
+    { scope: target },
+  );
+  return null;
+}
+
 export function ScrollProgressEffect({ target }: EffectProps) {
   useGSAP(
     () => {
@@ -127,11 +171,7 @@ export function ScrollProgressEffect({ target }: EffectProps) {
             },
           },
         );
-        // Opening an answer or a late image moves the end of the article.
-        const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
-        const observer = new ResizeObserver(() => void refresh.restart(true));
-        observer.observe(document.body);
-        return () => observer.disconnect();
+        return refreshOnResize();
       });
     },
     { scope: target },

@@ -3,6 +3,8 @@ import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { SplitHeading } from "@/components/motion/split-heading";
+import { StepMarker } from "@/components/motion/step-marker";
 import { CaseStudyDiagram } from "@/components/sections/case-study-diagram";
 import { CarouselControls } from "@/components/sections/carousel-controls";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -101,7 +103,7 @@ function Hero() {
     // The next section has the same background and brings the space below.
     <section className="pt-section">
       <Container>
-        <h1 className="text-display">{t("title")}</h1>
+        <SplitHeading className="text-display">{t("title")}</SplitHeading>
         <p className="mt-4 max-w-[58ch] text-lead text-muted-foreground md:mt-6">{t("subtitle")}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
           <Button asChild size="lg" className={button}>
@@ -271,10 +273,23 @@ function Process() {
 
   return (
     <Section>
-      <div className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12">
-        {/* P5-2 makes this column sticky. */}
-        <div className="lg:col-span-5">
+      <StepMarker className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12">
+        {/* Sticky only where the whole column fits below the header. */}
+        <div className="lg:col-span-5 lg:self-start lg:[@media(min-height:30rem)]:sticky lg:[@media(min-height:30rem)]:top-24">
           <h2 className="text-heading">{t("title")}</h2>
+          {/* Shows the position only. Screen readers get the names from the headings. */}
+          <ul aria-hidden className="mt-8 grid gap-3 max-lg:hidden">
+            {STEPS.map((step) => (
+              <li
+                key={step}
+                className="group flex items-center gap-3 text-muted-foreground transition-colors duration-base data-active:text-foreground"
+              >
+                {t(`steps.${step}.title`)}
+                {/* A border, because forced colors remove backgrounds. */}
+                <span className="size-2 shrink-0 rounded-full border-4 border-link opacity-0 transition-opacity duration-base group-data-active:opacity-100" />
+              </li>
+            ))}
+          </ul>
         </div>
         <ol className="grid grid-cols-1 gap-8 lg:col-span-7 lg:gap-12">
           {STEPS.map((step, i) => (
@@ -289,7 +304,7 @@ function Process() {
             </li>
           ))}
         </ol>
-      </div>
+      </StepMarker>
     </Section>
   );
 }
