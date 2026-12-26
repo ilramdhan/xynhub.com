@@ -27,6 +27,8 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
+      # `next typegen` loads next.config.ts, which validates the environment.
+      - run: cp .env.example .env.local
       - run: pnpm check
       - run: pnpm api:lint
       # `git add -N` makes new generated files show up in the diff.

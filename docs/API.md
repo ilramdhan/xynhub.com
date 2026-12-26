@@ -20,9 +20,9 @@ Semua panggilan lewat satu fungsi `apiFetch` di `src/server/api/client.ts`.
 | `API_BASE_URL` | Perilaku |
 | --- | --- |
 | Kosong | `Request` diteruskan ke `handleMock(request)`, yang mengembalikan `Response` dari fixture |
-| Terisi | `Request` yang sama dikirim lewat `fetch` dengan timeout, retry, dan circuit breaker |
+| Terisi | Permintaan yang sama dikirim lewat `fetch` dengan timeout, retry, dan circuit breaker |
 
-Kedua jalur memakai `Request` dan `Response` standar, serta validasi Zod yang sama. Mengganti mock dengan backend asli cukup lewat env, tanpa mengubah halaman.
+Kedua jalur memakai URL, header, body, dan validasi Zod yang sama. Jalur jaringan memanggil `fetch(url, init)`, bukan `fetch(request)`, karena Next men-dedupe `GET` saat render dan retry akan menerima kegagalan pertama lagi. Mengganti mock dengan backend asli cukup lewat env, tanpa mengubah halaman.
 
 Mode asli tidak pernah diam-diam kembali ke mock. Jika backend gagal saat revalidasi, Next tetap menyajikan halaman terakhir yang berhasil. Jika gagal saat build, build ikut gagal.
 
