@@ -6,7 +6,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 **Task berikutnya:** P1-4 → P2-3, bersamaan dengan P4-2
 **Terakhir diperbarui:** 2026-12-26
 
-**Base review:** diisi saat branch `wave/4` dibuat dari `main` terbaru
+**Base review:** `72d333b` (branch `wave/4`)
 
 ## Progres
 
@@ -30,7 +30,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W1 | Selesai |
 | W2 | Selesai |
 | W3 | Selesai |
-| W4 | Belum |
+| W4 | Berjalan |
 | W5 | Belum |
 | W6 | Belum |
 | W7 | Belum |
