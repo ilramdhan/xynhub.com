@@ -61,7 +61,7 @@ You have the right to:
 - **Portability**: receive your data in a portable format
 - **Objection**: object to processing for marketing purposes
 
-To exercise any right, contact: [hello@xynhub.com](mailto:hello@xynhub.com)
+To exercise any right, contact: [info@xynhub.com](mailto:info@xynhub.com)
 
 ## 6. Security
 
@@ -87,6 +87,6 @@ We may update this policy periodically. Changes will be posted with an updated d
 
 For privacy questions or to exercise your rights:
 
-- Email: [hello@xynhub.com](mailto:hello@xynhub.com)
+- Email: [info@xynhub.com](mailto:info@xynhub.com)
 - WhatsApp: +6285723458828
 - Address: Surakarta, Central Java, Indonesia

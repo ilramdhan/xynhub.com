@@ -65,6 +65,7 @@ Sumber brand berisi hal yang internal, kedaluwarsa, atau belum terbukti. Aturan 
 | Badan hukum | "XYN (Extended Synaptic)", tanpa PT | Belum tercatat berdiri |
 | Media sosial | Hanya akun yang dikonfirmasi (U3) | Status sumber "Claim now" |
 | Alamat | Surakarta, Jawa Tengah | Alamat lengkap tidak ada |
+| Email | `info@xynhub.com` di semua halaman, form, dan dokumen hukum. `admin@xynhub.com` untuk akun dan urusan internal, tidak ditampilkan. Email perorangan berpola `nama@xynhub.com` | Dikonfirmasi user. `hello@` di sumber brand sudah usang |
 
 Angka dampak di `09` boleh dipakai pada halaman studi kasusnya. Jangan digabung menjadi statistik perusahaan.
 
@@ -99,4 +100,4 @@ Field lain yang tidak punya sumber dilaporkan ke user, bukan diisi. Jangan menam
 - Tiga artikel hanya berbahasa Inggris dan perlu versi ID. Kalimat seperti "clients across Indonesia" diganti sesuai batas klaim.
 - Terjemahan ditulis alami, tidak kata per kata. Istilah teknis umum tetap Inggris.
 - Privacy Policy ID lebih pendek dari EN. Jangan menambah isi hukum sendiri. Catat selisihnya untuk U4.
-- Penulisan nama: "XYN" untuk perusahaan, "Xyn Hub", "Xyn ERP" untuk ekosistem.
+- Penulisan nama: "XYN" atau "XYN (Extended Synaptic)" untuk perusahaan, "Xyn Hub", "Xyn ERP" untuk ekosistem. "XynHub" adalah sebutan sehari-hari untuk perusahaan yang sama. Di teks situs tetap ditulis "Xyn Hub", dan ejaan "XynHub" masuk `alternateName` pada JSON-LD `Organization` (P3-7).

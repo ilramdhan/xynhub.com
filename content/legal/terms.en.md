@@ -93,7 +93,7 @@ XYN reserves the right to modify these Terms at any time. Changes will be posted
 
 For questions regarding these Terms:
 
-- Email: [hello@xynhub.com](mailto:hello@xynhub.com)
+- Email: [info@xynhub.com](mailto:info@xynhub.com)
 - WhatsApp: +6285723458828
 - Website: [xynhub.com](https://xynhub.com)
 - Address: Surakarta, Central Java, Indonesia

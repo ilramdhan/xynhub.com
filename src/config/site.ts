@@ -1,7 +1,7 @@
 // Shared by server and client code, so never import env.ts here.
 
 export const site = {
-  email: "hello@xynhub.com",
+  email: "info@xynhub.com",
   whatsapp: { label: "+62 857-2345-8828", href: "https://wa.me/6285723458828" },
 } as const;
 
