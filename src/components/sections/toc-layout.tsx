@@ -20,7 +20,7 @@ export function TocLayout({
       <nav
         aria-labelledby="toc"
         // Scrolls on its own when it is taller than the window.
-        className="wrap-anywhere lg:sticky lg:top-24 lg:col-span-4 lg:max-h-[calc(100dvh-(--spacing(32)))] lg:self-start lg:overflow-y-auto lg:p-1 xl:col-span-3"
+        className="wrap-anywhere lg:sticky lg:top-24 lg:col-span-4 lg:-m-1 lg:max-h-[calc(100dvh-(--spacing(32)))] lg:self-start lg:overflow-y-auto lg:p-1 xl:col-span-3"
       >
         <p id="toc" className="text-sm font-medium text-muted-foreground">
           {label}
