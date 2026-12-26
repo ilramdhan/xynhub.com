@@ -7,7 +7,6 @@ import { CarouselControls } from "@/components/sections/carousel-controls";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqList } from "@/components/sections/faq-list";
 import { SystemDiagram } from "@/components/sections/system-diagram";
-import { SynapsePoster } from "@/components/synapse/poster";
 import { Button } from "@/components/ui/button";
 import { env } from "@/config/env";
 import { prefetchPages } from "@/config/site";
@@ -125,9 +124,9 @@ function Hero() {
   const button = "h-auto min-h-13 max-w-full shrink py-3 text-center whitespace-normal";
 
   return (
-    // The stage takes what the text leaves of the first screen.
-    <section className="flex min-h-[calc(100svh-(--spacing(16)))] flex-col">
-      <Container className="py-8 md:pt-16 md:pb-12">
+    // The next section has the same background and brings the space below.
+    <section className="pt-section">
+      <Container>
         <h1 className="text-display">{t("title")}</h1>
         <p className="mt-4 max-w-[58ch] text-lead text-muted-foreground md:mt-6">{t("subtitle")}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
@@ -143,9 +142,6 @@ function Hero() {
           </Button>
         </div>
       </Container>
-      <div className="relative min-h-50 flex-1 overflow-clip">
-        <SynapsePoster />
-      </div>
     </section>
   );
 }

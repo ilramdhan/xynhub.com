@@ -89,7 +89,7 @@ Semua task yang mengubah tampilan melewati lima tahap ini. Setiap skill punya sa
 | 1. Rencana | `frontend-design`, `impeccable` (shape), `ui-ux-pro-max` (`--domain ux`, `landing`) | Rencana singkat: tugas halaman, komposisi tiap section, momen, dan apa yang akan terlihat generik lalu diganti |
 | 2. Eksplorasi, hanya P3-0 | `bencium-innovative-ux-designer`, `design-taste-frontend` (`layout-v4.md`, `sections.md`), `awesome-design-md` (Apple) | Tiga arah untuk dipilih user |
 | 3. Bangun | `shadcn`, `tailwind-4-docs`, `emil-design-eng`, `apple-design`, `vercel-composition-patterns`, `impeccable` (`reference/craft-floor.md`) | Kode |
-| 4. Gerak | `animate`, `choreograph`, `gsap-core`, `gsap-scrolltrigger`, `vercel-react-view-transitions`, `threejs-react-three-fiber` | Hanya efek yang ada di DESIGN |
+| 4. Gerak | `animate`, `choreograph`, `gsap-core`, `gsap-scrolltrigger`, `vercel-react-view-transitions` | Hanya efek yang ada di DESIGN |
 | 5. Periksa | `impeccable` (critique, audit, detector), `web-design-guidelines`, `accessibility`, `review-animations`, `animation-performance`, `design-taste-frontend` (`copy-tells.md`), `bencium-controlled-ux-designer` | Temuan dengan file dan baris |
 
 Aturan pemakaian:

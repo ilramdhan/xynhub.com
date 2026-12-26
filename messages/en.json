@@ -125,8 +125,8 @@
           "body": "We work remotely in Indonesian and English. Invoices are in IDR, or USD for international clients."
         },
         "stack": {
-          "title": "Proven technology",
-          "body": "We work with Laravel, Golang, Next.js, Kubernetes, and gRPC.",
+          "title": "Automated releases",
+          "body": "We set up an automated release pipeline (CI/CD), so new versions reach your servers without manual steps.",
           "proof": "Our founder set up automated deployment with GitHub Actions and ArgoCD for a textile company's internal apps."
         },
         "longTerm": {

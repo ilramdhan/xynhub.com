@@ -11,7 +11,7 @@ Diperiksa di npm pada 2026-12-26. Versi dipasang persis (tanpa `^`) dan lockfile
 | Node.js | 24 LTS | CI, Docker, Vercel. Lokal boleh 22.13 ke atas |
 | pnpm | 12.28.0 | Lewat field `packageManager`. Di Vercel butuh `ENABLE_EXPERIMENTAL_COREPACK=1` |
 | next | 16.5.3 | App Router, `output: 'standalone'` |
-| react, react-dom | 19.3.1 | Sudah berisi `<ViewTransition>`. R3F membatasi `<19.4` |
+| react, react-dom | 19.3.1 | Sudah berisi `<ViewTransition>`. Naik setelah diuji |
 | typescript | **6.0.3** | Jangan naik ke 7. `typescript-eslint` membatasi `<6.1` |
 | tailwindcss, @tailwindcss/postcss | 4.3.5 | Konfigurasi di CSS |
 | shadcn (CLI) | 4.24.1 | Dijalankan lewat `pnpm dlx`, komponen disalin ke repo |
@@ -20,7 +20,6 @@ Diperiksa di npm pada 2026-12-26. Versi dipasang persis (tanpa `^`) dan lockfile
 | zod | 4.6.7 | Validasi |
 | @hey-api/openapi-ts | 0.99.0 | Generator tipe dan Zod. `openapi-typescript` hanya mendukung TypeScript 5 |
 | gsap, @gsap/react | 3.15.1, 2.1.2 | Termasuk ScrollTrigger dan SplitText |
-| three, @react-three/fiber | 0.188.0, 9.8.2 | Tanpa drei |
 | cockatiel | 4.0.0 | Timeout, retry, circuit breaker |
 | @upstash/ratelimit, @upstash/redis | 2.2.4, 1.41.1 | Rate limit bersama antar instance |
 | @marsidev/react-turnstile | 1.7.0 | Widget Turnstile |
@@ -31,7 +30,7 @@ Diperiksa di npm pada 2026-12-26. Versi dipasang persis (tanpa `^`) dan lockfile
 | eslint, eslint-config-next | 9.39.5, 16.5.3 | |
 | prettier, prettier-plugin-tailwindcss | 3.10.3, 0.8.1 | |
 | @redocly/cli | 2.99.0 | Lint OpenAPI |
-| @types/node, @types/react, @types/react-dom, @types/three | 24.19.5, 19.3.4, 19.3.0, 0.188.0 | |
+| @types/node, @types/react, @types/react-dom | 24.19.5, 19.3.4, 19.3.0 | |
 | vitest, @playwright/test, @axe-core/playwright | 5.1.2, 1.66.1, 4.14.1 | |
 
 Komponen shadcn memakai primitif Radix. Paket pendukungnya ada di tabel.
@@ -61,8 +60,7 @@ Tidak dipasang karena belum ada kebutuhan: state manager, TanStack Query, react-
     │   ├── layout/          Header, Footer, Section, Container
     │   ├── sections/        Blok halaman
     │   ├── forms/           LeadForm, WaitlistForm
-    │   ├── motion/          Pembungkus GSAP
-    │   └── synapse/         Scene 3D dan poster
+    │   └── motion/          Pembungkus GSAP
     ├── server/              Setiap file mengimpor `server-only`
     │   ├── submit.ts        Handler bersama untuk kedua form
     │   ├── api/             client.ts, content.ts, leads.ts, generated/
@@ -142,7 +140,6 @@ Rekomendasi: mulai di Vercel. Situs perusahaan bersifat komersial, jadi cek kete
 | INP | < 200 ms, data lapangan |
 | Lighthouse | Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95 |
 | JS awal tiap halaman | ≤ 200 KB gzip |
-| Chunk 3D | ≤ 250 KB gzip, hanya beranda, dimuat setelah idle |
 
 Angka JS adalah target awal. Ukur pada akhir P1 dan P5, lalu catat perubahan di `docs/DECISIONS.md`.
 
@@ -152,7 +149,7 @@ Angka JS adalah target awal. Ukur pada akhir P1 dan P5, lalu catat perubahan di 
 | --- | --- |
 | Unit (Vitest) | Guard, `apiFetch`, mock handler, env |
 | Kontrak (Vitest) | Semua fixture lolos Zod, kedua locale punya slug yang sama, key `messages` identik |
-| E2E (Playwright) | Navigasi, bahasa, tema, form sukses dan gagal, reduced motion, WebGL mati |
+| E2E (Playwright) | Navigasi, bahasa, tema, form sukses dan gagal, reduced motion |
 | Aksesibilitas | axe di setiap halaman, light dan dark |
 | Performa | Lighthouse CI pada beranda, satu detail, dan kontak |
 

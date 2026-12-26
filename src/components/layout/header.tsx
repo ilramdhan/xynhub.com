@@ -35,7 +35,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2">
           <LanguageLink className="px-3 max-lg:hidden" />
           <ThemeToggle className="max-lg:hidden" />
-          <Button asChild variant="outline" className="max-sm:hidden">
+          <Button asChild variant="outline" className="max-sm:px-3">
             <Link href="/contact" prefetch={prefetchPages}>
               {common("startProject")}
             </Link>

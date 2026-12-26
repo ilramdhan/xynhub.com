@@ -4,31 +4,23 @@ Sumber tunggal untuk tampilan dan gerak. Skill desain hanya membantu eksekusi, b
 
 ## Arah
 
-Tenang, presisi, dan banyak ruang kosong. Dari Apple diambil hierarki tipografi, satu ide per layar, dan respons langsung saat disentuh. Dari shadcn diambil komponen netral dengan border tipis. Identitas XYN datang dari biru `#005FFF` dan satu motif. Tipografinya sengaja tenang, supaya bentuk di hero yang berbicara.
+Tenang, presisi, dan banyak ruang kosong. Dari Apple diambil hierarki tipografi, satu ide per layar, dan respons langsung saat disentuh. Dari shadcn diambil komponen netral dengan border tipis. Identitas XYN datang dari biru `#005FFF`, tipografi, dan diagram sistem nyata. Tidak ada bentuk dekoratif.
 
-### Motif: celah sinaps
+### Diagram sebagai identitas
 
-Sinaps adalah celah kecil tempat sinyal menyeberang. Huruf X terbentuk dari dua chevron, `>` dan `<`, yang bertemu di ujungnya. Motif XYN menggabungkan keduanya: **dua bentuk yang berhadapan, sebuah celah, dan sinyal yang menyambungkannya.** Kiri mewakili bisnis, kanan teknologi.
+Diagram dari data nyata adalah satu-satunya gambar khas XYN: modul di satu sisi, sistem di sisi lain, dan garis yang menyambungkannya. Dipakai di studi kasus dan di halaman Tentang untuk arti nama. Jangan dijadikan pola latar, bullet, atau pemisah.
 
-| Tempat | Wujud motif |
-| --- | --- |
-| Hero beranda | Dua chevron 3D menutup celah menjadi X. Satu-satunya tempat motif tampil besar |
-| Studi kasus | Diagram modul sistem, garisnya tersambung melewati celah |
-| Tentang | Diagram arti nama |
-| Tempat lain | Tidak ada. Jangan dijadikan pola latar, bullet, atau pemisah |
+Bentuk dua chevron `> <` di hero dihapus atas permintaan user karena tidak relevan dengan isi (D-34). Jangan memunculkannya lagi di halaman mana pun.
 
-Motif ini bukan logo. Saat logo asli tersedia (U1), cocokkan bentuknya dan minta user menilai ulang.
-
-Keberanian desain dihabiskan di hero dan di `CtaBand` berlatar biru penuh. Selebihnya sengaja tenang.
+Keberanian desain dihabiskan di diagram studi kasus dan di `CtaBand` berlatar biru penuh. Selebihnya sengaja tenang.
 
 ### Komposisi beranda
 
-Arah "celah sebagai panggung", dipilih di P3-0 (D-31). Acuan untuk P3-1:
+Berasal dari arah A di P3-0 (D-31), tanpa bentuk di hero (D-34):
 
 | Bagian | Komposisi |
 | --- | --- |
-| Hero | Teks rata kiri di atas. Di bawahnya panggung selebar viewport berisi dua chevron yang terpotong tepi layar, celah di tengah, dan tiga butir sinyal. Teks dan bentuk tidak pernah berbagi ruang. H1 dan kedua CTA terlihat tanpa scroll di 1440x900 dan 390x844 |
-| Chevron | Lengannya memanjang melewati tepi layar, supaya ujung luarnya tidak terlihat saat celah menutup. Susunan sempit dipakai di bawah 1024px, karena susunan lebar terpotong menjadi dua segitiga di tablet |
+| Hero | Hanya teks rata kiri dan dua CTA, tanpa gambar. Section Layanan langsung menyusul. H1 dan kedua CTA terlihat tanpa scroll di 1440x900 dan 390x844 |
 | Layanan | Dua layanan utama sebagai panel `surface` dengan lebar 7 banding 5, masing-masing dengan satu studi kasus dan peran founder. Daftar aktivitas hanya ada di halaman detail. Empat layanan lain berupa baris teks |
 | Studi kasus | Latar `surface`. Urutan slide: judul, konteks dan peran founder, ringkasan, diagram, lalu paling banyak dua kalimat dampak. Slide berikutnya mengintip |
 | Diagram | Modul di kiri, sistem di kanan, garis `link` mengipas melewati celah. Relasi antarmodul memakai garis `foreground` berpanah. Di layar sempit modul ditumpuk di atas sistem |
@@ -41,7 +33,7 @@ Ditemukan oleh skill desain dan berlaku di semua halaman:
 | --- | --- |
 | Label kecil, uppercase atau tidak, di atas judul | Judul yang jelas sendiri |
 | Fade dan slide-up di setiap section | Konten langsung terlihat. Gerak hanya di momen yang terdaftar |
-| Jaringan titik dan garis acak sebagai gambaran "teknologi" | Motif celah sinaps |
+| Jaringan titik dan garis acak sebagai gambaran "teknologi" | Diagram dari data nyata |
 | Grid kartu seragam berisi ikon, judul, teks | Daftar, tabel, pasangan besar-kecil, atau diagram |
 | Kartu di dalam kartu, border ditambah bayangan lebar | Satu penanda batas saja |
 | Nomor 01, 02, 03 pada hal yang bukan urutan | Nomor hanya di "Cara kerja" |
@@ -108,7 +100,7 @@ Kontras terukur:
 
 Light adalah tema awal. Tema mengikuti sistem dan bisa diganti user.
 
-Token ditulis sekali di `src/app/globals.css` memakai nama variabel shadcn dan `@theme inline`. Kode komponen memakai utility seperti `bg-surface`, tidak pernah hex. Pengecualian: warna di scene 3D dibaca dari variabel CSS saat inisialisasi dan saat tema berubah.
+Token ditulis sekali di `src/app/globals.css` memakai nama variabel shadcn dan `@theme inline`. Kode komponen memakai utility seperti `bg-surface`, tidak pernah hex.
 
 ## Tipografi
 
@@ -155,7 +147,7 @@ Permukaan bawaan browser ikut ditata dari token: seleksi teks, caret, focus ring
 
 | Komponen | Asal | Aturan |
 | --- | --- | --- |
-| Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Batas `outline` memakai `input-border`. Satu `default` per area pandang. CTA di header sticky memakai `outline`, karena header selalu ikut terlihat |
+| Button | shadcn | Varian `default`, `outline`, `ghost`, `link`. Tinggi 44px, `lg` 52px. Batas `outline` memakai `input-border`. Satu `default` per area pandang. CTA di header sticky memakai `outline`, karena header selalu ikut terlihat, dan tampil juga di ponsel |
 | Card | shadcn | `surface` tanpa border, atau latar dengan border. Tidak keduanya, tidak bersarang |
 | FAQ | `<details>` bawaan | D-33. Garis pemisah tipis, ikon chevron berputar saat terbuka |
 | Sheet, DropdownMenu, NavigationMenu | shadcn | Menu mobile, bahasa, navigasi. NavigationMenu hanya bila ada submenu, daftar link biasa memakai `<nav>` dan `<ul>`. Latar di belakang Sheet: `background` 80% |
@@ -196,17 +188,15 @@ UI biasa selalu di bawah 300ms. Tidak ada `ease-in`, `transition-all`, `scale(0)
 | CSS | Hover, press, focus, accordion, sheet, skeleton, sticky |
 | GSAP + ScrollTrigger + SplitText | Hero, "Cara kerja", garis diagram, kartu bertumpuk |
 | `<ViewTransition>` React | Transisi halaman dan kartu ke detail |
-| three + React Three Fiber | Hanya hero beranda |
 
 Tidak memakai Lenis, Motion, Lottie, Rive, atau drei. Scroll tetap native. Alasannya di `docs/DECISIONS.md`.
 
 ### Momen
 
-Beranda punya dua. Halaman lain paling banyak satu.
+Setiap halaman paling banyak satu.
 
 | Halaman | Momen | Yang dijelaskan |
 | --- | --- | --- |
-| Beranda, hero | 3D dan scrub: dua chevron menutup celah menjadi X, sinyal menyeberang | Bisnis tersambung dengan teknologi |
 | Beranda, "Cara kerja" | Sticky ≥1024px: daftar langkah tetap, detail bergerak dan langkah aktif ditandai | Posisi pengunjung dalam proses |
 | Detail studi kasus | Garis diagram tergambar satu kali saat terlihat | Modul mana terhubung ke mana |
 | Tentang | Diagram arti nama tergambar satu kali | Extended + Synaptic |
@@ -228,7 +218,7 @@ Beranda punya dua. Halaman lain paling banyak satu.
 | Toggle | Tema, bahasa. Ikon menu tidak berubah, karena Sheet menutupinya dan punya tombol tutup sendiri |
 | Dropdown | Muncul dari tombol pemicunya |
 | Skeleton, spinner | Kirim form dan data yang dimuat |
-| Parallax | Hanya kedalaman scene hero terhadap pointer, serta cover studi kasus bila U8 tersedia. Tidak pada teks |
+| Parallax | Hanya cover studi kasus bila U8 tersedia. Tidak pada teks |
 
 Hover bergerak hanya pada `(hover: hover) and (pointer: fine)`.
 
@@ -240,25 +230,13 @@ Sengaja tidak dipakai:
 | Scroll vertikal yang dibelokkan menjadi horizontal | Mengambil kendali dari pengunjung |
 | Kursor kustom, ripple | Mengganggu kebiasaan pointer |
 | Typewriter, scramble, glitch | Menunda pesan dan buruk untuk pembaca layar |
-| Preloader | Menahan LCP. 3D dimuat di belakang poster |
+| Preloader | Menahan LCP |
 | SVG morphing, liquid shader, Lottie, Rive | Menambah bobot tanpa isi yang butuh |
-
-### Scene hero
-
-- Dua chevron ekstrusi tebal bertepi halus, saling berhadapan pada ujungnya. Kiri warna `foreground`, kanan `primary`. Material matte, satu cahaya utama dan satu cahaya lembut, bayangan dihitung di shader sederhana atau tidak ada.
-- Keadaan awal: ada celah yang jelas. Paling banyak 200 butir sinyal (`InstancedMesh`) bergerak dari kiri dan sebagian menyeberang.
-- Celah menutup hingga membentuk X, lalu satu pulsa melewatinya. Keduanya selesai paling lambat pada 70% scroll hero, karena setelah itu titik tengah X lewat di bawah header. Scroll balik mengembalikannya.
-- Pointer menggeser kamera maks 3 derajat dengan peredaman.
-- Anggaran: DPR maks 1.75, 60fps di laptop, 30fps di ponsel menengah. Tanpa post-processing, tekstur, atau model eksternal.
-- Render berhenti saat canvas di luar viewport atau tab tersembunyi. Tombol pause tersedia.
-- Canvas `aria-hidden`. Makna sudah ada di teks.
-
-Poster SVG statis dengan bentuk yang sama tampil lebih dulu, dan tetap dipakai bila: reduced motion, `Save-Data`, WebGL tidak ada, context hilang, atau chunk gagal dimuat. Three dimuat dinamis setelah halaman idle, hanya di beranda.
 
 ### Aturan wajib
 
 - Semua GSAP lewat `useGSAP` dengan scope, di dalam `gsap.matchMedia()`.
-- Reduced motion: tanpa scrub, parallax, split, tumpukan, dan 3D. Garis diagram langsung lengkap. Crossfade dan perubahan warna tetap ada.
+- Reduced motion: tanpa scrub, parallax, split, dan tumpukan. Garis diagram langsung lengkap. Crossfade dan perubahan warna tetap ada.
 - Animasi hanya `transform` dan `opacity`, kecuali `stroke-dashoffset` dan tinggi accordion.
 - State awal tersembunyi dipasang oleh JavaScript, bukan CSS atau HTML, agar konten muncul bila script gagal.
 - H1 dan elemen LCP tidak boleh menunggu JavaScript untuk terlihat. Split text beranda hanya menggeser baris, tidak menyembunyikannya.

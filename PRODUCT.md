@@ -27,7 +27,7 @@ Discovery call gratis 30 menit, proposal dalam 48 jam, kontrak, lalu pengerjaan 
 Enam layanan dan empat model kerja sama, lihat `docs/CONTENT.md`. Form belum menerima lead di produksi sampai backend siap. Xyn ERP dan Xyn POS masih direncanakan.
 
 ## Brand Commitments
-Nama XYN (Extended Synaptic), tagline "Extend Your Limits.", palet biru `#005FFF`, font DM Sans, suara percaya diri tapi hangat. User meminta gaya bersih ala Apple dan shadcn, dengan animasi GSAP dan Three.js.
+Nama XYN (Extended Synaptic), tagline "Extend Your Limits.", palet biru `#005FFF`, font DM Sans, suara percaya diri tapi hangat. User meminta gaya bersih ala Apple dan shadcn, dengan animasi GSAP. Hero 3D dibatalkan (D-34).
 
 ## Evidence on Hand
 Enam studi kasus dari latar belakang founder dan tiga artikel. Tidak ada logo, foto, screenshot, testimoni, sertifikasi, atau jumlah klien. Jangan membuatnya.

@@ -176,7 +176,7 @@
   },
   {
     "slug": "industrial-cmms",
-    "title": "CMMS for Machine Maintenance",
+    "title": "Machine Maintenance System (CMMS)",
     "summary": "One system for machine maintenance schedules, work orders, and spare parts at a manufacturing company.",
     "industry": "manufacturing",
     "clientLabel": "Manufacturing company",
@@ -255,7 +255,7 @@
     "technologies": ["Laravel", "PostgreSQL", "Livewire", "Tailwind CSS", "Chart.js"],
     "outcomes": [
       "Preventive maintenance compliance rose from about 40% to about 90%",
-      "Mean Time Between Failures (MTBF) improved as fewer maintenance tasks were missed",
+      "The time between machine failures (MTBF) grew longer as fewer maintenance tasks were missed",
       "Spare parts stockouts fell by 70% with automated reorder alerts",
       "Maintenance history is fully digital, with no paper work orders"
     ]
@@ -476,14 +476,14 @@
   {
     "slug": "kubernetes-monitoring",
     "title": "Kubernetes Infrastructure and Monitoring",
-    "summary": "A textile company's internal applications moved from bare servers to Kubernetes, with automated deployments and central monitoring.",
+    "summary": "A textile company's internal applications moved from servers without containers to Kubernetes, with automated deployments and central monitoring.",
     "industry": "manufacturing",
     "clientLabel": "Textile company",
     "period": "2024–2025",
     "cover": null,
     "featured": true,
     "role": "DevOps / Infrastructure Engineer",
-    "problem": "The company's internal applications ran on bare servers without container orchestration, CI/CD, or monitoring. Deployments were manual and risky. Nobody could see application health or performance.",
+    "problem": "The company's internal applications ran directly on servers without containers, CI/CD, or monitoring. Deployments were manual and risky. Nobody could see application health or performance.",
     "solution": "XYN's founder designed and implemented the infrastructure. GitHub Actions triggers a Docker build, then ArgoCD deploys the result to Kubernetes. Prometheus collects metrics, Loki and Promtail collect logs, and both appear in Grafana. The infrastructure is in production and actively maintained.",
     "features": [
       "Kubernetes cluster with namespace separation",
@@ -605,7 +605,7 @@
     ],
     "outcomes": [
       "Deployment time went from 30+ minutes by hand to under 5 minutes automated",
-      "Deployments run without downtime through rolling updates",
+      "The applications stay available while a new version is released",
       "Metrics, logs, and alerts are visible in one Grafana dashboard",
       "Issues are detected in minutes, down from hours",
       "The foundation is reusable as XYN's standard Kubernetes deployment template"
