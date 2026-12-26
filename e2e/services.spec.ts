@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -130,6 +131,22 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     });
   }
 }
+
+test("services fit a phone with 200% text", async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of locales.flatMap(paths)) {
+    await open(page, path);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+  }
+});
+
+// They would also render on demand, so only the build output tells.
+test("every service is generated at build time", () => {
+  const { routes } = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
+  expect(Object.keys(routes)).toEqual(expect.arrayContaining(locales.flatMap(paths)));
+});
 
 test("services are complete without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
