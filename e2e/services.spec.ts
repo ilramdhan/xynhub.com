@@ -33,6 +33,9 @@ test("from the index to a service to the contact page", async ({ page }) => {
   ).toHaveAttribute("href", contact);
   await page.getByRole("link", { name: "Bahas layanan ini" }).click();
   await expect(page).toHaveURL(contact);
+  await expect(page.getByRole("combobox", { name: "Layanan yang dibutuhkan" })).toHaveText(
+    "Desain UI/UX dan produk",
+  );
 });
 
 test("unknown slugs answer 404", async ({ page }) => {
