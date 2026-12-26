@@ -102,7 +102,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P7-1 | Pada teks 200% di 390px, kata panjang di H1 dan `CtaBand` terpotong. Bila hanya teks yang diperbesar 200% lewat CSS, header melebarkan halaman 1440px. Tidak terjadi lewat pengaturan ukuran font browser |
 | P7-1 | Filter `/work` tetap tampil tetapi mati bila file JS gagal dimuat. Semua proyek tetap terbaca |
 | `/work` | Indeks membaca halaman pertama API saja, 12 proyek. Ikuti `meta.nextCursor` bila lebih |
-| Disk | Mac hanya punya sekitar 400 MB kosong saat W7. Tiap worktree butuh sekitar 800 MB dan satu run e2e sempat gagal karena `ENOSPC` |
+| Disk | Tiap worktree butuh sekitar 800 MB. Satu run e2e di W7 gagal karena `ENOSPC` saat disk hampir penuh. Periksa `df -h` sebelum mengirim implementer paralel |
 | E2E paralel | Dua `pnpm start` bersamaan di checkout yang sama bertabrakan saat menyalin `.next/static`. Naikkan `--workers`, jangan memakai dua shard |
 
 ## Log
