@@ -1,0 +1,51 @@
+# State
+
+Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
+
+**Fase aktif:** P0
+**Task berikutnya:** P0-1
+**Terakhir diperbarui:** 2026-12-26
+
+**Base review:** commit awal, `git rev-list --max-parents=0 HEAD`
+
+## Progres
+
+| Fase | Status | Catatan |
+| --- | --- | --- |
+| Persiapan dokumen | Selesai | Belum ada kode aplikasi |
+| P0 Fondasi repo | Belum | |
+| P1 Design system dan shell | Belum | |
+| P2 Kontrak, mock, konten | Belum | |
+| P3 Halaman | Belum | |
+| P4 Form dan proteksi | Belum | |
+| P5 Motion dan 3D | Belum | |
+| P6 Hardening dan deploy | Belum | |
+| P7 QA dan rilis | Belum | |
+| P8 Serah terima backend | Belum | |
+
+## Menunggu user
+
+Tidak menghalangi P0 sampai P5, kecuali disebutkan.
+
+| # | Kebutuhan | Dibutuhkan pada | Default sementara |
+| --- | --- | --- | --- |
+| U1 | File logo SVG. Tidak ada satu pun di folder brand | P7 | Wordmark "XYN" dengan Syne 800 |
+| U2 | Izin menampilkan nama PT. Mutu Gading Tekstil (2 studi kasus) | P7 | Ditulis "Perusahaan tekstil" |
+| U3 | Akun media sosial mana yang sudah aktif. Dokumen brand masih menandai "Claim now" | P7 | Hanya email dan WhatsApp |
+| U4 | Tanggal efektif Privacy Policy dan ToS, serta review hukum | P7 | Halaman ditandai noindex |
+| U5 | Akses Vercel, Cloudflare, Upstash, dan key Turnstile | P6 | Test key Turnstile |
+| U6 | Backend untuk menerima lead | Sebelum form aktif di produksi | Form menampilkan WhatsApp dan email |
+| U7 | Foto asli founder atau tempat kerja | P7 | Tanpa foto. Tidak memakai foto stok sebagai tim |
+| U8 | Screenshot proyek yang boleh dipublikasikan | P7 | Diagram modul sistem |
+| U9 | ID Google Analytics 4 | P6 | Analitik mati, tanpa banner |
+| U11 | Menyetujui isi layanan dan diagram studi kasus | Akhir P2-2 | Tidak ada, P3-0 menunggu |
+| U10 | URL repo GitHub, publik atau privat, dan paketnya | P0-4 | CI ditulis dan diuji lokal saja |
+
+## Log
+
+Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
+
+- 2026-12-26 · persiapan · commit awal di `main`, belum di-push
+- 2026-12-26 · persiapan · 15 temuan audit dokumen dan 3 catatan ringan diperbaiki · lint OpenAPI dan pemeriksaan silang dokumen
+- 2026-12-26 · persiapan · DESIGN direvisi dengan skill desain, 10 skill ditambahkan ke repo · belum ada UI yang bisa diuji
+- 2026-12-26 · persiapan · dokumen, kontrak API, dan rencana fase ditulis

@@ -1,0 +1,31 @@
+# Keputusan
+
+Tambahkan di atas. Jangan menghapus, tandai "diganti oleh D-xx". Format: keputusan, alasan, kapan ditinjau.
+
+| ID | Keputusan | Alasan | Tinjau bila |
+| --- | --- | --- | --- |
+| D-25 | Skema layanan tanpa `problem` dan `deliverables`, studi kasus mendapat `diagram` | Sumber brand tidak memuat dua field itu, dan mewajibkannya mendorong agent mengarang | User menyediakan isinya |
+| D-24 | `APP_ENV` sebagai satu-satunya penanda lingkungan | `NODE_ENV` sama di test dan produksi, dan `VERCEL_ENV` tidak ada di Docker | Tidak ada |
+| D-23 | Tambah `remark-gfm`, `lucide-react`, `server-only`, Prettier, Redocly, dan paket bawaan shadcn | Dibutuhkan task tetapi belum tercantum | Tidak ada |
+| D-22 | Fable hanya untuk P3-0, P5-3, serta review P4 dan P7-1 | Diizinkan user. Empat titik ini paling menentukan hasil atau paling mahal bila salah: arah visual, scene 3D, keamanan form, dan audit akhir | Biaya atau hasilnya tidak sepadan |
+| D-21 | Skill desain dibagi per tahap, bukan dimuat bersamaan | Beberapa saling bertentangan dan konteks sub-agent terbatas | Hasil terlihat tidak konsisten |
+| D-20 | Tanpa fade-in per section, tanpa marquee, dan tanpa scroll vertikal yang dibelokkan ke horizontal | Tiga skill menyebutnya ciri template AI atau scroll-jacking. Horizontal tetap ada sebagai geser native | User memintanya kembali |
+| D-19 | Hero memakai dua chevron yang menutup menjadi X, bukan jaringan partikel | Jaringan titik dan garis adalah klise situs teknologi. Bentuk ini berasal dari nama XYN dan arti sinaps | Logo asli tersedia (U1) |
+| D-18 | GitHub tidak memegang akses ke server produksi | Kebocoran di CI tidak menjadi kebocoran server | Deploy ke server lebih dari sekali seminggu |
+| D-17 | Gerbang produksi di Vercel Deployment Checks, hanya `main`, tanpa branch staging | Berlaku juga untuk repo privat di GitHub Free. Preview sudah ada per pull request | Tim lebih dari tiga orang |
+| D-16 | GA4 dengan banner persetujuan | Diminta di checklist brand 3.3 dan 3.10. Mati bila ID kosong | Tidak dipakai setelah tiga bulan |
+| D-15 | Efek kursor kustom, typewriter, glitch, preloader, morphing, liquid shader, Lottie, dan Rive tidak dipakai | Bertentangan dengan desain tenang atau memperlambat pesan utama | User memintanya |
+| D-14 | Scroll native, tanpa Lenis | ScrollTrigger bekerja di scroll native. Scroll buatan membawa risiko aksesibilitas dan input | Scrub terasa patah di perangkat nyata |
+| D-13 | Tanpa drei | Hanya satu scene kecil | Butuh loader model atau kontrol |
+| D-12 | CSP tanpa nonce | Nonce memaksa render dinamis. Lihat `SECURITY.md` | Ada login atau konten dari pengunjung |
+| D-11 | Cloudflare hanya DNS dan Turnstile saat di Vercel | Tidak direkomendasikan Vercel dan mematikan Bot Protection miliknya | Pindah ke server sendiri |
+| D-10 | Mock di proses yang sama dengan `Request`/`Response`, tanpa MSW | Satu jalur kode, tanpa server tambahan, bisa dibuild | Tidak ada |
+| D-09 | Form tidak menerima lead di produksi selama masih mock | Lead asli akan hilang tanpa jejak | Backend siap |
+| D-08 | REST dengan OpenAPI 3.1, bukan gRPC | Kontrak bisa dipakai Laravel maupun Go dan mudah diuji. Backend boleh gRPC di dalamnya | Tidak ada |
+| D-07 | Generator `@hey-api/openapi-ts` | `openapi-typescript` 7 hanya mendukung TypeScript 5 | Versi 1.0 rilis |
+| D-06 | TypeScript 6.0.3 | `typescript-eslint` belum mendukung 6.1 ke atas | Dukungan TypeScript 7 keluar |
+| D-05 | Default bahasa ID, URL selalu berprefiks | Pasar utama Indonesia. URL eksplisit mudah di-cache dan baik untuk hreflang | Tidak ada |
+| D-04 | Tema awal light, ikut sistem | Permintaan desain bersih ala Apple dan shadcn | Tidak ada |
+| D-03 | Palet biru `#005FFF`, bukan hitam/cyan | Dokumen brand identity lebih rinci dan dipakai dokumen lain. Hitam/cyan hanya ada di `CLAUDE.md` brand | User menyatakan sebaliknya |
+| D-02 | Harga tidak ditampilkan selain "mulai dari" di FAQ | Rate card bertanda internal | User ingin halaman harga |
+| D-01 | Next.js satu aplikasi, bukan Astro atau monorepo | Sesuai keahlian dan stack XYN, bisa Vercel dan Docker, form dan BFF di satu tempat | Aplikasi kedua muncul |

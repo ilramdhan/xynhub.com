@@ -1,0 +1,473 @@
+openapi: 3.1.0
+info:
+  title: XYN Public Content and Leads API
+  version: 1.0.0
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+  description: >
+    Contract between the Next.js server and the future backend. Browsers never
+    call this API. See docs/API.md for behaviour that a schema cannot express.
+servers:
+  - url: https://api.xynhub.com/v1
+    description: Planned production backend
+security:
+  - serviceToken: []
+tags:
+  - name: Content
+    description: Read-only published content
+  - name: Leads
+    description: Visitor submissions
+paths:
+  /services:
+    get:
+      tags: [Content]
+      operationId: listServices
+      summary: List services in display order
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/ServiceSummary' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /services/{slug}:
+    get:
+      tags: [Content]
+      operationId: getService
+      summary: Get one service
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: Service
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: '#/components/schemas/Service' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /case-studies:
+    get:
+      tags: [Content]
+      operationId: listCaseStudies
+      summary: List case studies in display order
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: industry
+          in: query
+          schema: { $ref: '#/components/schemas/Industry' }
+      responses:
+        '200':
+          description: Case studies
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/CaseStudySummary' }
+                  meta: { $ref: '#/components/schemas/PageMeta' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /case-studies/{slug}:
+    get:
+      tags: [Content]
+      operationId: getCaseStudy
+      summary: Get one case study
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: Case study
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: '#/components/schemas/CaseStudy' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /articles:
+    get:
+      tags: [Content]
+      operationId: listArticles
+      summary: List published articles, newest first
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Articles
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/ArticleSummary' }
+                  meta: { $ref: '#/components/schemas/PageMeta' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /articles/{slug}:
+    get:
+      tags: [Content]
+      operationId: getArticle
+      summary: Get one published article
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: Article
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: '#/components/schemas/Article' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /faqs:
+    get:
+      tags: [Content]
+      operationId: listFaqs
+      summary: List all FAQs in display order
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: FAQs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Faq' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /products:
+    get:
+      tags: [Content]
+      operationId: listProducts
+      summary: List Xyn Hub ecosystem brands in display order
+      parameters:
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: Ecosystem brands
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Product' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /leads:
+    post:
+      tags: [Leads]
+      operationId: createLead
+      summary: Store a project enquiry
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Receipt' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+  /waitlist-entries:
+    post:
+      tags: [Leads]
+      operationId: createWaitlistEntry
+      summary: Join the waitlist of a planned product
+      description: Joining twice with the same email and product returns 201 so that membership is not disclosed.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WaitlistInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Receipt' }
+        '4XX': { $ref: '#/components/responses/Problem' }
+        '5XX': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer
+      description: Server-to-server token held only by the Next.js server
+  parameters:
+    Locale:
+      name: locale
+      in: query
+      required: true
+      schema: { $ref: '#/components/schemas/Locale' }
+    Slug:
+      name: slug
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Slug' }
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque value from meta.nextCursor
+      schema: { type: string, maxLength: 200 }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 12 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Replays compare the body without consentedAt, which the caller regenerates on every attempt
+      schema: { type: string, format: uuid }
+  responses:
+    Receipt:
+      description: Stored
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data]
+            properties:
+              data: { $ref: '#/components/schemas/Receipt' }
+    Problem:
+      description: RFC 9457 problem details
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Locale: { type: string, enum: [id, en] }
+    Slug: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$', maxLength: 80 }
+    Industry:
+      type: string
+      enum: [manufacturing, retail, finance, technology]
+    PageMeta:
+      type: object
+      required: [nextCursor]
+      properties:
+        nextCursor: { type: [string, 'null'] }
+    Image:
+      type: object
+      required: [src, alt, width, height]
+      properties:
+        src: { type: string, description: Site-relative path or an https URL on an allowed host }
+        alt: { type: string }
+        width: { type: integer, minimum: 1 }
+        height: { type: integer, minimum: 1 }
+    ServiceSummary:
+      type: object
+      required: [slug, title, summary, featured]
+      properties:
+        slug: { $ref: '#/components/schemas/Slug' }
+        title: { type: string }
+        summary: { type: string }
+        featured: { type: boolean }
+    Service:
+      allOf:
+        - $ref: '#/components/schemas/ServiceSummary'
+        - type: object
+          required: [description, activities, technologies, relatedCaseStudySlugs, relatedFaqIds]
+          properties:
+            description: { type: string }
+            activities: { type: array, items: { type: string } }
+            technologies: { type: array, items: { type: string } }
+            relatedCaseStudySlugs:
+              type: array
+              items: { $ref: '#/components/schemas/Slug' }
+            relatedFaqIds: { type: array, items: { type: string } }
+    CaseStudySummary:
+      type: object
+      required: [slug, title, summary, industry, clientLabel, period, cover, featured]
+      properties:
+        slug: { $ref: '#/components/schemas/Slug' }
+        title: { type: string }
+        summary: { type: string }
+        industry: { $ref: '#/components/schemas/Industry' }
+        clientLabel: { type: string, description: Public client description. Anonymised unless permission exists }
+        period: { type: string, examples: ['2024–2025'] }
+        cover:
+          oneOf:
+            - $ref: '#/components/schemas/Image'
+            - type: 'null'
+        featured: { type: boolean }
+    CaseStudy:
+      allOf:
+        - $ref: '#/components/schemas/CaseStudySummary'
+        - type: object
+          required: [role, problem, solution, features, diagram, technologies, outcomes]
+          properties:
+            role: { type: string }
+            problem: { type: string }
+            solution: { type: string }
+            features: { type: array, items: { type: string } }
+            diagram: { $ref: '#/components/schemas/SystemDiagram' }
+            technologies: { type: array, items: { type: string } }
+            outcomes: { type: array, items: { type: string } }
+    SystemDiagram:
+      type: object
+      description: Modules of the delivered system. Edges exist only where the source states a relation
+      required: [nodes, edges]
+      properties:
+        nodes:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id: { $ref: '#/components/schemas/Slug' }
+              label: { type: string }
+        edges:
+          type: array
+          items:
+            type: object
+            required: [from, to]
+            properties:
+              from: { $ref: '#/components/schemas/Slug' }
+              to: { $ref: '#/components/schemas/Slug' }
+    ArticleSummary:
+      type: object
+      required: [slug, title, excerpt, category, publishedAt, updatedAt, readingMinutes, authorName]
+      properties:
+        slug: { $ref: '#/components/schemas/Slug' }
+        title: { type: string }
+        excerpt: { type: string }
+        category: { type: string }
+        publishedAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        readingMinutes: { type: integer, minimum: 1 }
+        authorName: { type: string }
+    Article:
+      allOf:
+        - $ref: '#/components/schemas/ArticleSummary'
+        - type: object
+          required: [bodyMarkdown]
+          properties:
+            bodyMarkdown: { type: string, description: CommonMark. Raw HTML is not rendered }
+    Faq:
+      type: object
+      required: [id, category, question, answer]
+      properties:
+        id: { type: string }
+        category:
+          type: string
+          enum: [about, services, technology, process, pricing, support, legal, ecosystem]
+        question: { type: string }
+        answer: { type: string }
+    Product:
+      type: object
+      required: [slug, name, tagline, description, status, waitlistOpen]
+      properties:
+        slug: { $ref: '#/components/schemas/Slug' }
+        name: { type: string }
+        tagline: { type: [string, 'null'] }
+        description: { type: string }
+        status: { type: string, enum: [active, planned, future] }
+        waitlistOpen: { type: boolean }
+    LeadInput:
+      type: object
+      additionalProperties: false
+      required: [name, email, service, message, locale, consentedAt]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        email: { type: string, format: email, maxLength: 254 }
+        company: { type: string, maxLength: 120 }
+        phone: { type: string, pattern: '^\+[1-9][0-9]{7,14}$', description: E.164 }
+        service:
+          type: string
+          enum:
+            - custom-software
+            - it-consulting
+            - developer-talent
+            - cloud-infrastructure
+            - product-design
+            - maintenance-support
+            - unsure
+        budget:
+          type: string
+          enum: [under-15m, 15m-50m, 50m-150m, 150m-500m, over-500m, unsure]
+          description: Range in Indonesian rupiah, m means million
+        message: { type: string, minLength: 20, maxLength: 4000 }
+        locale: { $ref: '#/components/schemas/Locale' }
+        consentedAt: { type: string, format: date-time }
+    WaitlistInput:
+      type: object
+      additionalProperties: false
+      required: [email, product, locale, consentedAt]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        product: { type: string, enum: [xyn-erp, xyn-pos] }
+        locale: { $ref: '#/components/schemas/Locale' }
+        consentedAt: { type: string, format: date-time }
+    Receipt:
+      type: object
+      required: [id, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+    Problem:
+      type: object
+      required: [type, title, status, code, requestId]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        code:
+          type: string
+          enum:
+            - validation_failed
+            - unauthorized
+            - not_found
+            - idempotency_conflict
+            - payload_too_large
+            - rate_limited
+            - internal_error
+            - unavailable
+        detail: { type: string }
+        requestId: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, code]
+            properties:
+              field: { type: string }
+              code: { type: string }
