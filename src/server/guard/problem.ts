@@ -37,16 +37,23 @@ export class GuardError extends Error {
   }
 }
 
+/** Reduces anything thrown in a route to a code and a reason that is safe to log. */
+export function toGuardError(error: unknown): GuardError {
+  if (error instanceof GuardError) return error;
+  if (error instanceof ApiError) {
+    const { code, message: reason, errors, retryAfter } = error;
+    return code in PROBLEMS
+      ? new GuardError(code as Code, { reason, errors, retryAfter })
+      : new GuardError("internal_error", { reason });
+  }
+  // Only the name: the message of an unknown error can quote the body.
+  const reason = error instanceof Error ? error.name : "unknown error";
+  return new GuardError("internal_error", { reason });
+}
+
 /** Turns anything thrown in a route into a response. Unknown errors become a bare 500. */
 export function problem(error: unknown, requestId: string): Response {
-  let code: Code = "internal_error";
-  let details: Details = {};
-  if (error instanceof GuardError) {
-    ({ code, details } = error);
-  } else if (error instanceof ApiError && error.code in PROBLEMS) {
-    code = error.code as Code;
-    details = { errors: error.errors };
-  }
+  const { code, details } = toGuardError(error);
   const [status, title] = PROBLEMS[code];
   const { errors, retryAfter } = details;
   return Response.json(
