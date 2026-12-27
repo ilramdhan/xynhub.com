@@ -53,6 +53,8 @@ const schema = z
       reject("UPSTASH_REDIS_REST_URL", "Set together with UPSTASH_REDIS_REST_TOKEN");
     }
     if (env.APP_ENV === "production") {
+      // next.config.ts leaves out HSTS on http.
+      if (!env.SITE_URL.startsWith("https:")) reject("SITE_URL", "Must be https in production");
       if (env.ALLOW_MOCK_WRITES) reject("ALLOW_MOCK_WRITES", "Not allowed in production");
       if (TURNSTILE_TEST_SECRET.test(env.TURNSTILE_SECRET_KEY)) {
         reject("TURNSTILE_SECRET_KEY", "Test secrets are not allowed in production");

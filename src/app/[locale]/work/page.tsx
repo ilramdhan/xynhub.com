@@ -5,7 +5,7 @@ import { Section } from "@/components/layout/section";
 import { CaseStudyDiagram } from "@/components/sections/case-study-diagram";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
-import { TitleLink } from "@/components/sections/title-link";
+import { CaseStudyTitle, TitleLink } from "@/components/sections/title-link";
 import { pageMetadata } from "@/lib/metadata";
 import { getCaseStudies, getCaseStudy } from "@/server/api/content";
 import type { CaseStudy } from "@/server/api/generated";
@@ -95,7 +95,7 @@ function Heading({ project, className }: { project: CaseStudy; className: string
     <>
       <h2 className={className}>
         <TitleLink href={`/work/${project.slug}`} label={t("view", { title: project.title })}>
-          {project.title}
+          <CaseStudyTitle slug={project.slug}>{project.title}</CaseStudyTitle>
         </TitleLink>
       </h2>
       <p className="text-sm text-muted-foreground">{project.clientLabel}</p>

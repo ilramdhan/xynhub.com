@@ -64,10 +64,12 @@ export function DrawLinesEffect({ target, late }: EffectProps) {
       // Not on paper: a printed diagram needs its lines, seen before or not.
       gsap.matchMedia().add(`screen and ${motionOk}`, (context) => {
         if (drawn.current) return;
-        const paths = gsap.utils.toArray<SVGPathElement>("[role=img] path", root);
+        const paths = gsap.utils.toArray<SVGPathElement>("[role=img] path:not([data-head])", root);
+        // Arrow heads show where a line has arrived, so they wait for the lines.
+        const heads = gsap.utils.toArray<SVGPathElement>("[role=img] path[data-head]", root);
         // Hidden with opacity, not with dashes: lengths are only known once an SVG is displayed,
         // and a resize before the start may display another one.
-        gsap.set(paths, { opacity: 0 });
+        gsap.set([...paths, ...heads], { opacity: 0 });
         const draw = () => {
           gsap.set(paths, { clearProps: "opacity" });
           gsap.fromTo(
@@ -83,6 +85,12 @@ export function DrawLinesEffect({ target, late }: EffectProps) {
               stagger: 0.06,
               // Whole lines again, whatever the size of the window becomes.
               clearProps: "strokeDasharray,strokeDashoffset",
+              onComplete: () => {
+                if (!heads.length) return;
+                context.add(() => {
+                  gsap.to(heads, { opacity: 1, duration: duration.base, clearProps: "opacity" });
+                });
+              },
             },
           );
         };
