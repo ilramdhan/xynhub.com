@@ -1,0 +1,55 @@
+name: Smoke
+
+# https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events
+# Runs on main and shows up there, not on the pull request.
+run-name: Smoke ${{ github.event.client_payload.environment }} ${{ github.event.client_payload.git.shortSha }}
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+
+permissions: {}
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # The bypass secret goes to this URL. A failure here stops the job before the secret is read.
+      - name: Check the deployment URL
+        env:
+          DEPLOYMENT_URL: ${{ github.event.client_payload.url }}
+          VERCEL_PROJECT: ${{ vars.VERCEL_PROJECT }}
+          VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE }}
+          LC_ALL: C
+        run: |
+          : "${VERCEL_PROJECT:?Set the GitHub variable VERCEL_PROJECT}"
+          : "${VERCEL_SCOPE:?Set the GitHub variable VERCEL_SCOPE}"
+          # Quoted parts match literally. The hash has 9 characters, so branch URLs do not match:
+          # https://vercel.com/docs/deployments/generated-urls#url-components
+          if [[ $DEPLOYMENT_URL != https://xynhub.com &&
+            ! $DEPLOYMENT_URL =~ ^https://"$VERCEL_PROJECT"-[a-z0-9]{9}-"$VERCEL_SCOPE"\.vercel\.app$ ]]; then
+            printf 'Not a deployment of this project: %q\n' "$DEPLOYMENT_URL"
+            exit 1
+          fi
+      # Always main. The commit in the payload would run pull request code next to the secret.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      # No report is uploaded: this repo is public and a trace holds the bypass cookie.
+      - name: Test the deployment
+        env:
+          E2E_BASE_URL: ${{ github.event.client_payload.url }}
+          E2E_APP_ENV: ${{ github.event.client_payload.environment }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          : "${VERCEL_AUTOMATION_BYPASS_SECRET:?Set the GitHub secret VERCEL_AUTOMATION_BYPASS_SECRET}"
+          pnpm e2e --project=chromium-desktop

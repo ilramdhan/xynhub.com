@@ -362,7 +362,7 @@ Bentuk chevron dihapus atas permintaan user, lihat D-34.
 - **Selesai jika:** mematikan satu replika tidak menyebabkan request gagal.
 - **Verifikasi:** `docker compose up`, e2e terhadap container, `docker exec` memastikan user bukan root, dan tidak ada secret di `docker history`
 
-### P6-3. Vercel, Cloudflare, dan CD · langsung, keamanan
+### P6-3. Vercel, Cloudflare, dan CD · langsung, keamanan · bagian repo selesai
 
 - **Butuh user:** U5 · **Baca:** CICD (Vercel, gerbang rilis), SECURITY
 - **File:** `docs/DEPLOYMENT.md`, `.github/workflows/{smoke,scheduled}.yml`
