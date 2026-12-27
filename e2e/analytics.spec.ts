@@ -119,15 +119,43 @@ test.describe("with an ID", () => {
     expect(requests).toHaveLength(1);
   });
 
-  test("a withdrawal in another tab disables this one", async ({ page, context }) => {
+  test("withdrawing keeps a half-filled form, and the tag goes on the next page", async ({
+    page,
+  }) => {
+    const requests = await google(page);
+    await page.goto("/id/contact");
+    await allow(page).click();
+    await expect.poll(() => requests.length).toBe(1);
+    const message = page.locator("main [name=message]");
+    await message.fill("Kami perlu sistem perawatan mesin.");
+    await settings(page).click();
+    await decline(page).click();
+    await expect(banner(page)).toHaveCount(0);
+    expect(await page.evaluate((name) => window[`ga-disable-${name}`], id!)).toBe(true);
+    expect(await cookies(page)).toEqual([]);
+    // A reload would have started by now.
+    await page.waitForTimeout(500);
+    await expect(message).toHaveValue("Kami perlu sistem perawatan mesin.");
+
+    const reloaded = page.waitForEvent("load");
+    await toAbout(page);
+    await reloaded;
+    expect(await layer(page)).toEqual([]);
+    expect(requests).toHaveLength(1);
+  });
+
+  test("a withdrawal in another tab removes the tag from this one", async ({ page, context }) => {
     await google(page);
     await page.goto("/id");
     await allow(page).click();
     const other = await context.newPage();
     await other.goto("/id");
     await settings(other).click();
+    const reloaded = page.waitForEvent("load");
     await decline(other).click();
-    await expect.poll(() => page.evaluate((name) => window[`ga-disable-${name}`], id!)).toBe(true);
+    await reloaded;
+    await expect(settings(page)).toBeVisible();
+    expect(await layer(page)).toEqual([]);
   });
 
   test("WhatsApp clicks are counted only with consent", async ({ page, context }) => {
@@ -221,24 +249,61 @@ test.describe("with an ID", () => {
     await expect(settings(page)).toBeFocused();
   });
 
-  test("never covers what has the keyboard focus", async ({ page, browserName }) => {
-    test.skip(browserName === "webkit", "Safari skips links by default");
-    await page.setViewportSize({ width: 390, height: 700 });
+  for (const [width, height, text] of [
+    [390, 700, "100%"],
+    // 1280x1024 at 400% zoom, the reference size of WCAG 1.4.10.
+    [320, 256, "100%"],
+    [320, 568, "200%"],
+  ] as const)
+    test(`never covers what has the keyboard focus, ${width}x${height} at ${text}`, async ({
+      page,
+      browserName,
+    }) => {
+      test.skip(browserName === "webkit", "Safari skips links by default");
+      await page.setViewportSize({ width, height });
+      await page.goto("/id/contact");
+      await page.addStyleTag({ content: `html { font-size: ${text} }` });
+      await expect(banner(page)).toBeAttached();
+      const position = () => banner(page).evaluate((element) => getComputedStyle(element).position);
+      await expect.poll(position).toBe(height === 700 ? "sticky" : "static");
+      for (let step = 0; step < 60; step++) {
+        await page.keyboard.press("Tab");
+        const hidden = await page.evaluate(() => {
+          const element = document.activeElement!;
+          const region = document.querySelector("section[aria-label='Persetujuan analitik']")!;
+          if (region.contains(element) || element === document.body) return null;
+          const { bottom, height } = element.getBoundingClientRect();
+          const { top } = region.getBoundingClientRect();
+          // Something taller than the room above the banner (and below the header) cannot fit.
+          return height <= top - 64 && bottom > top + 1 ? element.outerHTML.slice(0, 200) : null;
+        });
+        expect(hidden).toBeNull();
+      }
+    });
+
+  test("takes a click while the page changes", async ({ page }) => {
+    await google(page);
     await page.goto("/id");
-    await expect(banner(page)).toBeVisible();
-    for (let step = 0; step < 60; step++) {
-      await page.keyboard.press("Tab");
-      const hidden = await page.evaluate(() => {
-        const element = document.activeElement!;
-        const region = document.querySelector("section[aria-label='Persetujuan analitik']")!;
-        if (region.contains(element) || element === document.body) return null;
-        const { bottom, height } = element.getBoundingClientRect();
-        const { top } = region.getBoundingClientRect();
-        // Something taller than the room above the banner (and below the header) cannot fit.
-        return height <= top - 64 && bottom > top + 1 ? element.outerHTML.slice(0, 200) : null;
-      });
-      expect(hidden).toBeNull();
-    }
+    test.skip(!(await page.evaluate(() => "startViewTransition" in document)), "no transitions");
+    await page.addStyleTag({
+      content:
+        "::view-transition-old(*), ::view-transition-new(*) { animation-duration: 3s !important }",
+    });
+    await page.evaluate(() => {
+      const native = document.startViewTransition.bind(document);
+      document.startViewTransition = (options) => {
+        const transition = native(options);
+        void transition.ready.then(() => document.body.setAttribute("data-moving", ""));
+        void transition.finished.then(() => document.body.removeAttribute("data-moving"));
+        return transition;
+      };
+    });
+    const box = (await decline(page).boundingBox())!;
+    await page.getByRole("contentinfo").getByRole("link", { name: "Tentang" }).click();
+    await page.waitForSelector("body[data-moving]");
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    expect(await page.evaluate(() => localStorage.getItem("analytics-consent"))).toBe("denied");
+    await expect(page.locator("body[data-moving]")).toHaveCount(1);
   });
 
   for (const colorScheme of ["light", "dark"] as const) {

@@ -68,7 +68,9 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Form | Bila script Turnstile gagal dimuat, tidak ada tombol muat ulang. Pengunjung diarahkan ke WhatsApp dan email |
 | P6-2 | Belum diuji: revalidasi di filesystem read-only setelah lebih dari 1 jam, env tidak valid menjadi `unhealthy`, dan e2e terhadap container. `playwright.config.ts` selalu menjalankan server sendiri, jadi e2e container butuh config sementara |
 | P6-3, P6-5 | Header mengikuti `SITE_URL` saat build, jadi image produksi dibuild dengan domain aslinya. HSTS dan `upgrade-insecure-requests` belum diuji di browser lewat https. Fitur Cloudflare yang menyisipkan script kemungkinan diblokir CSP |
-| P6-4 | Tambahkan domain Google Analytics ke CSP di `next.config.ts` dan konstanta `CSP` di `e2e/security.spec.ts` |
+| U9 | Sebelum ID GA4 asli dipasang: Kebijakan Privasi harus menyebut Google Analytics, cookie `_ga`, dan cara menarik izin (U4). Di properti GA4, aktifkan "page changes based on browser history events" dan matikan "Form interactions" |
+| U9, P6-3 | Analitik baru diuji dengan `gtag.js` tiruan. Uji request `collect` dan CSP dengan ID asli di preview |
+| Analitik | Banner hanya menempel di bawah layar bila tingginya paling banyak 40% layar. Selain itu ia berada di bawah footer. Bila izin ditarik saat form terisi, `gtag.js` langsung dinonaktifkan dan baru dibuang saat pindah halaman. Pada 320x700 banner menutupi sebagian CTA kedua di hero sampai pengunjung memilih atau menggulir. Klik tengah pada link WhatsApp tidak dihitung |
 | P6-5 | Jeda antar replika saat deploy bergilir minimal 5 detik setelah replika sehat, agar Caddy ikut menandainya sehat. Tolak image dengan `APP_ENV` selain `production`. Tunnel diarahkan ke `http://caddy:8080` |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |

@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { type Choice, choose, consent, start, stop, subscribe, track } from "@/lib/analytics";
 import { Container } from "./container";
 
@@ -15,6 +15,7 @@ export function ConsentBanner() {
   const t = useTranslations("layout");
   // `undefined` on the server and while hydrating, so a visitor who has chosen never sees it.
   const choice = useSyncExternalStore(subscribe, consent, () => undefined);
+  const pathname = usePathname();
   const [reopened, setReopened] = useState(false);
   const banner = useRef<HTMLElement>(null);
   const from = useRef<HTMLElement>(null);
@@ -23,7 +24,8 @@ export function ConsentBanner() {
   useEffect(() => {
     if (choice === "granted") start();
     else if (choice !== undefined) stop();
-  }, [choice]);
+    // Also on a page change, for a reload that had to wait.
+  }, [choice, pathname]);
 
   useEffect(() => {
     // ponytail: left clicks and Enter only. Add `auxclick` if middle clicks should count.
@@ -44,18 +46,26 @@ export function ConsentBanner() {
     };
   }, []);
 
-  // Keyboard focus scrolls to above the banner instead of landing under it.
-  useEffect(() => {
+  // Sticks only where it leaves room for the page. On a short screen or with enlarged text it waits
+  // below the footer instead.
+  useLayoutEffect(() => {
     const element = banner.current;
     if (!open || !element) return;
     const root = document.documentElement;
-    const observer = new ResizeObserver(() => {
-      root.style.scrollPaddingBottom = `${element.offsetHeight}px`;
-    });
+    const place = () => {
+      const height = element.offsetHeight;
+      const sticks = height <= window.innerHeight * 0.4;
+      element.style.position = sticks ? "sticky" : "static";
+      root.style.setProperty("--consent-height", sticks ? `${height}px` : "0px");
+    };
+    place();
+    const observer = new ResizeObserver(place);
     observer.observe(element);
+    window.addEventListener("resize", place);
     return () => {
       observer.disconnect();
-      root.style.scrollPaddingBottom = "";
+      window.removeEventListener("resize", place);
+      root.style.removeProperty("--consent-height");
     };
   }, [open]);
 
@@ -81,7 +91,7 @@ export function ConsentBanner() {
           from.current = event.relatedTarget as HTMLElement | null;
         }
       }}
-      className="sticky bottom-0 z-40 border-t bg-background [view-transition-name:consent] focus-visible:-outline-offset-2"
+      className="bottom-0 z-40 border-t bg-background focus-visible:-outline-offset-2"
     >
       <Container className="flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         <p className="max-w-[65ch] text-sm">

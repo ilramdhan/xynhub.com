@@ -63,6 +63,17 @@ export function start() {
   document.head.append(script);
 }
 
+/** Whether a reload would lose something the visitor filled in. */
+const typed = () =>
+  [
+    ...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      "main input, main textarea",
+    ),
+  ].some((field) => field.value !== field.defaultValue) ||
+  [...document.querySelectorAll("main select")].some(
+    (s) => (s as HTMLSelectElement).selectedIndex > 0,
+  );
+
 export function stop() {
   window[`ga-disable-${GA_ID}`] = true;
   // gtag.js sets its cookies on the widest domain that takes them.
@@ -73,6 +84,8 @@ export function stop() {
     if (name !== "_ga" && !name.startsWith("_ga_")) continue;
     for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
   }
+  // Only a new load removes a script that has run. The flag above holds until then.
+  if (window.gtag && !typed()) location.reload();
 }
 
 export function choose(choice: Choice) {
@@ -87,11 +100,7 @@ export function choose(choice: Choice) {
       // Blocked, so there is nothing to read either.
     }
   }
-  // A script that has run can only be removed by loading the page again.
-  const reload = choice === "denied" && !!window.gtag;
-  if (choice === "denied") stop();
   listeners.forEach((listener) => listener());
-  if (reload) location.reload();
 }
 
 /** Event names only, never anything the visitor typed. Does nothing without consent. */
