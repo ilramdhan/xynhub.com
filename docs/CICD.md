@@ -47,7 +47,7 @@ Analisis statis memakai CodeQL bila repo publik. Untuk repo privat, CodeQL memer
 5. `actions/checkout` memakai `persist-credentials: false`.
 6. Setiap job punya `timeout-minutes`. `concurrency` membatalkan run lama hanya pada pull request, bukan pada `main`.
 7. `pnpm install --frozen-lockfile`. Script install dependency hanya jalan untuk paket yang diizinkan di `pnpm-workspace.yaml`. `minimumReleaseAge: 1440` (menit) menahan versi yang terbit kurang dari sehari.
-8. Workflow yang memakai secret tidak menjalankan kode dari pull request. `smoke.yml` men-checkout `main` tanpa `ref` dan mengujinya terhadap URL yang sudah divalidasi milik proyek ini. Jangan memakai `deployment_status`, dan jangan menyalin contoh Vercel yang men-checkout `client_payload.git.sha`, karena keduanya menjalankan kode pull request bersama secret.
+8. Workflow yang memakai secret tidak menjalankan kode dari pull request. `smoke.yml` men-checkout `main` tanpa `ref` dan mengujinya hanya terhadap URL yang cocok dengan pola deployment proyek ini. Pola itu tidak membuktikan kepemilikan, tetapi payload hanya bisa dikirim pemegang akses tulis ke repo. Jangan memakai `deployment_status`, dan jangan menyalin contoh Vercel yang men-checkout `client_payload.git.sha`, karena keduanya menjalankan kode pull request bersama secret.
 9. Tidak memakai self-hosted runner.
 
 ## Dependency

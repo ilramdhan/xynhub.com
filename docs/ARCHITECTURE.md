@@ -8,7 +8,7 @@ Diperiksa di npm pada 2026-12-26. Versi dipasang persis (tanpa `^`) dan lockfile
 
 | Paket | Versi | Catatan |
 | --- | --- | --- |
-| Node.js | 24 LTS | CI, Docker, Vercel. Lokal boleh 22.13 ke atas |
+| Node.js | 24 LTS | CI, Docker, Vercel, dikunci lewat `engines`. Lokal boleh 22.13 ke atas, dengan peringatan dari pnpm |
 | pnpm | 12.28.0 | Lewat field `packageManager`. Di Vercel butuh `ENABLE_EXPERIMENTAL_COREPACK=1` |
 | next | 16.5.3 | App Router, `output: 'standalone'` |
 | react, react-dom | 19.3.1 | Sudah berisi `<ViewTransition>`. Naik setelah diuji |
@@ -112,7 +112,7 @@ Divalidasi Zod di `src/config/env.ts` saat start. Contoh ada di `.env.example`.
 | `CLIENT_IP_SOURCE` | Ya | `vercel`, `cloudflare`, atau `none`. `none` ditolak di produksi, dan `VERCEL_ENV=production` hanya menerima `vercel` |
 | `NEXT_PUBLIC_GA_ID` | Tidak | ID GA4 `G-...`. Tertanam saat build. Kosong berarti analitik mati, tanpa banner |
 
-`APP_ENV` adalah satu-satunya penanda lingkungan. Jangan memakai `NODE_ENV` atau `VERCEL_ENV` untuk aturan produk, karena test berjalan pada build produksi dan `VERCEL_ENV` tidak ada di server sendiri. Satu pengecualian: `env.ts` menolak `VERCEL_ENV=production` dengan `APP_ENV` selain `production`. Hanya `production` yang boleh diindeks mesin pencari.
+`APP_ENV` adalah satu-satunya penanda lingkungan. Jangan memakai `NODE_ENV` atau `VERCEL_ENV` untuk aturan produk, karena test berjalan pada build produksi dan `VERCEL_ENV` tidak ada di server sendiri. Satu pengecualian: `env.ts` menolak `VERCEL_ENV=production` dengan `APP_ENV` selain `production`. Penjaga ini hanya bekerja bila System Environment Variables diaktifkan di Vercel. Hanya `production` yang boleh diindeks mesin pencari.
 
 ## Deployment
 
@@ -126,7 +126,7 @@ Divalidasi Zod di `src/config/env.ts` saat start. Contoh ada di `.env.example`.
 
 Cloudflare proxy tidak dipasang di depan Vercel. Vercel tidak merekomendasikannya dan Bot Protection miliknya tidak bekerja di balik proxy lain: <https://vercel.com/docs/integrations/external-platforms/cloudflare>.
 
-Rekomendasi: mulai di Vercel. Situs perusahaan bersifat komersial, jadi cek ketentuan paket sebelum rilis karena paket Hobby ditujukan untuk pemakaian pribadi. Image Docker tetap dibuat dan diuji di CI agar pindah tidak menjadi proyek baru.
+Rekomendasi: mulai di Vercel. Situs perusahaan bersifat komersial, jadi butuh paket Pro. Hobby hanya untuk pemakaian non-komersial. Image Docker tetap dibuat dan diuji di CI agar pindah tidak menjadi proyek baru.
 
 **Image Docker dibuat per environment.** Halaman statis dan variabel `NEXT_PUBLIC_*` dibuat saat build. Image yang dibuild dalam mode mock lalu dijalankan dengan `API_BASE_URL` asli akan menyajikan data mock sampai revalidasi. Build dan runtime harus memakai `API_BASE_URL` yang sama. Token masuk lewat BuildKit secret, bukan `ARG`.
 

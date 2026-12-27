@@ -3,10 +3,10 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 **Wave aktif:** W12
-**Task berikutnya:** P6-3, butuh akses Vercel, Cloudflare, Upstash, dan Turnstile (U5)
+**Task berikutnya:** P6-3, sisa langkah di dashboard. Ikuti `docs/DEPLOYMENT.md` dari langkah 2 (U5)
 **Terakhir diperbarui:** 2026-12-27
 
-**Base review:** diisi saat branch `wave/12` dibuat dari `main` terbaru
+**Base review:** `88dad3e`, branch `wave/12`
 
 ## Progres
 
@@ -19,7 +19,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P3 Halaman | Selesai | Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1, P4-2, dan P4-3 selesai |
 | P5 Motion | Selesai | P5-3 dibatalkan (D-34) |
-| P6 Hardening dan deploy | Berjalan | P6-1, P6-2, dan P6-4 selesai, kecuali uji revalidasi dan ID GA4 asli |
+| P6 Hardening dan deploy | Berjalan | P6-1, P6-2, dan P6-4 selesai, kecuali uji revalidasi dan ID GA4 asli. P6-3 menunggu akun |
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Selesai | Keputusan untuk sesi backend ada di akhir `docs/BACKEND_HANDOFF.md` |
 
@@ -38,7 +38,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W9 | Selesai |
 | W10 | Selesai |
 | W11 | Selesai |
-| W12 | Belum |
+| W12 | Berjalan. Bagian repo selesai, bagian dashboard menunggu U5 |
 | W13 | Belum |
 
 ## Menunggu user
@@ -51,7 +51,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | U2 | Izin menampilkan nama klien tekstil (2 studi kasus) | P7 | Ditulis "Perusahaan tekstil" |
 | U3 | Akun media sosial mana yang sudah aktif. Dokumen brand masih menandai "Claim now" | P7 | Hanya email dan WhatsApp |
 | U4 | Tanggal efektif Privacy Policy dan ToS, serta review hukum | P7 | Halaman ditandai noindex |
-| U5 | Akses Vercel, Cloudflare, Upstash, dan key Turnstile | P6 | Test key Turnstile |
+| U5 | Vercel Pro, akses proyek Vercel lama yang memegang `xynhub.com`, Cloudflare, Upstash, key Turnstile, dan layanan pemantau uptime | P6 | Test key Turnstile |
 | U6 | Backend untuk menerima lead | Sebelum form aktif di produksi | Form menampilkan WhatsApp dan email |
 | U7 | Foto asli founder atau tempat kerja | P7 | Tanpa foto. Tidak memakai foto stok sebagai tim |
 | U8 | Screenshot proyek yang boleh dipublikasikan | P7 | Diagram modul sistem |
@@ -61,6 +61,9 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 | Task | Catatan |
 | --- | --- |
+| P6-3 | Belum terbukti dan butuh akun: `ci-ok` merah tidak mendapat domain, latihan rollback, smoke dan checklist SECURITY terhadap preview, pemantau uptime. `smoke.yml` baru diuji terhadap server dan proxy tiruan. Sampai GitHub Variables dan Secret diisi, smoke akan merah pada setiap deployment |
+| P6-3, P7-3 | `xynhub.com` sekarang menayangkan situs lama dari proyek Vercel lain, dan `www` di-proxy Cloudflare. Domain dipindah hanya setelah izin user |
+| Dependency | `pnpm audit` tanpa `--prod` menemukan 7 kerentanan (1 kritis, 5 tinggi, 1 sedang), semuanya dari `@hey-api/openapi-ts`. Hanya alat dev, dan CI hanya memeriksa `--prod`. Dependabot alerts belum aktif |
 | P7-1 | Daftar langkah "Cara kerja" bisa terpotong di 1024x600 bila hanya teks yang diperbesar 200% lewat CSS. Daftar itu dekoratif, isi langkah tetap terbaca di kanan |
 | P7-2 | JS awal `/contact` sekitar 214 KiB gzip, melewati anggaran 200 KB. Sebelum P4-3 sudah 211 KiB, terutama karena Select Radix. Mengganti kedua Select dengan `<select>` bawaan seperti waitlist (D-37) adalah jalan terpendek |
 | Form, P7-1 | Pengumuman pembaca layar belum diuji dengan pembaca layar sungguhan |
@@ -110,6 +113,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-27 · P6-3, bagian repo · `docs/DEPLOYMENT.md`, `smoke.yml`, `scheduled.yml`, enam test `@smoke`, dan `engines.node` dikunci ke 24 (D-38). Review keamanan: 1 tinggi, 1 sedang, 5 rendah. Smoke yang selalu gagal tanpa `.next`, saran secret bypass, dan pemeriksaan HTTPS yang bisa lulus palsu diperbaiki. Risiko pola URL diterima di CICD. Perbaikannya belum direview ulang · check, build, 732 e2e lulus dan 78 dilewati, `actionlint` dan `zizmor` online bersih, smoke mode URL luar lulus. **Belum ada yang dijalankan di Vercel atau GitHub Actions**
 - 2026-12-27 · P6-4 · banner persetujuan, GA4 setelah izin, tiga event tanpa data pribadi, dan link pengaturan di footer. Review: 2 sedang, 3 rendah. Banner yang menutupi fokus di layar pendek, isian form yang hilang saat izin ditarik, tab lain, dan klik saat transisi diperbaiki. Perbaikannya belum direview ulang · check, 717 e2e lulus dan 78 dilewati tanpa ID, 206 lulus dan 7 dilewati dengan ID uji, detector tanpa temuan, screenshot dilihat sebelum perbaikan
 - 2026-12-27 · P3-7 · review: 1 sedang, 2 rendah, semua diperbaiki dan belum direview ulang · sitemap, robots, manifest, ikon, gambar OG per bahasa, dan JSON-LD. Hanya `APP_ENV=production` yang boleh diindeks · 46 URL sitemap menjawab 200 dan berpasangan, semua link internal dan anchor ditelusuri, build produksi diperiksa: hanya dokumen hukum dan 404 yang noindex, gambar OG dilihat
 - 2026-12-26 · P5-4 · crossfade halaman, judul studi kasus berpindah ke detailnya, garis diagram, progres artikel, kartu bertumpuk, dan tombol magnetik. Review: 3 sedang, 2 rendah. Klik header yang hilang, halaman yang menimpa menu mobile, posisi scroll yang bergeser, peringatan GSAP, dan test yang tidak menjaga header diperbaiki. Perbaikannya belum direview ulang · check, build, 709 e2e lulus dan 5 dilewati, test baru gagal pada kode yang salah, screenshot dilihat
