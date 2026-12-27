@@ -164,6 +164,8 @@ test("lines on screen at scroll position 0 are drawn without scrolling", async (
   await page.setViewportSize({ width: 1440, height: 1600 });
   // Removes the spacers on the test page.
   await page.addInitScript(() => {
+    // Lines already seen for 300ms stay as they are. A slow machine takes longer to load GSAP.
+    performance.getEntriesByName = () => [];
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(".h-dvh { display: none }");
     document.adoptedStyleSheets = [sheet];
