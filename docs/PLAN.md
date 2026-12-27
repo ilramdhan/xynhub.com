@@ -374,7 +374,7 @@ Bentuk chevron dihapus atas permintaan user, lihat D-34.
 - **Selesai jika:** commit dengan `ci-ok` merah tidak pernah mendapat domain produksi, dan rollback pernah dicoba.
 - **Verifikasi:** uji keduanya di proyek Vercel sebelum domain asli dipasang. E2e smoke dan checklist rilis SECURITY terhadap URL preview.
 
-### P6-4. Persetujuan dan analitik
+### P6-4. Persetujuan dan analitik · selesai
 
 - **Butuh user:** U9 · **Skill:** `emil-design-eng`, `shadcn` · **File:** `src/components/layout/consent-*.tsx`, `next.config.ts`
 - **Langkah:** banner dengan tombol terima dan tolak yang setara. GA4 dimuat hanya setelah diterima. Link di footer untuk mengubah pilihan. Event: kirim lead, klik WhatsApp, gabung waitlist, tanpa data pribadi.

@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W11
-**Task berikutnya:** P6-4, sedang dikerjakan
+**Wave aktif:** W12
+**Task berikutnya:** P6-3, butuh akses Vercel, Cloudflare, Upstash, dan Turnstile (U5)
 **Terakhir diperbarui:** 2026-12-27
 
-**Base review:** `d863b1a` (branch `wave/11`)
+**Base review:** diisi saat branch `wave/12` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -19,7 +19,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P3 Halaman | Selesai | Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1, P4-2, dan P4-3 selesai |
 | P5 Motion | Selesai | P5-3 dibatalkan (D-34) |
-| P6 Hardening dan deploy | Berjalan | P6-1 dan P6-2 selesai, kecuali uji revalidasi |
+| P6 Hardening dan deploy | Berjalan | P6-1, P6-2, dan P6-4 selesai, kecuali uji revalidasi dan ID GA4 asli |
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Selesai | Keputusan untuk sesi backend ada di akhir `docs/BACKEND_HANDOFF.md` |
 
@@ -37,7 +37,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W8 | Selesai |
 | W9 | Selesai |
 | W10 | Selesai |
-| W11 | Berjalan |
+| W11 | Selesai |
 | W12 | Belum |
 | W13 | Belum |
 
@@ -110,7 +110,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
-- 2026-12-27 · P3-7 · sitemap, robots, manifest, ikon, gambar OG per bahasa, dan JSON-LD. Hanya `APP_ENV=production` yang boleh diindeks · 46 URL sitemap menjawab 200 dan berpasangan, semua link internal dan anchor ditelusuri, build produksi diperiksa: hanya dokumen hukum dan 404 yang noindex, gambar OG dilihat
+- 2026-12-27 · P6-4 · banner persetujuan, GA4 setelah izin, tiga event tanpa data pribadi, dan link pengaturan di footer. Review: 2 sedang, 3 rendah. Banner yang menutupi fokus di layar pendek, isian form yang hilang saat izin ditarik, tab lain, dan klik saat transisi diperbaiki. Perbaikannya belum direview ulang · check, 717 e2e lulus dan 78 dilewati tanpa ID, 206 lulus dan 7 dilewati dengan ID uji, detector tanpa temuan, screenshot dilihat sebelum perbaikan
+- 2026-12-27 · P3-7 · review: 1 sedang, 2 rendah, semua diperbaiki dan belum direview ulang · sitemap, robots, manifest, ikon, gambar OG per bahasa, dan JSON-LD. Hanya `APP_ENV=production` yang boleh diindeks · 46 URL sitemap menjawab 200 dan berpasangan, semua link internal dan anchor ditelusuri, build produksi diperiksa: hanya dokumen hukum dan 404 yang noindex, gambar OG dilihat
 - 2026-12-26 · P5-4 · crossfade halaman, judul studi kasus berpindah ke detailnya, garis diagram, progres artikel, kartu bertumpuk, dan tombol magnetik. Review: 3 sedang, 2 rendah. Klik header yang hilang, halaman yang menimpa menu mobile, posisi scroll yang bergeser, peringatan GSAP, dan test yang tidak menjaga header diperbaiki. Perbaikannya belum direview ulang · check, build, 709 e2e lulus dan 5 dilewati, test baru gagal pada kode yang salah, screenshot dilihat
 - 2026-12-26 · P6-1 · seluruh header dan CSP yang menegakkan, tanpa `includeSubDomains`. Review keamanan: 3 rendah. `SITE_URL` http kini ditolak di produksi, cabang https punya unit test, dan pengecualian respons dicatat di SECURITY. Perbaikannya belum direview ulang · check, build, 27 e2e keamanan di tiga browser dengan Turnstile asli, 4 mutasi CSP tertangkap
 - 2026-12-26 · W8 dan W9 · test pertama pada kode gabungan. 7 test gagal: 2 bug kode (penanda langkah mengabaikan tinggi header, klik kedua memindahkan fokus dari tombol kirim), 5 masalah test atau halaman dev. Semua diperbaiki · 364 unit test, 625 e2e lulus dan 5 dilewati, screenshot form dan "Cara kerja" dilihat. Container: 160 request saat replika dimatikan bergantian tanpa gagal, `POST` berjalan selesai saat dihentikan, body besar tidak mematikan replika, user 1000, tanpa IP di log Caddy
