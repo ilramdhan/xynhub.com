@@ -29,6 +29,13 @@
       "privacy": "Privacy Policy",
       "terms": "Terms of Service"
     },
+    "consent": {
+      "region": "Analytics consent",
+      "text": "May Google Analytics record the pages you open? We use it to improve this site. Without your permission, no data is sent to Google.",
+      "accept": "Allow analytics",
+      "decline": "Decline analytics",
+      "settings": "Analytics settings"
+    },
     "ctaBand": {
       "title": "Ready to Extend Your Limits?",
       "body": "Tell us what your project needs. We reply within 24 hours on business days, then schedule a free 30-minute discovery call."

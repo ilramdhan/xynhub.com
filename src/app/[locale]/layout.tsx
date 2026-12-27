@@ -4,11 +4,13 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { notFound } from "next/navigation";
 import { fontVariables } from "@/app/fonts";
+import { ConsentBanner } from "@/components/layout/consent-banner";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PageTransition } from "@/components/motion/page-transition";
 import { env } from "@/config/env";
 import { routing } from "@/i18n/routing";
+import { GA_ID } from "@/lib/analytics";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -47,6 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer />
+            {GA_ID && <ConsentBanner />}
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

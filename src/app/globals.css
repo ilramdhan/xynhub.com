@@ -153,6 +153,20 @@
   pointer-events: none;
 }
 
+/* The consent banner keeps its place above the page snapshots, without fading. */
+::view-transition-group(consent) {
+  z-index: 2;
+  animation: none;
+}
+
+::view-transition-old(consent) {
+  display: none;
+}
+
+::view-transition-new(consent) {
+  animation: none;
+}
+
 /* Snapshots would cover the closing menu. There the menu itself is the transition. */
 :root:has([role="dialog"]) main * {
   view-transition-name: none !important;

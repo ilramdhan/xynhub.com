@@ -1,13 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// Set for a build with analytics, to the same value as at build time.
+const ga = (...sources: string[]) => (process.env.NEXT_PUBLIC_GA_ID ? ` ${sources.join(" ")}` : "");
+const tag = "https://www.googletagmanager.com";
+const collect = "https://*.google-analytics.com";
+
 // The build under test has an http SITE_URL, so HSTS and upgrade-insecure-requests are absent.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${ga(tag)}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${ga(tag, collect)}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${ga(tag, collect, "https://*.google.com")}`,
   "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
