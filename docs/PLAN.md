@@ -262,7 +262,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** label, bantuan, error, loading, sukses, dan gagal terlihat di `/dev/ui`.
 - **Verifikasi:** keyboard penuh, `autocomplete` dan `inputmode` benar
 
-### P3-7. SEO · langsung
+### P3-7. SEO · langsung · selesai
 
 - **Bergantung:** P3-1 sampai P3-6 · **Skill:** `schema`
 - **File:** `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/[locale]/opengraph-image.tsx`, `src/lib/json-ld.ts`, `src/app/manifest.ts`

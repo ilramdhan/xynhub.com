@@ -54,7 +54,8 @@ Tidak dipasang karena belum ada kebutuhan: state manager, TanStack Query, react-
     │   ├── [locale]/        Semua halaman
     │   ├── api/             leads, waitlist, health
     │   ├── globals.css      Token desain
-    │   └── sitemap.ts, robots.ts
+    │   └── sitemap.ts, robots.ts, manifest.ts
+    ├── assets/              Font untuk gambar OG
     ├── components/
     │   ├── ui/              shadcn
     │   ├── layout/          Header, Footer, Section, Container

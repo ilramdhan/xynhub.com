@@ -7,12 +7,15 @@ import { fontVariables } from "@/app/fonts";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PageTransition } from "@/components/motion/page-transition";
+import { env } from "@/config/env";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(env.SITE_URL),
   title: "XYN",
-  robots: { index: false },
+  // Known at build time, an image is built for one environment.
+  robots: env.APP_ENV === "production" ? undefined : { index: false, follow: false },
 };
 
 export function generateStaticParams() {

@@ -201,7 +201,8 @@ test("every page has its own metadata, legal documents stay unindexed", async ({
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /\S/);
       await expect(page).toHaveTitle(/ \| XYN$/);
       if (rest.startsWith("/legal")) {
-        await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+        // Exact: "noindex, nofollow" is the default of every page outside production.
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
       }
       titles.add(await page.title());
     }

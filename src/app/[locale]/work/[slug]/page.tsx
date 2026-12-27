@@ -9,7 +9,7 @@ import { CaseStudyDiagram } from "@/components/sections/case-study-diagram";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHeader } from "@/components/sections/page-header";
 import { CaseStudyTitle, TitleLink } from "@/components/sections/title-link";
-import { pageMetadata } from "@/lib/metadata";
+import { localesWith, pageMetadata } from "@/lib/metadata";
 import { getCaseStudies, getCaseStudy } from "@/server/api/content";
 import type { CaseStudy, CaseStudySummary, Locale } from "@/server/api/generated";
 
@@ -32,7 +32,8 @@ export async function generateMetadata(
   props: PageProps<"/[locale]/work/[slug]">,
 ): Promise<Metadata> {
   const { slug, title, summary } = await findProject(props);
-  return pageMetadata({ path: `/work/${slug}`, title, description: summary });
+  const locales = await localesWith((locale) => getCaseStudy(locale, slug));
+  return pageMetadata({ path: `/work/${slug}`, title, description: summary, locales });
 }
 
 export default async function CaseStudyPage(props: PageProps<"/[locale]/work/[slug]">) {

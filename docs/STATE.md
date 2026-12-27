@@ -3,10 +3,10 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
 **Wave aktif:** W11
-**Task berikutnya:** P3-7 dan P6-4
-**Terakhir diperbarui:** 2026-12-26
+**Task berikutnya:** P6-4, sedang dikerjakan
+**Terakhir diperbarui:** 2026-12-27
 
-**Base review:** diisi saat branch `wave/11` dibuat dari `main` terbaru
+**Base review:** `d863b1a` (branch `wave/11`)
 
 ## Progres
 
@@ -16,7 +16,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Selesai | |
 | P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
-| P3 Halaman | Berjalan | P3-7 belum. Beranda disetujui user |
+| P3 Halaman | Selesai | Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1, P4-2, dan P4-3 selesai |
 | P5 Motion | Selesai | P5-3 dibatalkan (D-34) |
 | P6 Hardening dan deploy | Berjalan | P6-1 dan P6-2 selesai, kecuali uji revalidasi |
@@ -37,7 +37,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W8 | Selesai |
 | W9 | Selesai |
 | W10 | Selesai |
-| W11 | Belum |
+| W11 | Berjalan |
 | W12 | Belum |
 | W13 | Belum |
 
@@ -75,9 +75,11 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Halaman dev | `/en/dev/ui` sengaja hanya berbahasa Indonesia, karena alat internal |
 | Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
-| P3-7 | Test noindex dokumen hukum belum bermakna, karena layout memberi noindex ke semua halaman. Setelah default layout diubah, pastikan test itu gagal bila `robots` di `legal/[doc]` dihapus |
 | Artikel | Gambar Markdown hanya menampilkan `alt`. Judul catatan kaki GFM masih "Footnotes" di ID. Indeks membaca halaman pertama API saja |
-| P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
+| U4 | Setelah dokumen hukum disetujui: hapus `robots` di `legal/[doc]/page.tsx`, tambahkan kedua halaman ke `src/app/sitemap.ts`, dan sesuaikan `e2e/seo.spec.ts` serta `e2e/reading.spec.ts` |
+| U1, U3 | `icon.png`, `favicon.ico`, dan gambar OG memakai wordmark sementara. JSON-LD `Organization` belum punya `logo` dan `sameAs`. Isi di `src/lib/json-ld.tsx` |
+| Konten satu bahasa | Tombol bahasa di header tetap menuju 404 bila detail belum diterjemahkan. Belum terjadi, karena semua konten mock dwibahasa |
+| P6-3 | Status indeks mengikuti `APP_ENV` saat build. Setelah rilis, uji JSON-LD di Rich Results Test, karena alat itu butuh URL publik |
 | P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
 | P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
 | P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
@@ -86,7 +88,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P3-1 | "Diperbarui paling cepat tiap 1 jam" di `docs/BACKEND_HANDOFF.md` mengikuti rencana di ARCHITECTURE. Cocokkan setelah `revalidate` dipasang |
 | P3-1 | `next.config.ts` belum mengizinkan host gambar luar, padahal kontrak membolehkan URL https untuk `cover`. Baru perlu saat gambar pertama ada |
 | P7-2 | Judul tidak bergerak bila GSAP tiba lebih dari 300ms setelah halaman terlihat. Angka itu belum diuji di perangkat nyata atau CPU lambat |
-| P3-7 | `favicon.ico` belum ada. `metadataBase` lebih tepat di layout |
 | Judul layanan dan proyek | Garis bawah link hanya muncul saat hover, jadi di layar sentuh tampak seperti judul biasa. Mengikuti prototipe yang disetujui. Tanyakan ke user bila ada umpan balik |
 | Diagram di ponsel | Label mengikuti lebar slide, jadi tidak ikut membesar pada teks 200%. Daftar teksnya ikut membesar |
 | Sesi baru | `pnpm check` dan `pnpm build` butuh env. Di checkout atau worktree baru jalankan `cp .env.example .env.local` dulu |
@@ -107,6 +108,7 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-27 · P3-7 · sitemap, robots, manifest, ikon, gambar OG per bahasa, dan JSON-LD. Hanya `APP_ENV=production` yang boleh diindeks · 46 URL sitemap menjawab 200 dan berpasangan, semua link internal dan anchor ditelusuri, build produksi diperiksa: hanya dokumen hukum dan 404 yang noindex, gambar OG dilihat
 - 2026-12-26 · P5-4 · crossfade halaman, judul studi kasus berpindah ke detailnya, garis diagram, progres artikel, kartu bertumpuk, dan tombol magnetik. Review: 3 sedang, 2 rendah. Klik header yang hilang, halaman yang menimpa menu mobile, posisi scroll yang bergeser, peringatan GSAP, dan test yang tidak menjaga header diperbaiki. Perbaikannya belum direview ulang · check, build, 709 e2e lulus dan 5 dilewati, test baru gagal pada kode yang salah, screenshot dilihat
 - 2026-12-26 · P6-1 · seluruh header dan CSP yang menegakkan, tanpa `includeSubDomains`. Review keamanan: 3 rendah. `SITE_URL` http kini ditolak di produksi, cabang https punya unit test, dan pengecualian respons dicatat di SECURITY. Perbaikannya belum direview ulang · check, build, 27 e2e keamanan di tiga browser dengan Turnstile asli, 4 mutasi CSP tertangkap
 - 2026-12-26 · W8 dan W9 · test pertama pada kode gabungan. 7 test gagal: 2 bug kode (penanda langkah mengabaikan tinggi header, klik kedua memindahkan fokus dari tombol kirim), 5 masalah test atau halaman dev. Semua diperbaiki · 364 unit test, 625 e2e lulus dan 5 dilewati, screenshot form dan "Cara kerja" dilihat. Container: 160 request saat replika dimatikan bergantian tanpa gagal, `POST` berjalan selesai saat dihentikan, body besar tidak mematikan replika, user 1000, tanpa IP di log Caddy

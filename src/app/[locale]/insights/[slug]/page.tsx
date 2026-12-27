@@ -10,7 +10,8 @@ import { PageHeader } from "@/components/sections/page-header";
 import { renderProse } from "@/components/sections/prose";
 import { TocLayout } from "@/components/sections/toc-layout";
 import { routing } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/metadata";
+import { article as articleSchema, JsonLd } from "@/lib/json-ld";
+import { localesWith, pageMetadata } from "@/lib/metadata";
 import { getArticle, getArticles } from "@/server/api/content";
 import type { Article } from "@/server/api/generated";
 import { ArticleRows, useDay } from "../article-summary";
@@ -32,12 +33,14 @@ export async function generateMetadata(
   props: PageProps<"/[locale]/insights/[slug]">,
 ): Promise<Metadata> {
   const { slug, title, excerpt } = await findArticle(props);
-  return pageMetadata({ path: `/insights/${slug}`, title, description: excerpt });
+  const locales = await localesWith((locale) => getArticle(locale, slug));
+  return pageMetadata({ path: `/insights/${slug}`, title, description: excerpt, locales });
 }
 
 export default async function ArticlePage(props: PageProps<"/[locale]/insights/[slug]">) {
   const article = await findArticle(props);
-  const { data } = await getArticles(await getLocale());
+  const locale = await getLocale();
+  const { data } = await getArticles(locale);
   const t = await getTranslations("insights");
   const others = data.filter(({ slug }) => slug !== article.slug);
   const { content, headings } = renderProse(article.bodyMarkdown, {
@@ -47,6 +50,7 @@ export default async function ArticlePage(props: PageProps<"/[locale]/insights/[
 
   return (
     <>
+      <JsonLd schema={articleSchema(article, locale)} />
       <ScrollProgress>
         {/* Long words in article titles are wider than a phone at the display size. */}
         <div className="max-md:[&_h1]:text-heading">

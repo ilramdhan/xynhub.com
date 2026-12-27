@@ -168,6 +168,9 @@ test("the closing menu is not covered by the pages below it", async ({ page }) =
   await record(page);
   await page.goto("/id");
   await page.getByRole("banner").getByRole("button").last().click();
+  // Keeps the menu closing until the page has changed. On a busy machine it can be gone before, and
+  // then nothing is left to cover and the pages may crossfade.
+  await page.addStyleTag({ content: `[role="dialog"] { animation-duration: 2s !important; }` });
   await page.getByRole("dialog").getByRole("link", { name: "Tentang" }).click();
   await expect(page).toHaveURL(/\/id\/about$/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
