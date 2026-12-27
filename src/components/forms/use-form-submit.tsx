@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { BotCheck, type BotCheckHandle } from "./bot-check";
 import type { FieldErrors, FormState } from "./form-parts";
 import { messageKey, newKey, normalize, post, toValues } from "./send";
@@ -134,7 +135,10 @@ export function useFormSubmit(endpoint: "leads" | "waitlist") {
     // Once unknown, only a clear answer to this key ends it. A refusal before the backend does not.
     current.unsure ||= lost || code === "internal_error" || code === "unavailable";
 
-    if (result.status === "sent") return setState({ status: "sent" });
+    if (result.status === "sent") {
+      track(endpoint === "leads" ? "generate_lead" : "join_waitlist");
+      return setState({ status: "sent" });
+    }
     if (result.status !== "refused") return fail(problems(result.status), true);
     if (result.code === "idempotency_conflict") idempotency.current = null;
     if (result.code === "validation_failed") {

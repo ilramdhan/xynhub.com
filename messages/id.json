@@ -29,6 +29,13 @@
       "privacy": "Kebijakan Privasi",
       "terms": "Syarat Layanan"
     },
+    "consent": {
+      "region": "Persetujuan analitik",
+      "text": "Bolehkan Google Analytics mencatat halaman yang Anda buka? Kami memakainya untuk memperbaiki situs ini. Tanpa izin Anda, tidak ada data yang dikirim ke Google.",
+      "accept": "Izinkan analitik",
+      "decline": "Tolak analitik",
+      "settings": "Pengaturan analitik"
+    },
     "ctaBand": {
       "title": "Siap Memperluas Batas Anda?",
       "body": "Ceritakan kebutuhan proyek Anda. Kami membalas dalam 24 jam pada hari kerja, lalu menjadwalkan discovery call gratis selama 30 menit."

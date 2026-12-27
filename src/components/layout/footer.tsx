@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { footerNav, legalNav, site } from "@/config/site";
+import { GA_ID } from "@/lib/analytics";
+import { ConsentSettings } from "./consent-settings";
 import { Container } from "./container";
 import { NavLink } from "./nav-link";
 
@@ -47,6 +49,11 @@ export function Footer() {
                   </NavLink>
                 </li>
               ))}
+              {GA_ID && (
+                <li>
+                  <ConsentSettings />
+                </li>
+              )}
             </ul>
           </nav>
         </div>
