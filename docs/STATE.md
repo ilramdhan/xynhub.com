@@ -2,11 +2,11 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 
-**Wave aktif:** W11
-**Task berikutnya:** P3-7 dan P6-4
-**Terakhir diperbarui:** 2026-12-26
+**Wave aktif:** W12
+**Task berikutnya:** P6-3, butuh akses Vercel, Cloudflare, Upstash, dan Turnstile (U5)
+**Terakhir diperbarui:** 2026-12-27
 
-**Base review:** diisi saat branch `wave/11` dibuat dari `main` terbaru
+**Base review:** diisi saat branch `wave/12` dibuat dari `main` terbaru
 
 ## Progres
 
@@ -16,10 +16,10 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | P0 Fondasi repo | Selesai | PR #1 |
 | P1 Design system dan shell | Selesai | |
 | P2 Kontrak, mock, konten | Selesai | Isi layanan dan diagram disetujui user |
-| P3 Halaman | Berjalan | P3-7 belum. Beranda disetujui user |
+| P3 Halaman | Selesai | Beranda disetujui user |
 | P4 Form dan proteksi | Berjalan | P4-1, P4-2, dan P4-3 selesai |
 | P5 Motion | Selesai | P5-3 dibatalkan (D-34) |
-| P6 Hardening dan deploy | Berjalan | P6-1 dan P6-2 selesai, kecuali uji revalidasi |
+| P6 Hardening dan deploy | Berjalan | P6-1, P6-2, dan P6-4 selesai, kecuali uji revalidasi dan ID GA4 asli |
 | P7 QA dan rilis | Belum | |
 | P8 Serah terima backend | Selesai | Keputusan untuk sesi backend ada di akhir `docs/BACKEND_HANDOFF.md` |
 
@@ -37,7 +37,7 @@ Satu-satunya catatan posisi proyek. Perbarui setiap task selesai.
 | W8 | Selesai |
 | W9 | Selesai |
 | W10 | Selesai |
-| W11 | Belum |
+| W11 | Selesai |
 | W12 | Belum |
 | W13 | Belum |
 
@@ -68,16 +68,20 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | Form | Bila script Turnstile gagal dimuat, tidak ada tombol muat ulang. Pengunjung diarahkan ke WhatsApp dan email |
 | P6-2 | Belum diuji: revalidasi di filesystem read-only setelah lebih dari 1 jam, env tidak valid menjadi `unhealthy`, dan e2e terhadap container. `playwright.config.ts` selalu menjalankan server sendiri, jadi e2e container butuh config sementara |
 | P6-3, P6-5 | Header mengikuti `SITE_URL` saat build, jadi image produksi dibuild dengan domain aslinya. HSTS dan `upgrade-insecure-requests` belum diuji di browser lewat https. Fitur Cloudflare yang menyisipkan script kemungkinan diblokir CSP |
-| P6-4 | Tambahkan domain Google Analytics ke CSP di `next.config.ts` dan konstanta `CSP` di `e2e/security.spec.ts` |
+| U9 | Sebelum ID GA4 asli dipasang: Kebijakan Privasi harus menyebut Google Analytics, cookie `_ga`, dan cara menarik izin (U4). Di properti GA4, aktifkan "page changes based on browser history events" dan matikan "Form interactions" |
+| U9, P6-3 | Analitik baru diuji dengan `gtag.js` tiruan. Uji request `collect` dan CSP dengan ID asli di preview |
+| Analitik | Banner hanya menempel di bawah layar bila tingginya paling banyak 40% layar. Selain itu ia berada di bawah footer. Bila izin ditarik saat form terisi, `gtag.js` langsung dinonaktifkan dan baru dibuang saat pindah halaman. Pada 320x700 banner menutupi sebagian CTA kedua di hero sampai pengunjung memilih atau menggulir. Klik tengah pada link WhatsApp tidak dihitung |
 | P6-5 | Jeda antar replika saat deploy bergilir minimal 5 detik setelah replika sehat, agar Caddy ikut menandainya sehat. Tolak image dengan `APP_ENV` selain `production`. Tunnel diarahkan ke `http://caddy:8080` |
 | `pnpm dev` | Next menulis blok aturannya ke `AGENTS.md` setiap dijalankan. Jangan di-commit. Bisa dimatikan dengan `agentRules: false` di `next.config.ts` |
 | shadcn CLI | `shadcn add` 4.24.1 memasang dependency `cn` dan mengimpornya. Kembalikan, lalu pakai `cn` dari `src/lib/utils.ts` |
 | Halaman dev | `/en/dev/ui` sengaja hanya berbahasa Indonesia, karena alat internal |
 | Studi kasus | Tautan GitHub founder di sumber tidak dimuat, karena kontrak API tidak punya field-nya |
 | P3 | `[locale]/page.tsx` memakai `dynamicParams = false` agar locale asing tidak menjadi 404 yang di-cache. Pasang juga di halaman tanpa slug. Jangan di layout, karena slug baru ikut tertolak. `getService` dan sejenisnya mengembalikan `null` bila slug tidak ada |
-| P3-7 | Test noindex dokumen hukum belum bermakna, karena layout memberi noindex ke semua halaman. Setelah default layout diubah, pastikan test itu gagal bila `robots` di `legal/[doc]` dihapus |
 | Artikel | Gambar Markdown hanya menampilkan `alt`. Judul catatan kaki GFM masih "Footnotes" di ID. Indeks membaca halaman pertama API saja |
-| P3-7 | Header `Link` hreflang dari next-intl dimatikan karena mengikuti Host request. Hreflang dipasang di metadata |
+| U4 | Setelah dokumen hukum disetujui: hapus `robots` di `legal/[doc]/page.tsx`, tambahkan kedua halaman ke `src/app/sitemap.ts`, dan sesuaikan `e2e/seo.spec.ts` serta `e2e/reading.spec.ts` |
+| U1, U3 | `icon.png`, `favicon.ico`, dan gambar OG memakai wordmark sementara. JSON-LD `Organization` belum punya `logo` dan `sameAs`. Isi di `src/lib/json-ld.tsx` |
+| Konten satu bahasa | Tombol bahasa di header tetap menuju 404 bila detail belum diterjemahkan. Belum terjadi, karena semua konten mock dwibahasa |
+| P6-3 | Status indeks mengikuti `APP_ENV` saat build. Setelah rilis, uji JSON-LD di Rich Results Test, karena alat itu butuh URL publik |
 | P3 | Kata ID yang panjang terpotong pada ukuran H1 di ponsel. Uji setiap H1 di 320 dan 390 |
 | P7-3, U4 | Dokumen hukum ID lebih pendek dari EN di sumbernya. Privacy ID tanpa retensi, keamanan, cookie, pihak ketiga, anak, dan perubahan. Terms ID tanpa garansi, batas tanggung jawab, pengakhiran, open source, dan perubahan. Negosiasi sengketa 30 hari hanya di ID |
 | P7-3, U4 | Privacy belum menyebut Turnstile, rate limit berbasis IP, dan email waitlist, tetapi menyebut analitik yang belum aktif. Terms EN 8.1 diisi "30 to 90 days, as defined in the Project Agreement" atas permintaan user |
@@ -86,7 +90,6 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 | P3-1 | "Diperbarui paling cepat tiap 1 jam" di `docs/BACKEND_HANDOFF.md` mengikuti rencana di ARCHITECTURE. Cocokkan setelah `revalidate` dipasang |
 | P3-1 | `next.config.ts` belum mengizinkan host gambar luar, padahal kontrak membolehkan URL https untuk `cover`. Baru perlu saat gambar pertama ada |
 | P7-2 | Judul tidak bergerak bila GSAP tiba lebih dari 300ms setelah halaman terlihat. Angka itu belum diuji di perangkat nyata atau CPU lambat |
-| P3-7 | `favicon.ico` belum ada. `metadataBase` lebih tepat di layout |
 | Judul layanan dan proyek | Garis bawah link hanya muncul saat hover, jadi di layar sentuh tampak seperti judul biasa. Mengikuti prototipe yang disetujui. Tanyakan ke user bila ada umpan balik |
 | Diagram di ponsel | Label mengikuti lebar slide, jadi tidak ikut membesar pada teks 200%. Daftar teksnya ikut membesar |
 | Sesi baru | `pnpm check` dan `pnpm build` butuh env. Di checkout atau worktree baru jalankan `cp .env.example .env.local` dulu |
@@ -107,6 +110,8 @@ Tidak menghalangi P0 sampai P5, kecuali disebutkan.
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`.
 
+- 2026-12-27 · P6-4 · banner persetujuan, GA4 setelah izin, tiga event tanpa data pribadi, dan link pengaturan di footer. Review: 2 sedang, 3 rendah. Banner yang menutupi fokus di layar pendek, isian form yang hilang saat izin ditarik, tab lain, dan klik saat transisi diperbaiki. Perbaikannya belum direview ulang · check, 717 e2e lulus dan 78 dilewati tanpa ID, 206 lulus dan 7 dilewati dengan ID uji, detector tanpa temuan, screenshot dilihat sebelum perbaikan
+- 2026-12-27 · P3-7 · review: 1 sedang, 2 rendah, semua diperbaiki dan belum direview ulang · sitemap, robots, manifest, ikon, gambar OG per bahasa, dan JSON-LD. Hanya `APP_ENV=production` yang boleh diindeks · 46 URL sitemap menjawab 200 dan berpasangan, semua link internal dan anchor ditelusuri, build produksi diperiksa: hanya dokumen hukum dan 404 yang noindex, gambar OG dilihat
 - 2026-12-26 · P5-4 · crossfade halaman, judul studi kasus berpindah ke detailnya, garis diagram, progres artikel, kartu bertumpuk, dan tombol magnetik. Review: 3 sedang, 2 rendah. Klik header yang hilang, halaman yang menimpa menu mobile, posisi scroll yang bergeser, peringatan GSAP, dan test yang tidak menjaga header diperbaiki. Perbaikannya belum direview ulang · check, build, 709 e2e lulus dan 5 dilewati, test baru gagal pada kode yang salah, screenshot dilihat
 - 2026-12-26 · P6-1 · seluruh header dan CSP yang menegakkan, tanpa `includeSubDomains`. Review keamanan: 3 rendah. `SITE_URL` http kini ditolak di produksi, cabang https punya unit test, dan pengecualian respons dicatat di SECURITY. Perbaikannya belum direview ulang · check, build, 27 e2e keamanan di tiga browser dengan Turnstile asli, 4 mutasi CSP tertangkap
 - 2026-12-26 · W8 dan W9 · test pertama pada kode gabungan. 7 test gagal: 2 bug kode (penanda langkah mengabaikan tinggi header, klik kedua memindahkan fokus dari tombol kirim), 5 masalah test atau halaman dev. Semua diperbaiki · 364 unit test, 625 e2e lulus dan 5 dilewati, screenshot form dan "Cara kerja" dilihat. Container: 160 request saat replika dimatikan bergantian tanpa gagal, `POST` berjalan selesai saat dihentikan, body besar tidak mematikan replika, user 1000, tanpa IP di log Caddy

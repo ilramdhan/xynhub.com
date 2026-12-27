@@ -12,6 +12,7 @@ import { FaqList } from "@/components/sections/faq-list";
 import { CaseStudyTitle, TitleLink } from "@/components/sections/title-link";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { JsonLd, organization } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import {
   getCaseStudies,
@@ -75,9 +76,11 @@ export default async function HomePage() {
     ),
   ]);
   const panels = main.filter(present);
+  const t = await getTranslations("meta.home");
 
   return (
     <>
+      <JsonLd schema={organization(t("description"))} />
       <Hero />
       <Services
         panels={panels}

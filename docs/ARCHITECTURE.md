@@ -54,7 +54,8 @@ Tidak dipasang karena belum ada kebutuhan: state manager, TanStack Query, react-
     │   ├── [locale]/        Semua halaman
     │   ├── api/             leads, waitlist, health
     │   ├── globals.css      Token desain
-    │   └── sitemap.ts, robots.ts
+    │   └── sitemap.ts, robots.ts, manifest.ts
+    ├── assets/              Font untuk gambar OG
     ├── components/
     │   ├── ui/              shadcn
     │   ├── layout/          Header, Footer, Section, Container
@@ -109,7 +110,7 @@ Divalidasi Zod di `src/config/env.ts` saat start. Contoh ada di `.env.example`.
 | `TURNSTILE_SECRET_KEY` | Ya | Secret uji Cloudflare ditolak bila `APP_ENV=production` |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Bila `CLIENT_IP_SOURCE=vercel` dan `APP_ENV=production` | Di tempat lain, tanpa ini memakai limiter memori |
 | `CLIENT_IP_SOURCE` | Ya | `vercel`, `cloudflare`, atau `none`. `none` ditolak di produksi, dan `VERCEL_ENV=production` hanya menerima `vercel` |
-| `NEXT_PUBLIC_GA_ID` | Tidak | Kosong berarti analitik mati |
+| `NEXT_PUBLIC_GA_ID` | Tidak | ID GA4 `G-...`. Tertanam saat build. Kosong berarti analitik mati, tanpa banner |
 
 `APP_ENV` adalah satu-satunya penanda lingkungan. Jangan memakai `NODE_ENV` atau `VERCEL_ENV` untuk aturan produk, karena test berjalan pada build produksi dan `VERCEL_ENV` tidak ada di server sendiri. Satu pengecualian: `env.ts` menolak `VERCEL_ENV=production` dengan `APP_ENV` selain `production`. Hanya `production` yang boleh diindeks mesin pencari.
 

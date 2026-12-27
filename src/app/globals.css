@@ -142,14 +142,17 @@
  */
 :root {
   view-transition-name: none;
+  /* Set while the consent banner sticks. Keyboard focus scrolls to above it. */
+  scroll-padding-bottom: var(--consent-height, 0px);
 }
 
 /*
  * Starts below the header (h-16), which the snapshots would cover otherwise. React shrinks this box
- * to nothing and the snapshots overflow it, so the other edges are a screen away.
+ * to nothing and the snapshots overflow it, so the other edges are a screen away. The bottom one
+ * ends above the consent banner, which stays live like the header.
  */
 ::view-transition {
-  clip-path: inset(4rem -100vw -100vh 0);
+  clip-path: inset(4rem -100vw calc(var(--consent-height, 0px) - 100dvh) 0);
   pointer-events: none;
 }
 

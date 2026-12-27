@@ -10,13 +10,18 @@ function securityHeaders(dev: boolean) {
   const https = new URL(env.SITE_URL).protocol === "https:";
   // React and Turbopack need eval in `next dev` only.
   const evalSource = dev ? " 'unsafe-eval'" : "";
+  // Google's guide for Analytics without any Ads features, only when it is on.
+  // https://developers.google.com/tag-platform/security/guides/csp
+  const ga = (...sources: string[]) => (env.NEXT_PUBLIC_GA_ID ? ` ${sources.join(" ")}` : "");
+  const tag = "https://www.googletagmanager.com";
+  const collect = "https://*.google-analytics.com";
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${evalSource} https://challenges.cloudflare.com`,
+    `script-src 'self' 'unsafe-inline'${evalSource} https://challenges.cloudflare.com${ga(tag)}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${ga(tag, collect)}`,
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self'${ga(tag, collect, "https://*.google.com")}`,
     "frame-src https://challenges.cloudflare.com",
     "worker-src 'self' blob:",
     "object-src 'none'",

@@ -262,7 +262,7 @@ Kriteria bersama: statis, `generateMetadata` lengkap, breadcrumb pada halaman de
 - **Selesai jika:** label, bantuan, error, loading, sukses, dan gagal terlihat di `/dev/ui`.
 - **Verifikasi:** keyboard penuh, `autocomplete` dan `inputmode` benar
 
-### P3-7. SEO · langsung
+### P3-7. SEO · langsung · selesai
 
 - **Bergantung:** P3-1 sampai P3-6 · **Skill:** `schema`
 - **File:** `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/[locale]/opengraph-image.tsx`, `src/lib/json-ld.ts`, `src/app/manifest.ts`
@@ -374,7 +374,7 @@ Bentuk chevron dihapus atas permintaan user, lihat D-34.
 - **Selesai jika:** commit dengan `ci-ok` merah tidak pernah mendapat domain produksi, dan rollback pernah dicoba.
 - **Verifikasi:** uji keduanya di proyek Vercel sebelum domain asli dipasang. E2e smoke dan checklist rilis SECURITY terhadap URL preview.
 
-### P6-4. Persetujuan dan analitik
+### P6-4. Persetujuan dan analitik · selesai
 
 - **Butuh user:** U9 · **Skill:** `emil-design-eng`, `shadcn` · **File:** `src/components/layout/consent-*.tsx`, `next.config.ts`
 - **Langkah:** banner dengan tombol terima dan tolak yang setara. GA4 dimuat hanya setelah diterima. Link di footer untuk mengubah pilihan. Event: kirim lead, klik WhatsApp, gabung waitlist, tanpa data pribadi.

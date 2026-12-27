@@ -33,6 +33,13 @@ test("accepts .env.example and treats empty strings as unset", () => {
   expect(parseEnv(production).ALLOW_MOCK_WRITES).toBe(false);
 });
 
+test("accepts a GA4 measurement ID, and none", () => {
+  expect(parseEnv({ ...example, NEXT_PUBLIC_GA_ID: "G-TEST000000" }).NEXT_PUBLIC_GA_ID).toBe(
+    "G-TEST000000",
+  );
+  expect(parseEnv(example).NEXT_PUBLIC_GA_ID).toBeUndefined();
+});
+
 test("strips trailing slashes from API_BASE_URL", () => {
   const env = parseEnv({ ...example, API_BASE_URL: "https://api.test/v1//", API_TOKEN: "t" });
   expect(env.API_BASE_URL).toBe("https://api.test/v1");
@@ -55,6 +62,9 @@ test.each([
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://u:p@api.test", API_TOKEN: "t" }],
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1?", API_TOKEN: "t" }],
   ["API_BASE_URL", { ...example, API_BASE_URL: "https://api.test/v1#", API_TOKEN: "t" }],
+  ["NEXT_PUBLIC_GA_ID", { ...example, NEXT_PUBLIC_GA_ID: "UA-1234-5" }],
+  ["NEXT_PUBLIC_GA_ID", { ...example, NEXT_PUBLIC_GA_ID: "G-abc" }],
+  ["NEXT_PUBLIC_GA_ID", { ...example, NEXT_PUBLIC_GA_ID: "G-A1&l=x" }],
   ["SITE_URL", { ...example, SITE_URL: "https://xynhub.com/" }],
   ["SITE_URL", { ...production, SITE_URL: "http://xynhub.com" }],
   ["UPSTASH_REDIS_REST_URL", { ...example, UPSTASH_REDIS_REST_TOKEN: "t" }],

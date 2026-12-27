@@ -80,7 +80,7 @@ Cross-Origin-Opener-Policy: same-origin
 
 `upgrade-insecure-requests` dan HSTS hanya dipasang bila `SITE_URL` memakai `https`, agar aset di `http://localhost` tidak dinaikkan ke HTTPS saat e2e. `headers()` dievaluasi saat build, jadi yang berlaku adalah `SITE_URL` saat build. Image harus dibuild dengan `SITE_URL` tempat ia dijalankan. Verifikasi keduanya di URL preview.
 
-`unsafe-eval` hanya untuk `next dev`. Domain Google Analytics ditambahkan hanya bila `NEXT_PUBLIC_GA_ID` terisi. `includeSubDomains` baru dipasang setelah semua subdomain dipastikan HTTPS. `preload` tidak dipasang.
+`unsafe-eval` hanya untuk `next dev`. Bila `NEXT_PUBLIC_GA_ID` terisi, `https://www.googletagmanager.com` ditambahkan ke `script-src`, `img-src`, dan `connect-src`, `https://*.google-analytics.com` ke `img-src` dan `connect-src`, dan `https://*.google.com` ke `connect-src`. Domain iklan tidak dipasang. `includeSubDomains` baru dipasang setelah semua subdomain dipastikan HTTPS. `preload` tidak dipasang.
 
 ## Data pribadi (UU PDP)
 

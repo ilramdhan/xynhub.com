@@ -39,7 +39,10 @@ const schema = z
     UPSTASH_REDIS_REST_URL: httpUrl.optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
     CLIENT_IP_SOURCE: z.enum(["vercel", "cloudflare", "none"]),
-    NEXT_PUBLIC_GA_ID: z.string().optional(),
+    NEXT_PUBLIC_GA_ID: z
+      .string()
+      .regex(/^G-[A-Z0-9]+$/, { message: "Must be a GA4 measurement ID, G-XXXXXXXXXX" })
+      .optional(),
     VERCEL_ENV: z.string().optional(),
   })
   .superRefine((env, ctx) => {

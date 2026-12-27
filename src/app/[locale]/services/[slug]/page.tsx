@@ -12,7 +12,8 @@ import { TitleLink } from "@/components/sections/title-link";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/metadata";
+import { JsonLd, service as serviceSchema } from "@/lib/json-ld";
+import { localesWith, pageMetadata } from "@/lib/metadata";
 import { getCaseStudy, getFaqs, getService, getServices } from "@/server/api/content";
 import type { CaseStudy, Faq, Service } from "@/server/api/generated";
 
@@ -33,7 +34,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/services/[slug]">): Promise<Metadata> {
   const { slug, title, summary } = await findService(params);
-  return pageMetadata({ path: `/services/${slug}`, title, description: summary });
+  const locales = await localesWith((locale) => getService(locale, slug));
+  return pageMetadata({ path: `/services/${slug}`, title, description: summary, locales });
 }
 
 const present = <T,>(value: T | null | undefined): value is T => value != null;
@@ -47,11 +49,14 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
   ]);
 
   return (
-    <Detail
-      service={service}
-      projects={projects.filter(present)}
-      faqs={service.relatedFaqIds.map((id) => faqs.find((faq) => faq.id === id)).filter(present)}
-    />
+    <>
+      <JsonLd schema={serviceSchema(service, locale)} />
+      <Detail
+        service={service}
+        projects={projects.filter(present)}
+        faqs={service.relatedFaqIds.map((id) => faqs.find((faq) => faq.id === id)).filter(present)}
+      />
+    </>
   );
 }
 

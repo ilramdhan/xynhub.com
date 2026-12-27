@@ -172,7 +172,19 @@ export function Failure({ state, form }: { state: FormState; form: "lead" | "wai
       <div className="mt-2 flex flex-wrap gap-x-6">
         {/* A new tab here too, or coming back would find an empty form. */}
         <a
-          href={whatsappText ? whatsappLink(site.whatsapp.href, whatsappText) : site.whatsapp.href}
+          // The typed text is added on click only: Google Analytics records the `href` of
+          // outbound links.
+          href={site.whatsapp.href}
+          onClick={(event) => {
+            const { metaKey, ctrlKey, shiftKey, altKey } = event;
+            if (!whatsappText || metaKey || ctrlKey || shiftKey || altKey) return;
+            event.preventDefault();
+            window.open(
+              whatsappLink(site.whatsapp.href, whatsappText),
+              "_blank",
+              "noopener,noreferrer",
+            );
+          }}
           target="_blank"
           rel="noreferrer"
           className={contactLink}

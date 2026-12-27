@@ -135,8 +135,16 @@ for (const form of forms) {
       await expect(page.locator("main [name=email]")).toHaveValue("budi@contoh.com");
       const whatsapp = alert(page).getByRole("link", { name: "Chat WhatsApp" });
       await expect(whatsapp).toHaveAttribute("target", "_blank");
+      // Nothing typed is in the DOM, where analytics would read it. The click adds it.
+      await expect(whatsapp).toHaveAttribute("href", "https://wa.me/6285723458828");
       if (form.endpoint === "leads") {
-        await expect(whatsapp).toHaveAttribute("href", /\?text=.*Budi%20Santoso/);
+        await page
+          .context()
+          .route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html" }));
+        const opened = page.waitForEvent("popup");
+        await whatsapp.click();
+        await expect(await opened).toHaveURL(/\?text=.*Budi%20Santoso.*perawatan%20mesin/);
+        await expect(page).toHaveURL(/\/id\/contact$/);
       }
       await expect(alert(page).getByRole("link", { name: "info@xynhub.com" })).toBeVisible();
     });
