@@ -13,7 +13,7 @@ Sampai R3-1 selesai, prototipe R2 memakai token sendiri di dalam foldernya.
 | Nama | XYN, kepanjangannya Extended Synaptic |
 | Tagline | "Extend Your Limits." Tidak diterjemahkan dan tidak diubah |
 | Warna brand | Biru `#005FFF`. Bukan hitam dan cyan (D-03) |
-| Tema | Light dan dark. Awalnya light, mengikuti sistem, dan bisa diganti pengunjung (D-04 boleh ditinjau di R2-3) |
+| Tema | Light dan dark. Awalnya light, mengikuti sistem, dan bisa diganti pengunjung (D-04) |
 | Suara | Percaya diri tapi hangat, seperti tech lead senior yang juga teman. "Kami" dan "Anda". Manfaat sebelum teknologi. Tombol berisi kata kerja dan objek. Detailnya di `docs/CONTENT.md` |
 
 Ditolak user dan tidak boleh muncul lagi:
@@ -71,7 +71,7 @@ Batas gerak, apa pun gaya dan alat yang dipilih:
 
 ## Arah
 
-Ditentukan di R3-1, dari pilihan user di R2-3.
+Arah terpilih ada di D-41 di `docs/DECISIONS.md`. Rinciannya ditentukan di R3-1.
 
 ## Warna
 
