@@ -5,10 +5,10 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import "./picker.css";
 
 const VARIANTS = [
-  { slug: "bedah", name: "Bedah Kasus" },
+  { slug: "bedah", name: "Bedah" },
   { slug: "indeks", name: "Indeks" },
   // The dock of this one sits at the bottom, so the picker moves up.
-  { slug: "mulai", name: "Mulai dari Anda", top: true },
+  { slug: "mulai", name: "Mulai", top: true },
 ];
 
 export function Picker() {
