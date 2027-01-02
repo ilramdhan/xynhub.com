@@ -3,8 +3,8 @@
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai. Jaga tetap pendek: hapus catatan yang sudah tidak berlaku, dan simpan log dua wave terakhir saja.
 
 **Wave aktif:** R2 (arah visual)
-**Task berikutnya:** R2-1. Kerjakan `docs/prompts/r2.md` di branch `redesign`
-**Base review:** R1 dimulai dari `30f9af4`. Base R2 diisi di awal wave
+**Task berikutnya:** R2-2, tiga prototipe di branch `redesign`. Arahnya: `bedah`, `indeks`, `mulai`
+**Base review:** R2 dimulai dari `fbeec7c`
 **Terakhir diperbarui:** 2027-01-02
 
 Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main`. Sisa rilis dan kebutuhan dari user (U1 sampai U9) ada di `docs/RELEASE.md`.
@@ -14,7 +14,7 @@ Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main
 | Wave | Status |
 | --- | --- |
 | R1 Persiapan | Selesai |
-| R2 Arah visual | Belum |
+| R2 Arah visual | Berjalan |
 | R3 Design system dan shell | Belum |
 | R4 Beranda dan form | Belum |
 | R5 Layanan, portofolio, bacaan | Belum |
@@ -54,6 +54,7 @@ Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`. Log lama: `git show 30f9af4:docs/STATE.md`.
 
+- 2027-01-02 · R2-1 · tiga riset terukur di `.design/research/{home,pages,nav-forms}.md` (tidak di-commit) · dibaca orchestrator, tiga arah ditetapkan
 - 2027-01-02 · R1-3 · DESIGN, PRODUCT, AGENTS, WORKFLOW, CONTENT, dan rules tidak lagi mengunci tampilan lama (`321a899`) · `pnpm check` lulus, grep nama skill lama hanya menemukan catatan di PLAN
 - 2027-01-02 · R1-2 · INVENTORY dan 134 screenshot (`0d361f7`), lalu 13 temuan reviewer diperbaiki, tanpa temuan berat · `pnpm check` lulus. `pnpm e2e` tidak dijalankan karena tidak ada kode aplikasi yang berubah
 - 2027-01-02 · R1-1 · 16 skill Emil disalin dari `f5ea3bc`, tiga skill lama dihapus (`36b5ebb`) · isi sama dengan sumber, tanpa script, `pnpm check` lulus
