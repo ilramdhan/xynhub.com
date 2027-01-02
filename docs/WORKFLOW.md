@@ -82,25 +82,25 @@ Jangan melaporkan selera. Jika tidak ada temuan, katakan begitu.
 
 ## Jalur desain UI
 
-Semua task yang mengubah tampilan melewati lima tahap ini. Setiap skill punya satu peran, sehingga semuanya terpakai tanpa saling menimpa.
+Untuk redesign (R1 sampai R8), pembagian skill per peran ada di `docs/prompts/README.md` dan per wave di `docs/prompts/r<nomor>.md`. Setiap task tampilan melewati empat tahap:
 
-| Tahap | Skill | Hasil |
-| --- | --- | --- |
-| 1. Rencana | `frontend-design`, `impeccable` (shape), `ui-ux-pro-max` (`--domain ux`, `landing`) | Rencana singkat: tugas halaman, komposisi tiap section, momen, dan apa yang akan terlihat generik lalu diganti |
-| 2. Eksplorasi, hanya P3-0 | `bencium-innovative-ux-designer`, `design-taste-frontend` (`layout-v4.md`, `sections.md`), `awesome-design-md` (Apple) | Tiga arah untuk dipilih user |
-| 3. Bangun | `shadcn`, `tailwind-4-docs`, `emil-design-eng`, `apple-design`, `vercel-composition-patterns`, `impeccable` (`reference/craft-floor.md`) | Kode |
-| 4. Gerak | `animate`, `choreograph`, `gsap-core`, `gsap-scrolltrigger`, `vercel-react-view-transitions` | Hanya efek yang ada di DESIGN |
-| 5. Periksa | `impeccable` (critique, audit, detector), `web-design-guidelines`, `accessibility`, `review-animations`, `animation-performance`, `design-taste-frontend` (`copy-tells.md`), `bencium-controlled-ux-designer` | Temuan dengan file dan baris |
+| Tahap | Isi |
+| --- | --- |
+| 1. Rencana | Tugas halaman, komposisi, momen, dan apa yang akan terlihat generik lalu diganti. Sumbernya `DESIGN.md` dan `docs/redesign/INVENTORY.md`, bukan halaman lama |
+| 2. Bangun | Kode dengan semua state |
+| 3. Gerak | Hanya efek yang ada di `DESIGN.md` |
+| 4. Periksa | Reviewer terpisah, temuan dengan file dan baris |
 
 Aturan pemakaian:
 
-1. Orchestrator mengerjakan tahap 1 dan memasukkan rencananya ke brief. Implementer memuat maksimal tiga skill yang disebut di task. Memuat semuanya sekaligus menghabiskan konteks dan membuat instruksi bertabrakan.
-2. Tahap 5 dikerjakan reviewer terpisah yang tidak melihat alasan implementer.
+1. Implementer menulis rencana tahap 1 sebelum kode, dan memuat maksimal tiga skill yang disebut di task. Memuat semuanya sekaligus menghabiskan konteks dan membuat instruksi bertabrakan.
+2. Tahap 4 dikerjakan reviewer terpisah yang tidak melihat alasan implementer.
 3. `DESIGN.md` menang atas semua skill. Jika sebuah skill benar dan `DESIGN.md` salah, ubah `DESIGN.md` dulu dan catat di DECISIONS.
 4. Skill Bencium meminta persetujuan untuk setiap keputusan. Di sini `DESIGN.md` adalah persetujuannya, jadi tanya user hanya untuk hal yang belum diputuskan.
-5. `ui-ux-pro-max` akan mengusulkan palet dan font sendiri. Abaikan, karena keduanya ditetapkan brand. Jangan pakai `--persist`.
-6. `review-animations` tidak bisa dipanggil lewat Skill tool. Baca `.claude/skills/review-animations/SKILL.md` dan `STANDARDS.md`.
-7. Rekomendasi `apple-design` soal library Motion dan font sistem tidak dipakai. Prinsip respons, interupsi, dan asal gerak dipakai.
+5. `ui-ux-pro-max` akan mengusulkan palet dan font sendiri. Biru brand di `DESIGN.md` tetap menang. Jangan pakai `--persist`.
+6. `prototype`, `pick-ui-library`, dan `learn-taste` tidak bisa dipanggil lewat Skill tool. Baca `.claude/skills/<nama>/SKILL.md`.
+7. Review gerak memakai `improve-animations` (`review`, `interrupt`, `performance`).
+8. Saran library dari skill bukan izin menambah dependency. Aturan 8 di AGENTS tetap berlaku.
 
 ### Gerbang anti-slop
 
@@ -121,7 +121,7 @@ Setiap task yang mengubah tampilan diperiksa di browser sungguhan:
 - Lebar 390, 768, 1024, dan 1440. Tidak ada scroll horizontal halaman pada 320.
 - Light dan dark. Locale `id` dan `en`.
 - Reduced motion aktif. Navigasi keyboard penuh.
-- Screenshot dibandingkan dengan `DESIGN.md` dan halaman yang sudah jadi.
+- Screenshot dibandingkan dengan `DESIGN.md` dan halaman redesign yang sudah jadi, bukan halaman lama. Uji beda di `docs/prompts/README.md` hanya untuk reviewer.
 - Gerbang anti-slop di atas.
 
 ## Skill di luar UI

@@ -26,16 +26,20 @@ Slug studi kasus: `semi-erp-manufacturing`, `retail-pos`, `industrial-cmms`, `pe
 
 Slug artikel: `startup-infrastructure-strategy`, `laravel-vs-golang`, `cost-of-bad-it-vendors`.
 
-## Urutan beranda
+## Isi beranda
 
-1. **Hero.** H1 "Perluas Batas Digital Anda." / "Extend Your Digital Limits.", CTA "Mulai Proyek Anda" dan "Lihat Portofolio". Subtitle: "Software house dan konsultan IT di Surakarta. Kami membangun software custom, menyiapkan infrastruktur, dan mencarikan developer untuk tim Anda." / "A software house and IT consultancy in Surakarta, Indonesia. We build custom software, set up infrastructure, and find developers for your team." Subtitle asli di 02 §2.5 memakai "end-to-end" dan "ekosistem" yang bisa dipakai perusahaan mana pun. User menyetujui versi ini di P3-0.
-2. **Layanan.** Enam layanan dalam komposisi tidak seragam, dua yang utama lebih besar.
-3. **Studi kasus.** Tiga proyek: semi-ERP, CMMS, Kubernetes. Geser horizontal native, tiap proyek menampilkan diagram sistemnya.
-4. **Cara kerja.** Discovery, proposal, kickoff, pengembangan, serah terima, dukungan. Daftar langkah sticky.
-5. **Mengapa XYN.** Enam poin dari 02 §2.7 sebagai daftar tipografis tanpa nomor dan tanpa ikon. Tiap poin disertai bukti dari studi kasus bila ada.
-6. **Teknologi.** Daftar menurut fungsi: frontend, backend, data, infrastruktur, monitoring.
-7. **FAQ.** Lima pertanyaan, link ke halaman penuh.
-8. **CtaBand.** 02 §2.8.
+Daftar isi yang tersedia, menurut abjad. Ini bukan urutan atau susunan section. Isi boleh digabung, dipindah ke halaman lain, atau dilepas, selama pengunjung paham apa yang dikerjakan XYN, melihat bukti, dan bisa menghubungi.
+
+| Isi | Ketentuan |
+| --- | --- |
+| Ajakan | 02 §2.8 |
+| Cara kerja | Enam langkah berurutan: discovery, proposal, kickoff, pengembangan, serah terima, dukungan |
+| FAQ | Lima pertanyaan pilihan, dengan jalan ke halaman penuh |
+| Layanan | Enam layanan. Dua yang utama: software custom dan infrastruktur cloud |
+| Mengapa XYN | Enam poin dari 02 §2.7, disertai bukti dari studi kasus bila ada |
+| Pembuka | H1 "Perluas Batas Digital Anda." / "Extend Your Digital Limits.", CTA "Mulai Proyek Anda" dan "Lihat Portofolio". Subtitle: "Software house dan konsultan IT di Surakarta. Kami membangun software custom, menyiapkan infrastruktur, dan mencarikan developer untuk tim Anda." / "A software house and IT consultancy in Surakarta, Indonesia. We build custom software, set up infrastructure, and find developers for your team." Subtitle asli di 02 §2.5 memakai "end-to-end" dan "ekosistem" yang bisa dipakai perusahaan mana pun. User menyetujui versi ini di P3-0 |
+| Studi kasus | Pilihan: semi-ERP, CMMS, Kubernetes, masing-masing dengan data diagram sistem dan peran founder |
+| Teknologi | Dikelompokkan menurut fungsi: frontend, backend, data, infrastruktur, monitoring |
 
 ## Tempat penyimpanan
 

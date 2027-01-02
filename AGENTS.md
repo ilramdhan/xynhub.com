@@ -10,12 +10,13 @@ Website marketing dwibahasa (ID/EN) untuk XYN (Extended Synaptic), software hous
 | 2 | `docs/WORKFLOW.md` | Selalu. Cara sesi berjalan |
 | 3 | Task terkait di `docs/PLAN.md` | Selalu. Tabel wave dan task wave aktif saja |
 | 4 | `DESIGN.md`, `PRODUCT.md`, dan jalur desain UI di `docs/WORKFLOW.md` | Setiap menyentuh UI atau animasi |
-| 5 | `docs/CONTENT.md` | Setiap menulis atau memindahkan copy |
-| 6 | `docs/ARCHITECTURE.md` | Setiap menambah file, dependency, atau alur data |
-| 7 | `docs/api/openapi.yaml`, `docs/API.md` | Setiap menyentuh data atau form |
-| 8 | `docs/SECURITY.md` | Setiap menyentuh route handler, header, env, atau Docker |
-| 9 | `docs/RELEASE.md` | Hanya saat mengerjakan P6 atau P7 |
-| 10 | `docs/CICD.md` | Setiap menyentuh `.github/`, dependency, atau rilis |
+| 5 | `docs/redesign/INVENTORY.md` dan `docs/prompts/README.md` | Setiap mengerjakan wave R. Tampilan lama bukan acuan |
+| 6 | `docs/CONTENT.md` | Setiap menulis atau memindahkan copy |
+| 7 | `docs/ARCHITECTURE.md` | Setiap menambah file, dependency, atau alur data |
+| 8 | `docs/api/openapi.yaml`, `docs/API.md` | Setiap menyentuh data atau form |
+| 9 | `docs/SECURITY.md` | Setiap menyentuh route handler, header, env, atau Docker |
+| 10 | `docs/RELEASE.md` | Hanya saat mengerjakan P6 atau P7 |
+| 11 | `docs/CICD.md` | Setiap menyentuh `.github/`, dependency, atau rilis |
 
 Jika dokumen saling bertentangan: permintaan user, lalu `docs/DECISIONS.md`, lalu dokumen pemilik topik di tabel atas, lalu skill. Perbaiki dokumen yang salah di commit yang sama.
 
@@ -38,7 +39,7 @@ Pengetahuan bawaan model soal Next.js bisa usang. Setelah dependency terpasang, 
 ## Aturan yang tidak boleh dilanggar
 
 1. Jangan mengarang fakta: klien, testimoni, angka, sertifikasi, atau logo. Sumber yang boleh dipakai ada di `docs/CONTENT.md`.
-2. Warna, font, jarak, radius, durasi, dan easing hanya dari token di `DESIGN.md`.
+2. Warna, font, jarak, radius, durasi, dan easing hanya dari token di `DESIGN.md`. Sebelum R3-1 selesai, prototipe R2 memakai token di foldernya sendiri.
 3. Setiap teks yang terlihat user ada dalam ID dan EN.
 4. Komponen adalah Server Component kecuali butuh state, event, atau API browser.
 5. Browser tidak pernah memanggil backend langsung. Browser hanya memanggil `/api/*` milik Next.

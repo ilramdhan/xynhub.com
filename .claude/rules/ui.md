@@ -7,10 +7,10 @@ paths:
 
 # UI
 
-Baca `DESIGN.md` sebelum mengubah tampilan, lalu ikuti jalur desain UI dan gerbang anti-slop di `docs/WORKFLOW.md`.
+Baca `DESIGN.md` sebelum mengubah tampilan, lalu ikuti `docs/prompts/README.md` dan gerbang anti-slop di `docs/WORKFLOW.md`.
 
-- Pakai `Section`, `Container`, `PageHeader`, dan `CtaBand`. Halaman tidak menulis padding section sendiri.
-- Tidak ada hex, `rgb()`, atau nilai sembarang seperti `mt-[13px]`. Jika token kurang, ubah `DESIGN.md` dulu.
+- Redesign total (D-39): `src/components/sections/`, `src/components/motion/`, dan markup `page.tsx` lama bukan acuan dan tidak diimpor kode baru. Kebutuhan halaman ada di `docs/redesign/INVENTORY.md`. Blok baru ditulis di `src/components/blocks/`.
+- Tidak ada hex, `rgb()`, atau nilai sembarang seperti `mt-[13px]`. Jika token kurang, ubah `DESIGN.md` dulu. Pengecualian: prototipe R2 memakai token di foldernya sendiri.
 - `#669FFF` dan `#99BFFF` tidak untuk teks di latar terang.
 - `"use client"` sedalam mungkin di pohon komponen, bukan di `page.tsx` atau `layout.tsx`.
 - Tidak ada teks hardcode. Copy dari `messages/` atau props. Link internal memakai `Link` dari `src/i18n/navigation`.
