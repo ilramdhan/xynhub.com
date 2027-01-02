@@ -2,9 +2,9 @@
 
 Satu-satunya catatan posisi proyek. Perbarui setiap task selesai. Jaga tetap pendek: hapus catatan yang sudah tidak berlaku, dan simpan log dua wave terakhir saja.
 
-**Wave aktif:** R1 (redesign total, D-39)
-**Task berikutnya:** R1-1. Kerjakan `docs/prompts/r1.md`
-**Base review:** diisi di awal wave
+**Wave aktif:** R2 (arah visual)
+**Task berikutnya:** R2-1. Kerjakan `docs/prompts/r2.md` di branch `redesign`
+**Base review:** R1 dimulai dari `30f9af4`. Base R2 diisi di awal wave
 **Terakhir diperbarui:** 2027-01-02
 
 Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main`. Sisa rilis dan kebutuhan dari user (U1 sampai U9) ada di `docs/RELEASE.md`.
@@ -13,7 +13,7 @@ Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main
 
 | Wave | Status |
 | --- | --- |
-| R1 Persiapan | Belum |
+| R1 Persiapan | Selesai |
 | R2 Arah visual | Belum |
 | R3 Design system dan shell | Belum |
 | R4 Beranda dan form | Belum |
@@ -26,6 +26,10 @@ Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main
 
 | Topik | Catatan |
 | --- | --- |
+| R2 | Kebutuhan halaman dibaca dari `docs/redesign/INVENTORY.md`. DESIGN.md baru berisi brand, batas aksesibilitas, dan anti-slop. Screenshot lama ada di `.design/old/`, 134 file, hanya untuk reviewer uji beda. Diambil dengan reduced motion |
+| R3-2 | `navigation-menu`, `dropdown-menu`, `sonner`, dan `skeleton` hanya dipakai `/dev/ui`. Kandidat dihapus |
+| R6-2 | HTML server untuk 404 kosong, jadi tanpa JavaScript halamannya kosong, dan meta robots muncul dua kali. `/foo.bar` mendapat 404 bawaan Next berbahasa Inggris. Dilaporkan saat R1-2, belum diperiksa ulang |
+| R4-2 | Dari membaca kode, belum diuji: `/contact?service=...` mungkin dihitung sebagai form terisi, sehingga muat ulang saat izin analitik ditarik tertunda |
 | E2E di CI | `no page breaks the policy, id` di `security.spec.ts` sekali kehabisan waktu 90 detik di PR #15 lalu lulus saat diulang. Biasanya selesai dalam 22 sampai 29 detik. Penyebabnya belum diketahui |
 | P7-2 | JS awal `/contact` sekitar 214 KiB gzip, melewati anggaran 200 KB. Sebelum P4-3 sudah 211 KiB, terutama karena Select Radix. Mengganti kedua Select dengan `<select>` bawaan seperti waitlist (D-37) adalah jalan terpendek |
 | Analitik | Banner hanya menempel di bawah layar bila tingginya paling banyak 40% layar. Selain itu ia berada di bawah footer. Bila izin ditarik saat form terisi, `gtag.js` langsung dinonaktifkan dan baru dibuang saat pindah halaman. Pada 320x700 banner menutupi sebagian CTA kedua di hero sampai pengunjung memilih atau menggulir. Klik tengah pada link WhatsApp tidak dihitung |
@@ -50,4 +54,7 @@ Situs versi pertama (P0 sampai P5, sebagian besar P6, dan P8) sudah ada di `main
 
 Terbaru di atas. Format: `tanggal · task · hasil · bukti verifikasi`. Log lama: `git show 30f9af4:docs/STATE.md`.
 
-- 2027-01-02 · redesign · rencana R1 sampai R8 dan prompt per wave ditulis, PLAN dan STATE diringkas, sisa rilis dipindah ke `docs/RELEASE.md`. Belum di-commit, R1 yang meng-commit · belum ada kode yang berubah
+- 2027-01-02 · R1-3 · DESIGN, PRODUCT, AGENTS, WORKFLOW, CONTENT, dan rules tidak lagi mengunci tampilan lama (`321a899`) · `pnpm check` lulus, grep nama skill lama hanya menemukan catatan di PLAN
+- 2027-01-02 · R1-2 · INVENTORY dan 134 screenshot (`0d361f7`), lalu 13 temuan reviewer diperbaiki, tanpa temuan berat · `pnpm check` lulus. `pnpm e2e` tidak dijalankan karena tidak ada kode aplikasi yang berubah
+- 2027-01-02 · R1-1 · 16 skill Emil disalin dari `f5ea3bc`, tiga skill lama dihapus (`36b5ebb`) · isi sama dengan sumber, tanpa script, `pnpm check` lulus
+- 2027-01-02 · redesign · rencana R1 sampai R8 dan prompt per wave ditulis, PLAN dan STATE diringkas, sisa rilis dipindah ke `docs/RELEASE.md`. Di-commit di `8f059e1`

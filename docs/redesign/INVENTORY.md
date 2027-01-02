@@ -7,7 +7,8 @@ Jembatan antara situs versi pertama (commit `36b5ebb`) dan redesign. Isinya hany
 Cara membaca:
 
 - Key `messages` ditulis lengkap dengan namespace. `{a,b}` berarti salah satu, `*` berarti semua key di bawahnya.
-- Pembatasan seperti "maksimal tiga proyek" atau "hanya untuk proyek `featured`" adalah catatan pemakaian data, bukan kewajiban. Pilihan itu boleh diubah.
+- `featured` adalah penanda dari data, bukan perintah untuk menonjolkan sesuatu.
+- Urutan yang dituntut test non-visual selalu ditulis sebagai kewajiban. Selain itu, urutan di dokumen ini tidak berarti apa-apa.
 - "Wajib" berarti perilaku itu harus tetap ada. "Boleh diganti" berarti hanya mengikuti tampilan lama.
 - Key, field, dan id yang tidak dipakai lagi boleh dilepas oleh R7-2. Key baru selalu dibuat di `id.json` dan `en.json` sekaligus.
 
@@ -123,7 +124,7 @@ Render lewat `<JsonLd schema={...} />`, yang meng-escape `<`. Detail layanan dan
 | `src/app/sitemap.ts` | 46 URL: 8 halaman tetap, 6 layanan, 6 studi kasus, 3 artikel, dikali dua bahasa. Mengikuti `nextCursor`. `lastModified` hanya untuk artikel. Halaman hukum sengaja tidak ada. `revalidate = 3600` |
 | `src/app/robots.ts` | Selalu `allow: /`. Baris sitemap hanya di produksi |
 | `src/app/manifest.ts` | Nama "XYN (Extended Synaptic)" dan "XYN", `display: browser`, `start_url: /`. Warna ditulis langsung karena tidak bisa membaca CSS |
-| `src/app/[locale]/opengraph-image.tsx` | Satu gambar per bahasa. Teks: "XYN", `home.title`, `layout.location`. `alt` "XYN (Extended Synaptic)". Font dibaca dari `src/assets/dm-sans-600.ttf`, warna ditulis langsung. `getTranslations` diberi `locale` secara eksplisit |
+| `src/app/[locale]/opengraph-image.tsx` | Satu gambar per bahasa. Teks: "XYN", `home.title`, `layout.location`. `alt` "XYN (Extended Synaptic)". Font dibaca dari file di `src/assets/` dan warna ditulis langsung, karena variabel CSS tidak sampai ke sana. Keduanya mengikuti keputusan R3-1. `getTranslations` diberi `locale` secara eksplisit |
 | `src/app/icon.png`, `src/app/favicon.ico` | 512px dan 48px. `/icon.png` dirujuk manifest |
 
 ### 2.7 Header keamanan dan dampaknya ke komponen
@@ -148,8 +149,8 @@ Bentuk geraknya bebas. Perilaku yang wajib:
 - Tombol kembali mengembalikan posisi scroll yang persis sama. Karena itu tinggi halaman harus sudah final sebelum browser memulihkan scroll.
 - Header, footer, dan banner izin tetap terlihat dan menerima klik selama transisi.
 - Menu ponsel yang sedang menutup tidak tertutup oleh cuplikan halaman.
-- Dengan reduced motion tidak ada yang berpindah atau berubah ukuran. Perubahan opacity boleh.
-- Nama view transition harus unik per halaman. Halaman lama memakai `case-study-{slug}` untuk judul studi kasus di beranda, daftar, detail, dan proyek berikutnya. Apakah judul itu disambungkan lagi diputuskan di R7-1.
+- Dengan reduced motion tidak ada yang berpindah atau berubah ukuran. Test `transitions` 190 menuntut pergantian halaman tetap memakai perubahan opacity.
+- Nama view transition harus unik per halaman. Elemen mana yang disambungkan antarhalaman diputuskan di R7-1.
 
 Untuk semua gerak: konten ada di HTML server dan terlihat tanpa JavaScript, tidak ada konten yang menunggu animasi, dan gagal memuat kode gerak tidak menimbulkan error. Setelah hidrasi yang terlambat, teks yang sudah terbaca tidak dipindahkan lagi.
 
@@ -173,7 +174,7 @@ Ini daftar kebutuhan data, bukan usulan komponen.
 - Node pusat adalah node dengan edge masuk terbanyak, lebih dari satu, dan tidak seri. Diagram boleh tidak punya pusat.
 - Edge dari node ke pusat berarti "bagian dari". Edge lain adalah relasi berarah. Arahnya harus terbaca.
 - Gambar memakai `role="img"` dengan nama `workDetail.diagram` (`{title}`).
-- Padanan teks wajib ada, dalam `<details>` berlabel `workDetail.diagramText`: bagian-bagian sistem (`workDetail.diagramParts`, `{system}`), relasi (`workDetail.diagramRelations`, lalu `workDetail.diagramRelation` dengan `{from}` dan `{to}`), serta node yang tidak tersambung ke pusat.
+- Padanan teks wajib ada, dalam `<details>` berlabel `workDetail.diagramText`: bagian-bagian sistem (`workDetail.diagramParts`, `{system}`), relasi (`workDetail.diagramRelations`, lalu `workDetail.diagramRelation` dengan `{from}` dan `{to}`), serta node selain pusat yang tidak punya edge menuju pusat. Tanpa pusat, itu berarti semua node.
 - Mock berisi 6 sampai 9 node dan 6 sampai 14 edge. Label panjang tidak boleh keluar dari wadahnya, dan padanan teks memuat label utuh.
 
 **Prosa Markdown.** Aturan ini dijaga `src/components/sections/prose.test.ts`. Pindahkan test itu bersama penggantinya.
@@ -221,6 +222,9 @@ R4-2 merancang ulang file `.tsx`. `send.ts` dan logika pengiriman tetap.
 
 **Perilaku wajib**
 
+- Urutan Tab form lead: `name`, `email`, `company`, `phone`, `service`, `budget`, `message`, `consent`, link privasi, Turnstile, tombol kirim (`contact.spec.ts:24`). Di waitlist, `email` harus menjadi field salah pertama (`forms.spec.ts`).
+- `aria-describedby` berisi id bantuan lalu id error.
+- Pesan gagal adalah elemen baru di setiap percobaan, supaya diumumkan ulang (`forms.spec.ts:233`).
 - `<form method="post" noValidate>`. `post` mencegah data pribadi masuk URL bila form terkirim sebelum script berjalan. Tombol kirim `disabled` sampai hidrasi.
 - Tanpa `maxLength`, supaya tempelan yang terlalu panjang diberi pesan dan tidak dipotong diam-diam.
 - Zod (`lead-schema.ts`) dimuat saat fokus pertama. Bila gagal dimuat dalam 3 detik, server yang memeriksa.
@@ -334,15 +338,15 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 | Alasan memilih XYN | `home.why.title`, `home.why.points.{fullStack,scalable,stack,transparent,local,longTerm}.{title,body}`. Hanya `home.why.points.{fullStack,scalable,stack}.proof` yang punya bukti |
 | Cara kerja | `home.process.title`, `home.process.steps.{discovery,proposal,kickoff,development,handover,support}.{title,body}`. Urutan langkah ini bermakna |
 | FAQ | `home.faq.{title,all}`, link ke `/faq`. Lima pertanyaan dengan id tetap di kode: `project-cost`, `start-project`, `project-duration`, `code-ownership`, `existing-tech-stack` |
-| Layanan | `home.services.{title,all}`, link ke `/services`. `slug`, `title`, `summary`. Maksimal dua layanan `featured` memakai `description` dan studi kasus terkait pertama: `title`, `slug`, `role` |
+| Layanan | `home.services.{title,all}`, link ke `/services`. `slug`, `title`, `summary`. Tersedia juga `featured`, `description`, serta `title`, `slug`, dan `role` studi kasus terkait |
 | Pembuka | `home.{title,subtitle}`, `common.startProject` ke `/contact`, `common.viewWork` ke `/work` |
-| Studi kasus | `home.work.{title,body,all}`, link ke `/work`. Maksimal tiga proyek `featured`: `slug`, `title`, `clientLabel`, `role`, `summary`, `diagram`, dan dua `outcomes` pertama |
+| Studi kasus | `home.work.{title,body,all}`, link ke `/work`. Tersedia per proyek: `slug`, `title`, `clientLabel`, `role`, `summary`, `diagram`, `outcomes`, `featured` |
 | Teknologi | `home.technology.title`, `home.technology.{frontend,backend,data,infrastructure,monitoring}.{title,items}`. `items` adalah teks dipisah koma dan spasi |
 
-- Key lain: `services.view` (`{name}`), `work.view` (`{title}`), `workDetail.role`. `home.work.{previous,next}` adalah nama kontrol untuk berpindah proyek, dan hanya perlu bila kontrol itu ada.
+- Key lain: `services.view` (`{name}`), `work.view` (`{title}`), `workDetail.role`. `home.work.{previous,next}` boleh dilepas.
 - **Kosong:** FAQ atau detail yang tidak ditemukan dilewati tanpa error.
 - **`outcomes`** ditulis sebagai kalimat: titik ditambahkan bila belum ada.
-- **Anchor:** tidak ada yang ditautkan. Id `work-title` dan `work-track` hanya untuk kebutuhan dalam halaman, dan `work-track` dipakai `home.spec.ts` serta `transitions.spec.ts`.
+- **Anchor:** tidak ada yang ditautkan.
 - **Tanpa JavaScript:** semua teks, langkah, proyek, dan FAQ terbaca. Kontrol yang butuh JavaScript disembunyikan.
 - **Event:** hanya `whatsapp_click`.
 
@@ -373,7 +377,7 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 | Breadcrumb | Induk `services.title` |
 | FAQ terkait | `serviceDetail.faqs`. Tidak ada bila kosong |
 | Pembuka | `title`, `description`, `serviceDetail.discuss` ke `/contact?service={slug}` |
-| Studi kasus terkait | `serviceDetail.caseStudies`, `work.view`, `workDetail.role`. `slug`, `title`, `clientLabel`, `role`. `summary` dan `diagram` hanya untuk proyek pertama. Tidak ada bila kosong |
+| Studi kasus terkait | `serviceDetail.caseStudies`, `work.view`, `workDetail.role`. `slug`, `title`, `clientLabel`, `role`. `summary` dan `diagram` juga tersedia. Tidak ada bila kosong |
 | Teknologi | `serviceDetail.technologies`, `technologies[]`. Tidak ada bila kosong |
 | Yang dikerjakan | `serviceDetail.activities`, `activities[]` |
 
@@ -382,14 +386,14 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 ### 4.4 `/work`
 
 - **Tugas:** menemukan studi kasus yang relevan dan melihat peran founder di tiap proyek.
-- **Data:** `getCaseStudies` (halaman pertama API saja), lalu `getCaseStudy` per slug. Field: `slug`, `title`, `summary`, `industry`, `clientLabel`, `role`, `featured`, `diagram`. Diagram hanya dipakai untuk proyek `featured`.
+- **Data:** `getCaseStudies` (halaman pertama API saja), lalu `getCaseStudy` per slug. Field: `slug`, `title`, `summary`, `industry`, `clientLabel`, `role`, `featured`, `diagram`.
 - **Metadata:** `meta.work.{title,description}`.
 - **Key:** `work.{title,intro,count,countIn,view}`, `work.filter.{title,all}`, `work.filter.industries.{manufacturing,retail,finance,technology}`, `workDetail.role`.
 - **Isi:** ajakan, daftar proyek, filter industri, pembuka.
 
 **Filter industri**, `?industry=`:
 
-- Berjalan di browser atas proyek yang sudah dirender server. HTML statis memuat semuanya. Pilihan dibuat dari industri yang ada di data.
+- Berjalan di browser atas proyek yang sudah dirender server. HTML statis memuat semuanya. Pilihan dibuat dari industri yang ada di data: "Semua" lebih dulu, lalu menurut kemunculannya (`work.spec.ts:33`). Halaman hanya punya satu `role="status"`.
 - Radio bawaan `name="industry"` di dalam `<fieldset>` dengan `<legend>`. Hasil diumumkan di `role="status"`, dan kalimatnya menyebut industri supaya teks selalu berubah.
 - URL diganti dengan `history.replaceState`. Query lain dan hash dipertahankan. Nilai kosong menghapus parameternya.
 - Nilai tidak dikenal menampilkan semua. Filter mengikuti tombol kembali, muat ulang, link ke `/work` tanpa query, dan pergantian bahasa.
@@ -439,7 +443,7 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 | Pembuka | `about.{title,intro}` |
 | Visi | `about.vision.{title,body}` |
 
-- Diagram nama: tiga node (`business`, `technology`, `people`) tersambung ke `xyn`. Tidak punya relasi lain. Padanan teksnya wajib.
+- Diagram nama: tiga node (`business`, `technology`, `people`) tersambung ke `xyn`. Tidak punya relasi lain. Padanan teksnya wajib, dengan urutan Bisnis, Teknologi, Manusia (`about-ecosystem.spec.ts:49`).
 - **Anchor:** tidak ada.
 
 ### 4.7 `/ecosystem`
@@ -455,7 +459,7 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 | Produk menurut status | `ecosystem.status.{active,planned,future}`, `ecosystem.unavailable.{planned,future}`. `name`, `tagline`, `description` |
 | Waitlist | `ecosystem.waitlist.{title,body,noScript}`, `WaitlistForm`, lalu 3.1 |
 
-- Status menjadi bagian heading setiap produk, sehingga nama aksesibelnya "Xyn ERP Direncanakan". Produk `planned` dan `future` selalu disertai kalimat bahwa produk itu belum tersedia, dan tidak punya link.
+- Status menjadi bagian heading setiap produk, sehingga nama aksesibelnya "Xyn ERP Direncanakan". Test 16 menuntut nama produk berupa H3, `main h3` tepat sebanyak produk, dan H2 kelompoknya berisi label status. Produk `planned` dan `future` selalu disertai kalimat bahwa produk itu belum tersedia, dan tidak punya link.
 - Produk `xyn` punya link `ecosystem.viewServices` ke `/services`.
 - **Kosong:** kelompok tanpa produk tidak dirender. `tagline` bisa `null`.
 - Waitlist hanya menawarkan produk yang ada di `PRODUCTS` dan `waitlistOpen: true`. Tanpa produk terbuka, seluruh bagian waitlist tidak ada.
@@ -481,7 +485,7 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 - **Isi detail:** ajakan, artikel lain, breadcrumb, daftar isi, isi artikel, kategori, penulis, tanggal, waktu baca.
 - Tanggal diformat `dateStyle: "long"` di zona `Asia/Jakarta`, dalam `<time dateTime>`. "Diperbarui" hanya muncul bila harinya berbeda dari tanggal terbit.
 - **Kosong:** tanpa H2 tidak ada daftar isi. Tanpa artikel lain bagian itu hilang.
-- **Anchor:** id setiap H2 dari isi artikel, ditautkan daftar isi. `toc` untuk labelnya.
+- **Anchor:** id setiap H2 dari isi artikel, ditautkan daftar isi. H2 di luar isi artikel tidak boleh ber-id, karena test mencocokkan `main h2[id]` dengan daftar isi. `toc` untuk labelnya.
 - Isi artikel menaut ke `/{locale}/contact` dan `/{locale}/work/{slug}`.
 
 ### 4.9 `/faq`
@@ -500,6 +504,7 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 
 - Hash yang menuju pertanyaan membuka `<details>` itu dan menggulirnya ke bawah header, saat halaman dimuat dan saat `hashchange`. Bila sudah terbuka, posisi scroll tidak diubah. Target harus tetap berupa elemen `<details>`, atau logikanya disesuaikan.
 - Link pada pertanyaan hanya ada di halaman ini. Di beranda dan detail layanan, pertanyaan tidak memakai id sebagai anchor.
+- Tidak ada `<details>` selain pertanyaan di halaman ini (`reading.spec.ts:48`).
 - **Tanpa JavaScript:** semua pertanyaan bisa dibuka.
 
 ### 4.10 `/contact`
@@ -554,7 +559,7 @@ Semua halaman memakai `pageMetadata` dengan key `meta.{halaman}.{title,descripti
 
 - Alat internal berbahasa Indonesia (`lang="id"`), `noindex, nofollow`. `await connection()` lalu `notFound()` bila `APP_ENV` bukan `local`, `test`, atau `preview`. Diperiksa per permintaan, supaya image dari lingkungan lain tidak membukanya.
 - `/dev/ui` menampilkan semua komponen dasar dan kelima state `LeadForm`. Key: `forms.{name,service,consent}.required`, `forms.email.invalid`, `forms.company.tooLong`, `forms.phone.invalid`, `forms.message.tooShort`, `errors.codes.unavailable`. Halaman membungkusnya dengan `{ forms, errors, common }`. Ada contoh tabel dan kode lebar, serta tombol yang sengaja memicu `error.tsx`.
-- `/dev/motion` menguji gerak lama dan hilang bersama R7-2.
+- `/dev/motion` menguji gerak lama dan hilang bersama R7-2. Saat itu lepas juga dari `security.spec.ts:121`, `home.spec.ts:361`, dan `motion.spec.ts:5`.
 - Anchor di sini (`navigation`) hanya contoh.
 
 ## 5. Perilaku yang dijaga e2e
@@ -572,7 +577,7 @@ Nomor adalah baris awal test pada commit `36b5ebb`. Test yang "tetap" boleh ditu
 | `motion` | 50 tanpa JavaScript, 58 reduced motion, 72 gagal memuat, 111 CLS di bawah 0,1, 277 fokus tidak tertutup, 302 klik mengenai sasaran, 344 axe. Berlaku untuk gerak baru di halaman penggantinya | Sisanya, termasuk 43 bila GSAP dilepas. JS gerak tetap tidak boleh membebani muat awal |
 | `reading` | Semua | Ambang jarak di 29 dan 48, selama target tidak tertutup header |
 | `security` | Semua | 205 menyebut nama font. Sesuaikan bila font berubah |
-| `seo` | Semua. Angka 46 dan daftar tipe schema hanya berubah bila isinya memang berubah | Tidak ada |
+| `seo` | Semua. Test 42 menuntut setiap halaman di sitemap terjangkau lewat `<a>` di HTML server mulai dari beranda, tidak ada link internal ke halaman lain selain legal, dan setiap `#hash` punya id di HTML server. Angka 46 dan daftar tipe schema hanya berubah bila isinya memang berubah | Tidak ada |
 | `services` | 25 alur sampai kontak dengan layanan terpilih, 41 404, 78 axe, 99 dan 138 muat di layar, 149 dibuat saat build, 154 tanpa JavaScript, 173 metadata | 48, kecuali maksudnya: bagian kosong tidak dirender. Selector heading dan `dt` di 154 |
 | `shell` | 22 axe, 42 skip link, 58 urutan Tab lengkap dan fokus terlihat, 80 kontak di 320px, 91 dan 120 menu, 153 bahasa, 168 dan 200 tema, 214 teks 200%, 231 header tidak bergeser, 268 tidak ada kata terpotong, 293 error | 145. Urutan nama persis dan ukuran outline di 58 |
 | `smoke` | Semua. Juga dijalankan dari `main` terhadap situs yang sudah dirilis, jadi tidak boleh bergantung pada copy | Tidak ada |
@@ -598,7 +603,7 @@ Unit test yang ikut terdampak: `src/app/globals.test.ts` (kontras token, R3-1), 
 | `#waitlist` | `about-ecosystem`, `transitions` |
 | `a[href^="https://wa.me/"]` | Event `whatsapp_click` |
 | `main a[href^="mailto:"]` di dalam `noscript` | `about-ecosystem` |
-| `main section` yang memuat heading `workDetail.next` | `work` |
+| `main section` yang memuat heading `workDetail.next`, dengan tepat satu link | `work` |
 | `role="img"` dengan nama diagram, `svg rect + text` | `about-ecosystem`, `home`, `work`. `rect + text` mengikuti gambar lama dan boleh diganti |
 | `[data-lead]` dengan nama state, tombol "Picu error" dan "Ganti tema", `#service`, `#consent` | `/dev/ui` untuk `contact`, `shell`, `ui` |
 | `data-tone`, `data-active`, `data-head`, `data-testid`, `#work-track` | Hanya test tampilan lama. Tidak perlu dipertahankan |
