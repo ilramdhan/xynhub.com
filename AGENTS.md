@@ -14,7 +14,8 @@ Website marketing dwibahasa (ID/EN) untuk XYN (Extended Synaptic), software hous
 | 6 | `docs/ARCHITECTURE.md` | Setiap menambah file, dependency, atau alur data |
 | 7 | `docs/api/openapi.yaml`, `docs/API.md` | Setiap menyentuh data atau form |
 | 8 | `docs/SECURITY.md` | Setiap menyentuh route handler, header, env, atau Docker |
-| 9 | `docs/CICD.md` | Setiap menyentuh `.github/`, dependency, atau rilis |
+| 9 | `docs/RELEASE.md` | Hanya saat mengerjakan P6 atau P7 |
+| 10 | `docs/CICD.md` | Setiap menyentuh `.github/`, dependency, atau rilis |
 
 Jika dokumen saling bertentangan: permintaan user, lalu `docs/DECISIONS.md`, lalu dokumen pemilik topik di tabel atas, lalu skill. Perbaiki dokumen yang salah di commit yang sama.
 
@@ -25,8 +26,6 @@ Next.js 16 App Router, React 19.3, TypeScript 6.0 strict, Tailwind CSS 4, shadcn
 Pengetahuan bawaan model soal Next.js bisa usang. Setelah dependency terpasang, baca `node_modules/next/dist/docs/` bila tersedia, atau dokumentasi resmi, sebelum memakai API yang tidak Anda yakini. Contoh: `middleware.ts` kini bernama `proxy.ts`.
 
 ## Perintah
-
-Tersedia setelah task P0-1 dan P0-2 selesai.
 
 | Perintah | Fungsi |
 | --- | --- |

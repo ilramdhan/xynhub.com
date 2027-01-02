@@ -59,7 +59,7 @@ Tipe **Secret** tidak bisa dibaca lagi setelah disimpan, **Config** bisa ([sumbe
 | `ALLOW_MOCK_WRITES` | `true` | Tidak dipasang | Config |
 | `API_BASE_URL` | Kosong | Kosong sampai backend siap | Config |
 | `API_TOKEN` | Kosong | Wajib bila `API_BASE_URL` terisi | **Secret** |
-| `NEXT_PUBLIC_GA_ID` | Kosong | Kosong sampai syarat di `docs/STATE.md` (U9) terpenuhi | Config |
+| `NEXT_PUBLIC_GA_ID` | Kosong | Kosong sampai syarat di `docs/RELEASE.md` (U9) terpenuhi | Config |
 
 - Corepack: log build harus menulis pnpm 12.28.0 ([sumber](https://vercel.com/docs/builds/configure-a-build#corepack)).
 - Selama `API_BASE_URL` kosong, form produksi menjawab `503` setelah lolos semua pemeriksaan (D-09).

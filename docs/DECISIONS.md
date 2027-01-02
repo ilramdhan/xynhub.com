@@ -4,6 +4,8 @@ Tambahkan di atas. Jangan menghapus, tandai "diganti oleh D-xx". Format: keputus
 
 | ID | Keputusan | Alasan | Tinjau bila |
 | --- | --- | --- | --- |
+| D-40 | Redesign dikumpulkan di branch `redesign` dan masuk `main` sekali di akhir R8 | Gabungan per wave akan membuat `main` berisi campuran tampilan lama dan baru, padahal `main` adalah sumber rilis | Redesign selesai |
+| D-39 | Semua halaman dirancang ulang dari nol dengan skill Emil Kowalski dan skill desain lain. Keputusan tampilan dan gerak lama dibuka kembali: D-04, D-14, D-15, D-20, D-28, D-31, D-32, dan isi visual DESIGN.md. Tetap berlaku: D-03, D-30 (tanpa Syne tebal), D-34 (tanpa bentuk chevron), serta semua keputusan teknis, keamanan, dan konten | User meminta rombak total dan tidak ingin tampilan lama menjadi acuan | User memilih arah di R2-3 |
 | D-38 | `engines.node` dikunci ke `24.x` | Vercel mengikuti `engines` dan memilih Node 26 untuk rentang `>=22.13`, sedangkan CI dan Docker memakai 24 | Runtime pindah ke LTS berikutnya |
 | D-37 | Pilihan produk di form waitlist memakai `<select>` bawaan browser. Form kontak tetap memakai Select shadcn | Hanya dua pilihan. Select Radix menaikkan JS awal `/ecosystem` dari sekitar 194 menjadi 213 KiB, melewati anggaran | Pilihannya bertambah banyak atau butuh pencarian |
 | D-36 | `@marsidev/react-turnstile` 1.7.0 dipasang untuk widget Turnstile di kedua form | Mengurus pemuatan script, reset, dan pembersihan saat pindah halaman. Sudah direncanakan di ARCHITECTURE | Cloudflare merilis komponen React resmi |

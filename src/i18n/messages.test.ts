@@ -90,7 +90,7 @@ test("the lengths in the form messages are those of the contract", () => {
   }
 });
 
-// The Indonesian documents are shorter in the source too, see U4 in docs/STATE.md.
+// The Indonesian documents are shorter in the source too, see U4 in docs/RELEASE.md.
 test.each([
   ["privacy.id", 5],
   ["privacy.en", 11],
